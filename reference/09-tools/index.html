@@ -1,0 +1,2776 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universel, a language for the JVM to navigate, query and transform any data, and to write whole programs.">
+      
+      
+      
+        <link rel="canonical" href="https://orthodox-engineering.github.io/universel-docs/reference/09-tools/">
+      
+      
+        <link rel="prev" href="../08-standard-library/">
+      
+      
+        <link rel="next" href="../../specification/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/brand/icon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Tools - Universel</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/brand/site.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tools" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Universel" class="md-header__button md-logo" aria-label="Universel" data-md-component="logo">
+      
+  <img src="../../assets/brand/mark-on-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Universel
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tools
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user-guide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../specification/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specification
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cheat-sheet/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cheat sheet
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Java API
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Universel" class="md-nav__button md-logo" aria-label="Universel" data-md-component="logo">
+      
+  <img src="../../assets/brand/mark-on-dark.svg" alt="logo">
+
+    </a>
+    Universel
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user-guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/02-values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/03-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/04-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Variables, statements and loops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/05-collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Collections and ranges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/06-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/07-functions-and-lambdas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Functions and lambdas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/08-files-json-xml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Files, JSON, CSV, YAML and XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/09-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Types and conversions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/10-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. When things go wrong
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/11-the-standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. The standard library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/12-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Programs: compiling several files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/13-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Classes, interfaces, records and enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/14-editors-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Editors and debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/15-embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Embedding Universel in Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-java-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running Universel from Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-syntax-and-values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syntax and values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation and select
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-functions-and-lambdas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions and lambdas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-types-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes and interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The standard library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ush-the-universel-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ush, the Universel shell
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ush, the Universel shell">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-line-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-line mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exit-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exit status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quoting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quoting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ush-and-lambdas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ush and lambdas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-working-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A working shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-interactive-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The interactive shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-resident-daemon-ushd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The resident daemon, ushd
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uelc-the-universel-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        uelc, the Universel compiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-maven-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Maven plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editors-and-the-language-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editors and the language server
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../specification/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specification
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/01-lexical-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Lexical structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/02-scripts-and-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Scripts and statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/03-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/04-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/05-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/06-reserved-syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Reserved syntax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/07-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Classes, interfaces, records and enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/appendix-a-grammar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix A. Grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ush-the-universel-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ush, the Universel shell
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ush, the Universel shell">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-line-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-line mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exit-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exit status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quoting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quoting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ush-and-lambdas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ush and lambdas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-working-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A working shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-interactive-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The interactive shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-resident-daemon-ushd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The resident daemon, ushd
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uelc-the-universel-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        uelc, the Universel compiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-maven-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Maven plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editors-and-the-language-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editors and the language server
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h1>
+<p>Part of the <a href="../">Reference Guide</a>: ush, uelc, the Maven plugin, editors and the language server. By example in
+the User Guide's <a href="../../user-guide/12-programs/">Programs</a> and
+<a href="../../user-guide/14-editors-and-debugging/">Editors and debugging</a>.</p>
+<h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#ush-the-universel-shell">ush, the Universel shell</a>: <a href="#a-working-shell">a working shell</a>, <a href="#the-interactive-shell">the interactive shell</a>, <a href="#the-resident-daemon-ushd">the resident daemon</a></li>
+<li><a href="#uelc-the-universel-compiler">uelc, the Universel compiler</a></li>
+<li><a href="#the-maven-plugin">The Maven plugin</a></li>
+<li><a href="#editors-and-the-language-server">Editors and the language server</a></li>
+</ul>
+<h2 id="ush-the-universel-shell">ush, the Universel shell<a class="headerlink" href="#ush-the-universel-shell" title="Permanent link">&para;</a></h2>
+<p><code>ush</code> runs a Universel expression or script from the command line (install it with <code>install.sh</code> or <code>install.cmd</code>; see
+the project README).</p>
+<div class="highlight"><pre><span></span><code><span class="nb">ush</span><span class="w"> </span>[options]<span class="w"> </span><span class="o">&lt;</span>expression&gt;<span class="w"> </span>[args...]<span class="w"> </span>[--<span class="w"> </span>files...]
+<span class="nb">ush</span><span class="w"> </span>[options]<span class="w"> </span><span class="na">-f</span><span class="w"> </span><span class="o">&lt;</span>script&gt;<span class="w"> </span>[args...]<span class="w"> </span>[--<span class="w"> </span>files...]
+<span class="nb">ush</span><span class="w"> </span>[options]<span class="w"> </span><span class="o">&lt;</span>script-file&gt;<span class="w"> </span>[args...]<span class="w"> </span>[--<span class="w"> </span>files...]<span class="w">     </span>a<span class="w"> </span>first<span class="w"> </span>argument<span class="w"> </span>naming<span class="w"> </span>a<span class="w"> </span>file<span class="w"> </span>is<span class="w"> </span>a<span class="w"> </span>script
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>args</code></td>
+<td>the arguments after the expression or script (up to <code>--</code>), as a list of strings</td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td>the environment variables, as a map (<code>env.HOME</code>, <code>env['PATH']</code>)</td>
+</tr>
+<tr>
+<td><code>dir</code></td>
+<td>the current directory, a path: <code>dir\*</code> its entries, <code>dir\\*</code> everything below it</td>
+</tr>
+<tr>
+<td><code>home</code></td>
+<td>the user's home directory, a path</td>
+</tr>
+<tr>
+<td><code>stdin</code></td>
+<td>standard input: its lines, read lazily (<code>stdin\length()</code>), or <code>stdin.text</code>, <code>stdin.lines</code>, <code>stdin.json</code>, <code>stdin.jsonl</code>, <code>stdin.csv</code>, <code>stdin.tsv</code>, <code>stdin.yaml</code></td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>the files after <code>--</code>, as a list of paths</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>standard input, or the files, read in the <code>--in</code> format (below)</td>
+</tr>
+<tr>
+<td><code>inputs</code></td>
+<td>one value per file after <code>--</code>, each read in its format</td>
+</tr>
+<tr>
+<td><code>line</code>, <code>n</code>, <code>file</code></td>
+<td>with <code>-n</code>: the current line or record, its number (from 1), and its file (null for standard input)</td>
+</tr>
+</tbody>
+</table>
+<p>Universel's own domains are there too: <code>env::HOME</code>, <code>sys::'user.home'</code>, <code>fs::'/var/log/app.log'</code>, <code>cp::…</code>.</p>
+<h3 id="input">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h3>
+<p><code>--in lines|text|json|jsonl|csv|tsv|yaml</code>. <code>input lines|text|json|jsonl|csv|tsv|yaml</code>). <code>input</code> is standard input, or the files after <code>--</code> one after
+the other. <em>Record</em> formats give a sequence: <code>lines</code> (the default for standard input), <code>jsonl</code> (a JSON value per line,
+blank lines skipped), <code>csv</code> and <code>tsv</code> (rows as maps keyed by the header line). <em>Document</em> formats give one value:
+<code>text</code>, <code>json</code>, <code>yaml</code>; with several files, <code>input</code> is the list of their values. Without <code>--in</code>, a file's format
+follows its extension (<code>.json</code>, <code>.jsonl</code>/<code>.ndjson</code>, <code>.csv</code>, <code>.tsv</code>, <code>.yaml</code>/<code>.yml</code>; lines otherwise). ush never
+guesses a format from the content. Standard input is read only if the script uses it, and only once.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">ush</span><span class="w"> </span><span class="na">--in</span><span class="w"> </span>json<span class="w"> </span><span class="s">'</span><span class="n">input</span><span class="p">.</span><span class="n">items</span><span class="o">\</span><span class="n">qty</span><span class="p">.</span><span class="n">sum</span><span class="p">()</span><span class="s">'</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span>order.json
+<span class="nb">ush</span><span class="w"> </span><span class="s">'</span><span class="n">input</span><span class="p">[</span><span class="n">qty</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="o">\</span><span class="n">sku</span><span class="s">'</span><span class="w"> </span><span class="na">--</span><span class="w"> </span>orders.csv<span class="w"> </span>more.tsv<span class="w">          </span>rows<span class="w"> </span>of<span class="w"> </span>both<span class="w"> </span>files
+<span class="nb">ush</span><span class="w"> </span><span class="s">'</span><span class="n">inputs</span><span class="o">\</span><span class="n">size</span><span class="p">()</span><span class="s">'</span><span class="w"> </span><span class="na">--</span><span class="w"> </span>a.json<span class="w"> </span>b.json<span class="w">                      </span>one<span class="w"> </span>value<span class="w"> </span>per<span class="w"> </span>file
+</code></pre></div>
+<h3 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h3>
+<p><code>--out raw|json|jsonl|csv|tsv|table|yaml</code>. The default, <code>raw</code>, writes each item of a sequence on its own
+line: strings as they are, maps and lists as one-line JSON (so rows from a select suit <code>jq</code>), other values as text,
+nothing for null. It is the same whether the output goes to a terminal, a file or a pipe: who receives the output
+chooses its format. <code>jsonl</code> writes each item as JSON (strings quoted); <code>json</code> the whole result as
+indented JSON; <code>csv</code> and <code>tsv</code> rows of maps under a header of their keys (or rows of lists); <code>table</code> a text table;
+<code>yaml</code> YAML. <code>--json</code> (<code>-j</code>), <code>--jsonl</code>, <code>--csv</code>, <code>--tsv</code>, <code>--table</code>, <code>--yaml</code> and <code>--raw</code> are short for <code>--out ...</code>
+(<code>--out lines</code> is <code>raw</code>). <code>-0</code> (<code>--null</code>) ends each item with NUL instead of a line break, for <code>xargs -0</code> (raw and
+jsonl only): <code>ush -0 'dir\\*[extension == "tmp"]' | xargs -0 rm</code>.</p>
+<h3 id="per-line-mode">Per-line mode<a class="headerlink" href="#per-line-mode" title="Permanent link">&para;</a></h3>
+<p><code>-n</code>, as <code>awk</code> and <code>perl -n</code>. The expression runs for each line of the input (or each record,
+with <code>--in csv</code>, <code>tsv</code> or <code>jsonl</code>, or files of those kinds), with <code>line</code>, <code>n</code> and <code>file</code>; the results that are not null
+are printed, as they come (so <code>tail -f app.log | ush -n ...</code> follows the log). <code>--filter</code> (which implies <code>-n</code>)
+prints the lines or records for which the expression is true. The script is compiled once.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">ush</span><span class="w"> </span><span class="na">-n</span><span class="w"> </span><span class="s">'</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">": "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">line</span><span class="s">'</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span>notes.txt<span class="w">                       </span>numbered<span class="w"> </span>lines
+<span class="nb">ush</span><span class="w"> </span><span class="na">-n</span><span class="w"> </span><span class="s">'</span><span class="n">line</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">80</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">file</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">":"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="s">'</span><span class="w"> </span><span class="na">--</span><span class="w"> </span>*.uel
+<span class="nb">ush</span><span class="w"> </span><span class="na">--filter</span><span class="w"> </span><span class="s">'</span><span class="n">line</span><span class="w"> </span><span class="ow">contains</span><span class="w"> </span><span class="s">"ERROR"'</span><span class="w"> </span><span class="na">--</span><span class="w"> </span>app.log<span class="w">           </span>as<span class="w"> </span>grep
+<span class="nb">ush</span><span class="w"> </span><span class="na">--filter</span><span class="w"> </span><span class="na">--out</span><span class="w"> </span>csv<span class="w"> </span><span class="s">'</span><span class="n">line</span><span class="p">.</span><span class="n">qty</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="s">'</span><span class="w"> </span><span class="na">--</span><span class="w"> </span>orders.csv<span class="w">       </span>CSV<span class="w"> </span>rows,<span class="w"> </span>kept<span class="w"> </span>as<span class="w"> </span>CSV
+</code></pre></div>
+<h3 id="exit-status">Exit status<a class="headerlink" href="#exit-status" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>the script ran and its result was printed</td>
+</tr>
+<tr>
+<td>1</td>
+<td>a runtime error (reported with the script's line); with <code>--test</code>, a result that is false, null or an empty sequence</td>
+</tr>
+<tr>
+<td>2</td>
+<td>a compilation error (each with its line, column and a caret under the place), a usage error, or an input file that cannot be read</td>
+</tr>
+<tr>
+<td>n</td>
+<td>the script's own, with <code>exit(n)</code> (also from inside <code>-n</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><code>--test</code> suits shell conditions: <code>if ush -t 'dir\\*[extension == "log"]'; then ...</code> (true when there is a log file).
+An error shows the script's line:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span><span class="nb">ush</span><span class="w"> </span>'var<span class="w"> </span>x<span class="w"> </span>=<span class="w"> </span>1
+x.nope()'
+<span class="nb">ush</span>:<span class="w"> </span>line<span class="w"> </span>2,<span class="w"> </span>column<span class="w"> </span>3:<span class="w"> </span>Method<span class="w"> </span>named<span class="w"> </span><span class="s">"</span><span class="n">nope</span><span class="s">"</span><span class="w"> </span>not<span class="w"> </span>found,<span class="w"> </span>or<span class="w"> </span>could<span class="w"> </span>not<span class="w"> </span>be<span class="w"> </span>resolved<span class="w"> </span>with<span class="w"> </span>the<span class="w"> </span>given<span class="w"> </span>parameters
+<span class="w">  </span>2<span class="w"> </span><span class="o">|</span><span class="w"> </span>x.nope()
+<span class="w">    </span><span class="o">|</span><span class="w">   </span>^^^^^^
+</code></pre></div>
+<h3 id="scripts">Scripts<a class="headerlink" href="#scripts" title="Permanent link">&para;</a></h3>
+<p>A script file is a Universel script, named with <code>.uel</code>; a first line starting <code>#!</code> is ignored, so a script made executable
+with <code>#!/usr/bin/env ush</code> runs as a command:</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env ush</span>
+<span class="c1">// The files here larger than the first argument, largest first.</span>
+<span class="k">select</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">dir</span><span class="o">\*</span><span class="p">[</span><span class="n">file</span><span class="p">]</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="k">desc</span>
+</code></pre></div>
+<h3 id="quoting">Quoting<a class="headerlink" href="#quoting" title="Permanent link">&para;</a></h3>
+<p>In bash and zsh, write expressions in single quotes, using double-quoted strings inside (or the
+reverse). In cmd and PowerShell, write expressions in double quotes and use Universel's single-quoted strings inside.</p>
+<p><em>Windows quoting guide.</em> <code>ush</code> on Windows is <code>ush.cmd</code>, so cmd reads the command line, also when it is run from
+PowerShell.</p>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>cmd</th>
+<th>PowerShell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"</code> around the expression</td>
+<td>yes: <code>ush "'a' + 'b'"</code></td>
+<td>yes, or single quotes: <code>ush '"a" + "b"'</code></td>
+</tr>
+<tr>
+<td><code>'</code> (Universel strings)</td>
+<td>inside double quotes</td>
+<td>inside double quotes; <code>''</code> inside single quotes</td>
+</tr>
+<tr>
+<td><code>&gt;</code> <code>&lt;</code> <code>\|</code> <code>&amp;</code> <code>^</code></td>
+<td>safe inside double quotes; outside, cmd treats them as redirection, pipes or escapes</td>
+<td>safe inside either quotes</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>safe (<code>ush "10 % 3"</code>), but <code>%NAME%</code> is replaced by cmd's variable <code>NAME</code> if it exists, even inside quotes; in a <code>.cmd</code> file write <code>%%</code></td>
+<td>the same, as cmd runs <code>ush.cmd</code></td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>safe (ush.cmd does not turn on delayed expansion)</td>
+<td>safe</td>
+</tr>
+<tr>
+<td><code>$</code> (<code>$0</code>, <code>${...}</code>)</td>
+<td>safe</td>
+<td>inside double quotes PowerShell expands <code>$name</code>: use single quotes, or write <code>`$</code></td>
+</tr>
+<tr>
+<td><code>\</code> (navigation)</td>
+<td>safe</td>
+<td>safe</td>
+</tr>
+<tr>
+<td><code>"</code> inside the expression</td>
+<td>write <code>\"</code></td>
+<td>in single quotes, as it is</td>
+</tr>
+</tbody>
+</table>
+<p>Paths with backslashes are easiest written with forward slashes (<code>File('C:/data')</code>), which Java accepts. The install
+test <code>install-test.ps1</code> checks these characters through <code>ush.cmd</code>.</p>
+<h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
+<p><code>-f</code>/<code>--file</code>, <code>-e</code>/<code>--expression</code> (for an expression that is also a file's name), <code>--in &lt;format&gt;</code>,
+<code>--out &lt;format&gt;</code>, <code>-j</code>/<code>--json</code>, <code>--jsonl</code>, <code>--csv</code>, <code>--tsv</code>, <code>--yaml</code>, <code>--table</code>, <code>--raw</code>, <code>-0</code>/<code>--null</code>, <code>-n</code>/<code>--each</code>,
+<code>--filter</code>, <code>--assertions on|off|java</code>, <code>-t</code>/<code>--test</code>, <code>-v</code>/<code>--verbose</code> (Universel's diagnostic log and full stack
+traces), <code>--repl</code> (the <a href="#the-interactive-shell">interactive shell</a>), <code>--daemon status|stop|start</code>, <code>--no-daemon</code>,
+<code>--stop</code> (<a href="#the-resident-daemon-ushd">the daemon</a>), <code>--version</code>, <code>-h</code>/<code>--help</code>. Options come before the expression; after it, arguments are <code>args</code> up to <code>--</code>
+and files after it.
+Java options for the launcher may be given in <code>USH_JAVA_OPTS</code> (e.g. <code>-Xmx2g</code>).</p>
+<h3 id="ush-and-lambdas">ush and lambdas<a class="headerlink" href="#ush-and-lambdas" title="Permanent link">&para;</a></h3>
+<p>ush's names are typed (<code>dir</code> and <code>home</code> are paths, <code>stdin</code> the standard input, <code>args</code> and <code>env</code>
+a list and a map), so lambdas, <code>$0</code> and method references work on them too:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">ush</span><span class="w"> </span><span class="s">'</span><span class="p">(</span><span class="n">dir</span><span class="o">\*</span><span class="p">[</span><span class="n">file</span><span class="p">]</span><span class="o">\</span><span class="n">name</span><span class="p">)</span><span class="o">\#[]</span><span class="p">.</span><span class="n">stream</span><span class="p">().</span><span class="n">sorted</span><span class="p">((</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">length</span><span class="p">()).</span><span class="n">toList</span><span class="p">()</span><span class="s">'</span>
+<span class="nb">ush</span><span class="w"> </span><span class="s">'</span><span class="n">stdin</span><span class="p">.</span><span class="n">lines</span><span class="p">.</span><span class="n">stream</span><span class="p">().</span><span class="n">map</span><span class="p">(</span><span class="nc">String</span><span class="o">::</span><span class="n">trim</span><span class="p">).</span><span class="n">filter</span><span class="p">(</span><span class="nv">$0</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">).</span><span class="n">count</span><span class="p">()</span><span class="s">'</span>
+<span class="nb">ush</span><span class="w"> </span><span class="s">'</span><span class="kt">var</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">stdin</span><span class="p">.</span><span class="n">lines</span><span class="p">.</span><span class="n">forEach</span><span class="p">(</span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nv">$0</span><span class="p">.</span><span class="n">length</span><span class="p">());</span><span class="w"> </span><span class="n">total</span><span class="s">'</span>
+</code></pre></div>
+<h3 id="a-working-shell">A working shell<a class="headerlink" href="#a-working-shell" title="Permanent link">&para;</a></h3>
+<p>ush complements bash: programs are run with their arguments as values, never re-read by a
+shell; their output comes back as data; and the working directory and environment can change for what follows.</p>
+<p><strong>Command literals</strong> (<code>$</code> before a string; <a href="../../specification/03-expressions/#313-command-literals">specification 3.13</a>):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">ush</span><span class="w"> </span><span class="s">'</span><span class="n">$</span><span class="s">"git log --oneline -3"</span><span class="p">.</span><span class="n">lines</span><span class="s">'</span><span class="w">                        </span>a<span class="w"> </span>program's<span class="w"> </span>output<span class="w"> </span>as<span class="w"> </span>lines
+<span class="nb">ush</span><span class="w"> </span><span class="s">'</span><span class="kt">var</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"fix: a b"</span><span class="p">;</span><span class="w"> </span><span class="n">$</span><span class="s">"git commit -m </span><span class="si">${</span><span class="n">m</span><span class="si">}</span><span class="s">"'</span><span class="w">             </span>${m}<span class="w"> </span>is<span class="w"> </span>one<span class="w"> </span>argument,<span class="w"> </span>spaces<span class="w"> </span>and<span class="w"> </span>all
+<span class="nb">ush</span><span class="w"> </span><span class="s">'</span><span class="kt">var</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">glob</span><span class="p">(</span><span class="s">"*.log"</span><span class="p">);</span><span class="w"> </span><span class="n">$</span><span class="s">"gzip </span><span class="si">${</span><span class="n">xs</span><span class="si">}</span><span class="s">"'</span><span class="w">                 </span>a<span class="w"> </span>list:<span class="w"> </span>one<span class="w"> </span>argument<span class="w"> </span>an<span class="w"> </span>item
+<span class="nb">ush</span><span class="w"> </span><span class="s">'</span><span class="n">$</span><span class="s">"</span><span class="si">${</span><span class="n">dir</span><span class="o">\*\</span><span class="n">name</span><span class="si">}</span><span class="s"> | sort -r"</span><span class="p">.</span><span class="n">lines</span><span class="s">'</span><span class="w">                      </span>a<span class="w"> </span>value<span class="w"> </span>as<span class="w"> </span>a<span class="w"> </span>pipe's<span class="w"> </span>input
+<span class="nb">ush</span><span class="w"> </span>'$"""
+<span class="w">  </span>git<span class="w"> </span>add<span class="w"> </span><span class="na">-A</span>
+<span class="w">  </span>git<span class="w"> </span>commit<span class="w"> </span><span class="na">-m</span><span class="w"> </span>wip
+<span class="w">  </span>git<span class="w"> </span>push
+<span class="s">""</span>"'<span class="w">                                                        </span>a<span class="w"> </span>block:<span class="w"> </span>a<span class="w"> </span>command<span class="w"> </span>a<span class="w"> </span>line,<span class="w"> </span>output<span class="w"> </span>as<span class="w"> </span>it<span class="w"> </span>comes
+</code></pre></div>
+<ul>
+<li>One command gives its run (<code>out</code>, <code>err</code>, <code>lines</code>, <code>status</code>, <code>ok</code>); a block gives the last one's. <code>&amp;</code> at the end
+  runs it in the background, giving a job (<code>waitFor()</code>, <code>done</code>, <code>status</code>, <code>kill()</code>; <code>jobs()</code>).</li>
+<li><strong>A failing command stops the script</strong> (a <code>CommandFailedException</code>; ush exits with the command's status, as
+  <code>set -e</code>). <code>failing('continue')</code> leaves the status to look at, for the rest of the script (<code>failing('stop')</code> again;
+  <code>USH_FAILING=continue</code> in the environment; <code>:failing continue</code> in the interactive shell; <code>failing('continue')</code> in <code>ushrc.uel</code>).</li>
+</ul>
+<p><strong>The working directory and environment</strong>, for what follows (programs run, relative paths, <code>env(...)</code>, <code>env::</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cd(dir)</code>, <code>cd()</code></td>
+<td>change the working directory (relative to it; <code>~</code> is home); <code>cd()</code> home</td>
+</tr>
+<tr>
+<td><code>pushd(dir)</code>, <code>popd()</code>, <code>dirs()</code></td>
+<td>change it, remembering where it was; go back; the directory and those remembered</td>
+</tr>
+<tr>
+<td><code>cwd()</code></td>
+<td>the working directory (<code>dir</code> is where the script started)</td>
+</tr>
+<tr>
+<td><code>setenv(name, value)</code>, <code>unsetenv(name)</code></td>
+<td>set or remove an environment variable</td>
+</tr>
+<tr>
+<td><code>glob(pattern)</code></td>
+<td>the paths matching <code>*.log</code>, <code>src/**/*.java</code>, <code>{a,b}.txt</code> …, relative to the working directory, sorted</td>
+</tr>
+<tr>
+<td><code>options(args, spec)</code></td>
+<td>a script's options: <code>options(args, {'verbose': false, 'out': 'r.txt', 'n': 10})</code> gives each value and <code>rest</code></td>
+</tr>
+<tr>
+<td><code>jobs()</code>, <code>failing(…)</code></td>
+<td>the background jobs; whether a failing command stops the script</td>
+</tr>
+</tbody>
+</table>
+<p>In command literals, <code>cd</code>, <code>pushd</code>, <code>popd</code> and <code>export NAME=value</code> do the same. <strong>Paths within the working
+directory are shown relative to it</strong> (<code>dir\*</code> prints <code>notes.txt</code>, not its whole path).</p>
+<p><strong>Options for scripts:</strong> <code>--name value</code> or <code>--name=value</code>; a boolean <code>--name</code> (or <code>--no-name</code>); <code>-x</code> for the option
+starting with x, <code>-abc</code> for several boolean ones, <code>-n5</code>; <code>--</code> ends them. Values take the default's type; a list
+default collects every value. An unknown option is an error listing the options. (Write the spec's keys in quotes:
+in ush an unquoted name is looked up.)</p>
+<p><strong>In the interactive shell:</strong> <code>$$</code> switches to <strong>command mode</strong>, where each line is a command (as in <code>$"""…"""</code>,
+with <code>${…}</code> for values), the program has the terminal (an editor or a pager works), Tab completes programs and file
+names, and a failing command shows its status; <code>$$</code> or <code>:uel</code> goes back. <code>:jobs</code> lists the jobs, <code>:failing</code> shows or
+sets the failing mode. <strong><code>~/.universel/ushrc.uel</code></strong> ($UNIVERSEL_HOME/ushrc.uel) is run when the shell starts: its
+values, functions and imports are there for the lines typed, and a function <code>prompt()</code> in it gives the prompt:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// ~/.universel/ushrc.uel</span>
+<span class="kd">import</span><span class="w"> </span><span class="n">java</span><span class="p">.</span><span class="n">time</span><span class="p">.</span><span class="o">*</span>
+<span class="n">failing</span><span class="p">(</span><span class="s">'continue'</span><span class="p">)</span>
+<span class="nc">String</span><span class="w"> </span><span class="n">prompt</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="n">cwd</span><span class="p">().</span><span class="n">name</span><span class="si">}</span><span class="s"> uel&gt; "</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<h3 id="the-interactive-shell">The interactive shell<a class="headerlink" href="#the-interactive-shell" title="Permanent link">&para;</a></h3>
+<p><code>ush</code> with no arguments, on a terminal, is an interactive shell (<code>ush --repl</code> too; with standard input from a file
+or a pipe, it reads its lines from there, without prompts or colour).</p>
+<div class="highlight"><pre><span></span><code><span class="gp">uel&gt; </span><span class="n">files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dir</span><span class="o">\*</span><span class="p">[</span><span class="n">file</span><span class="p">]</span><span class="w">                     </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="n">kept</span><span class="w"> </span><span class="ow">as</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">list</span><span class="o">:</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="n">can</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">used</span><span class="w"> </span><span class="n">again</span><span class="p">)</span>
+…
+<span class="gp">uel&gt; </span><span class="n">files</span><span class="p">.</span><span class="n">size</span><span class="p">()</span>
+12<span class="w"> </span>:<span class="w"> </span>Integer
+<span class="gp">uel&gt; </span><span class="kt">int</span><span class="w"> </span><span class="n">kb</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">bytes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="p">}</span>
+defined<span class="w"> </span>kb(…)
+<span class="gp">uel&gt; </span><span class="k">select</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">kb</span><span class="p">(</span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="ow">as</span><span class="w"> </span><span class="n">kb</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">files</span><span class="w"> </span><span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="k">desc</span><span class="w"> </span><span class="k">limit</span><span class="w"> </span><span class="mi">2</span>
++-----------+-----+
+<span class="o">|</span><span class="w"> </span>name<span class="w">      </span><span class="o">|</span><span class="w"> </span>kb<span class="w">  </span><span class="o">|</span>
+…
+</code></pre></div>
+<ul>
+<li><strong>Line editing and history</strong> (JLine; the history is kept in <code>$UNIVERSEL_HOME/history</code>), and <strong>completion</strong> with
+  Tab: the session's values, functions and the standard names, members after <code>.</code> or <code>\</code>, types, keywords (the same
+  completion as the editors', from the tooling API).</li>
+<li><strong>An unfinished line continues</strong> on the next (<code>...&gt;</code>): an open bracket or string, or an operator or comma at the
+  end. An empty line ends it, to show the error if there is one.</li>
+<li><strong>Results with their type</strong> (<code>42 : Integer</code>, <code>[2,4] : List&lt;Integer&gt;</code>); rows as tables (<code>:table</code>, the default),
+  or as JSON (<code>:json</code>), or as ush prints them (<code>:raw</code>). A list that fits on a line is shown on one; a sequence of
+  more than 1,000 items is cut; output longer than the screen goes through the pager (<code>$PAGER</code>, else <code>less -FRX</code>).</li>
+<li><strong>Kept between lines:</strong> values (<code>x = ...</code>, or a top-level <code>var x = ...</code> or <code>int n = ...</code>), functions and classes
+  (a line that only declares them), and imports. Errors point into the line typed, with a caret.</li>
+<li><strong>Colours:</strong> Universel's own (as in the editors and the showcase): keywords amber, operators teal, strings mint,
+  numbers orange, comments slate; errors red; types muted. None with <code>NO_COLOR</code> set, or on a terminal without colour.</li>
+<li><strong>Ctrl-C</strong> stops a running line (at its next loop turn or function call), or clears the line being typed;
+  <strong>Ctrl-D</strong> or <code>:quit</code> leaves. <code>System.exit</code> is refused, and <code>exit(n)</code> explained, so the shell is not ended by a script.</li>
+<li>It runs in a JVM of its own (not in ushd), as it needs the terminal.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:help</code></td>
+<td>the commands</td>
+</tr>
+<tr>
+<td><code>:type &lt;expr&gt;</code></td>
+<td>the expression's type, without running it</td>
+</tr>
+<tr>
+<td><code>:ast &lt;expr&gt;</code></td>
+<td>its syntax tree</td>
+</tr>
+<tr>
+<td><code>:time &lt;expr&gt;</code></td>
+<td>run it, and say how long it took</td>
+</tr>
+<tr>
+<td><code>:load &lt;file&gt;</code></td>
+<td>run a script file in the session (its values and functions are kept)</td>
+</tr>
+<tr>
+<td><code>:cd [dir]</code></td>
+<td>change the working directory (<code>dir</code>, relative paths, programs run); home without one</td>
+</tr>
+<tr>
+<td><code>:table</code>, <code>:json</code>, <code>:raw</code></td>
+<td>how results are shown</td>
+</tr>
+<tr>
+<td><code>:vars</code></td>
+<td>the session's values, with their types</td>
+</tr>
+<tr>
+<td><code>:reset</code></td>
+<td>forget the session's values, functions, classes and imports</td>
+</tr>
+<tr>
+<td><code>:quit</code> (<code>:exit</code>)</td>
+<td>leave</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-resident-daemon-ushd">The resident daemon, ushd<a class="headerlink" href="#the-resident-daemon-ushd" title="Permanent link">&para;</a></h3>
+<p>A JVM takes a few tenths of a second to start; ushd keeps one running, with Universel initialised and the scripts it
+has compiled cached, so <code>ush</code> answers in milliseconds (about 3 ms for a script run before, 30–50 ms for a new one, on
+a typical Linux machine). The installed <code>ush</code> is a small native program (built by <code>install.sh</code> from
+<code>cli/src/main/c/ush.c</code> when a C compiler is there; otherwise <code>ush</code> starts a JVM each time). It sends the
+command line, the environment, the working directory and, when the script reads it, standard input to ushd, and
+writes back the output, errors and exit status: nothing changes for scripts or for the shell.</p>
+<ul>
+<li><strong>Started on first use</strong>, in the background; one per user, on a Unix domain socket in <code>$UNIVERSEL_HOME/run</code>
+  (<code>ushd.sock</code>, which only its owner can open; its log is <code>ushd.log</code> there).</li>
+<li><strong>Stopped</strong> after 30 minutes without requests (<code>USH_DAEMON_IDLE</code>, e.g. <code>90s</code>, <code>10m</code>, <code>2h</code>), by
+  <code>ush --daemon stop</code>, or when the installation changes (a new <code>install.sh</code> stops it, and a daemon whose jar has been
+  replaced stops at the next request, which a new one then runs).</li>
+<li><code>ush --daemon status</code> (is it running, since when, how many requests), <code>ush --daemon start</code>, <code>ush --daemon stop</code>.</li>
+<li><code>ush --stop</code> stops <strong>every</strong> ushd running as you, whichever installation started it (as Gradle's <code>--stop</code>): each
+  is asked to stop, and one that does not answer (its socket gone, or stuck) is ended. Use it if something seems
+  cached or wrong; the next <code>ush</code> starts a fresh daemon.</li>
+<li><code>ush --no-daemon ...</code> (or <code>USH_NO_DAEMON=1</code>) runs ush in a JVM of its own; so does <code>bin/ush-jvm</code>. ush also falls
+  back to that when the daemon cannot be started.</li>
+<li><strong>Each request is the caller's:</strong> its arguments, environment (<code>env</code>, <code>env(...)</code>, <code>env::</code>), working directory
+  (<code>dir</code>; relative paths given to <code>path(...)</code>, <code>fs::</code>, file operations and input files; programs run by <code>run</code> and
+  <code>sh</code>, which also get the caller's environment) and standard streams. Each script is compiled into its own class
+  loader. The daemon's sandbox allows everything but ending the JVM: <code>System.exit</code> is a compile error (<code>exit(n)</code> ends
+  the script with n, as always).</li>
+<li><strong>Ctrl-C</strong> ends the client, and the daemon then stops the script at its next loop turn or function call.</li>
+<li><strong>Differences from a JVM of its own:</strong> Java's classes used directly with a relative path (<code>java.io.File('a.txt')</code>,
+  <code>java.nio.file.Path.of('a.txt')</code>) resolve against the daemon's directory, which is empty, not the caller's: use
+  <code>path('a.txt')</code>, or <code>dir</code> (<code>dir\'a.txt'</code>). Output written with Java's <code>System.out</code> directly goes to the daemon's
+  log; Universel's <code>println</code> and the result go to the caller. Requests run at the same time, in one JVM: a script
+  that changes the JVM's state (system properties, static fields) changes it for the others.</li>
+<li>Windows: <code>ush.cmd</code> starts a JVM each time ○ (ushd on Windows is not built).</li>
+</ul>
+<h2 id="uelc-the-universel-compiler">uelc, the Universel compiler<a class="headerlink" href="#uelc-the-universel-compiler" title="Permanent link">&para;</a></h2>
+<p><code>uelc</code> compiles <code>.uel</code> files together, ahead of time, into classes that run with only the runtime (installed beside it
+as <code>lib/universel-runtime.jar</code>, the runtime and its dependencies in one jar):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">uelc</span><span class="w"> </span><span class="na">-d</span><span class="w"> </span>classes<span class="w"> </span>src<span class="w">                                    </span><span class="c1"># every .uel file in src and below</span>
+<span class="nb">java</span><span class="w"> </span><span class="na">-cp</span><span class="w"> </span>classes:~/.universel/lib/universel-runtime.jar<span class="w"> </span>Report<span class="w"> </span>10<span class="w"> </span>20<span class="w">      </span><span class="c1"># as: ush src/report.uel 10 20</span>
+<span class="nb">uelc</span><span class="w"> </span><span class="na">--jar</span><span class="w"> </span>app.jar<span class="w"> </span><span class="na">--main</span><span class="w"> </span>Report<span class="w"> </span>src<span class="w">                   </span><span class="c1"># to a jar, with its Main-Class</span>
+<span class="nb">uelc</span><span class="w"> </span><span class="na">-d</span><span class="w"> </span>classes<span class="w"> </span><span class="na">-cp</span><span class="w"> </span>lib/pricing.jar<span class="w"> </span>src/report.uel<span class="w">     </span><span class="c1"># using classes compiled before, or Java's</span>
+</code></pre></div>
+<ul>
+<li>Each file becomes a class named after it (<code>report.uel</code> is <code>Report</code>, in the file's package), with
+  <code>run(Object binding)</code> and <code>main(String[] args)</code> (<a href="../../specification/02-scripts-and-statements/#214-files-compiled-as-units">specification 2.14</a>; from Java,
+  <a href="../01-java-api/#files-compiled-as-units">compileUnits</a>).</li>
+<li>Errors are listed by file, <code>src/report.uel: error: …</code>; the exit status is 1 if there are any, 2 for a problem with
+  the command, and 0 otherwise (then nothing is printed, unless <code>-v</code>, which lists each class written).</li>
+<li>On Windows, the class path separator is <code>;</code> (<code>java -cp classes;%LOCALAPPDATA%\Universel\lib\universel-runtime.jar Report</code>).</li>
+<li>A compiled program has Universel's own domains (<code>env::HOME</code>, <code>sys::'user.home'</code>, <code>fs::…</code>, <code>cp::…</code>) and its
+  extensions' when it runs.</li>
+</ul>
+<h2 id="the-maven-plugin">The Maven plugin<a class="headerlink" href="#the-maven-plugin" title="Permanent link">&para;</a></h2>
+<p><code>universel-maven-plugin</code> (goal prefix <code>universel</code>) compiles a module's Universel sources with its Java:</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Phase</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generate-stubs</code></td>
+<td><code>generate-sources</code></td>
+<td>writes Java stubs of <code>src/main/universel</code>'s types (declarations only) to <code>target/generated-sources/universel-stubs</code>, for the module's Java to compile against; only where the module has Java sources</td>
+</tr>
+<tr>
+<td><code>compile</code></td>
+<td><code>process-classes</code></td>
+<td>compiles <code>src/main/universel</code> to <code>target/classes</code>, after the Java, against the compile class path and the module's Java classes; the stubs' classes are replaced</td>
+</tr>
+<tr>
+<td><code>generate-test-stubs</code></td>
+<td><code>generate-test-sources</code></td>
+<td>as <code>generate-stubs</code>, for <code>src/test/universel</code></td>
+</tr>
+<tr>
+<td><code>testCompile</code></td>
+<td><code>process-test-classes</code></td>
+<td>compiles <code>src/test/universel</code> to <code>target/test-classes</code>; Surefire runs the tests among them</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Property</th>
+<th>Default</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sourceDirectory</code>, <code>testSourceDirectory</code></td>
+<td></td>
+<td><code>src/main/universel</code>, <code>src/test/universel</code></td>
+<td>where the sources are</td>
+</tr>
+<tr>
+<td><code>stubs</code></td>
+<td><code>universel.stubs</code></td>
+<td><code>auto</code></td>
+<td><code>auto</code> (where there is Java), <code>always</code>, <code>never</code></td>
+</tr>
+<tr>
+<td><code>failOnError</code></td>
+<td><code>universel.failOnError</code></td>
+<td><code>true</code></td>
+<td>errors fail the build (else they are only reported)</td>
+</tr>
+<tr>
+<td><code>skip</code></td>
+<td><code>universel.skip</code></td>
+<td><code>false</code></td>
+<td>skips every goal; <code>maven.test.skip</code> skips the test goals</td>
+</tr>
+<tr>
+<td><code>verbose</code></td>
+<td><code>universel.verbose</code></td>
+<td><code>false</code></td>
+<td>the compiler's own log</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The module needs <code>universel-runtime</code> as a dependency (its classes run with it).</li>
+<li>○ The plugin and the jars are not published to Maven Central: install them into the local repository from the
+  Universel sources (<code>./mvnw install</code>).</li>
+<li>Errors as <code>file:[line,column] message</code>; the build fails on any.</li>
+<li>A file's own class (its functions) has no stub: Java uses a module's Universel classes (and calls files' functions
+  in other modules, compiled before). A Java class extending a Universel one has its superclass's constructors; a
+  Universel class extending a Java class with no constructor taking nothing is not stubbed for Java to use.</li>
+</ul>
+<h2 id="editors-and-the-language-server">Editors and the language server<a class="headerlink" href="#editors-and-the-language-server" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uel-lsp</code></td>
+<td>the language server (Language Server Protocol over standard input and output), installed by <code>install.sh</code>; <code>UEL_LSP_JAVA_OPTS</code> for its Java</td>
+</tr>
+<tr>
+<td>Features</td>
+<td>diagnostics as you type, completion (<code>.</code> <code>\</code> <code>:</code> <code>@</code> trigger it), signature help (<code>(</code> <code>,</code>), hover, document symbols, go to definition within a file</td>
+</tr>
+<tr>
+<td>Class path</td>
+<td><code>initializationOptions: {"classpath": [...]}</code>, else the workspace's Maven project (<code>target/classes</code>, <code>target/test-classes</code>, its dependencies)</td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td><code>editors/vscode</code>: the language, the grammar, the bundled server; settings <code>universel.server.command</code>, <code>universel.java.home</code>, <code>universel.server.classpath</code></td>
+</tr>
+<tr>
+<td>IntelliJ IDEA</td>
+<td><code>editors/intellij</code> (2026.1 and later): file type, colours (<em>Color Scheme | Universel</em>), comments, brackets, the server through IntelliJ's LSP support, line breakpoints and the debugger's position mapping</td>
+</tr>
+<tr>
+<td>Grammar</td>
+<td><code>editors/syntax/universel.tmLanguage.json</code> (TextMate), for VS Code and other editors</td>
+</tr>
+<tr>
+<td>Debugging</td>
+<td>classes carry their <code>.uel</code> file, lines, and parameters' and locals' names (<code>LocalVariableTable</code>): any JDWP debugger stops at, shows and steps through <code>.uel</code> lines</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../08-standard-library/" class="md-footer__link md-footer__link--prev" aria-label="Previous: The standard library">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                The standard library
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../specification/" class="md-footer__link md-footer__link--next" aria-label="Next: Universel Language Specification">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Universel Language Specification
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © Orthodox Group Limited, all rights reserved
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

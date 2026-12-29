@@ -1,0 +1,2413 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universel, a language for the JVM to navigate, query and transform any data, and to write whole programs.">
+      
+      
+      
+        <link rel="canonical" href="https://orthodox-engineering.github.io/universel-docs/reference/08-standard-library/">
+      
+      
+        <link rel="prev" href="../07-classes/">
+      
+      
+        <link rel="next" href="../09-tools/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/brand/icon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>The standard library - Universel</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/brand/site.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-standard-library" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Universel" class="md-header__button md-logo" aria-label="Universel" data-md-component="logo">
+      
+  <img src="../../assets/brand/mark-on-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Universel
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The standard library
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user-guide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../specification/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specification
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cheat-sheet/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cheat sheet
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Java API
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Universel" class="md-nav__button md-logo" aria-label="Universel" data-md-component="logo">
+      
+  <img src="../../assets/brand/mark-on-dark.svg" alt="logo">
+
+    </a>
+    Universel
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user-guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/02-values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/03-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/04-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Variables, statements and loops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/05-collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Collections and ranges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/06-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/07-functions-and-lambdas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Functions and lambdas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/08-files-json-xml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Files, JSON, CSV, YAML and XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/09-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Types and conversions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/10-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. When things go wrong
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/11-the-standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. The standard library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/12-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Programs: compiling several files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/13-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Classes, interfaces, records and enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/14-editors-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Editors and debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/15-embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Embedding Universel in Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-java-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running Universel from Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-syntax-and-values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syntax and values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation and select
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-functions-and-lambdas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions and lambdas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-types-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes and interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The standard library
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The standard library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#printing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Printing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regular-expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regular expressions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dates-and-times" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dates and times
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CSV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YAML
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running programs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#odds-and-ends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odds and ends
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../specification/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specification
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/01-lexical-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Lexical structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/02-scripts-and-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Scripts and statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/03-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/04-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/05-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/06-reserved-syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Reserved syntax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/07-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Classes, interfaces, records and enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specification/appendix-a-grammar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix A. Grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#printing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Printing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regular-expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regular expressions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dates-and-times" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dates and times
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CSV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YAML
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running programs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#odds-and-ends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odds and ends
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="the-standard-library">The standard library<a class="headerlink" href="#the-standard-library" title="Permanent link">&para;</a></h1>
+<p class="uel-showcase-note">Each example's <b>Try it</b> opens it in the Universel Showcase on your own machine: start it with <code>docker run --rm -p 127.0.0.1:8080:8080 lamerexter/universel-showcase</code>.</p>
+
+<p>Part of the <a href="../">Reference Guide</a>: the functions and namespaces there in every script without an import. By
+example in the User Guide's <a href="../../user-guide/11-the-standard-library/">The standard library</a> and
+<a href="../../user-guide/08-files-json-xml/">Files, JSON and XML</a>. Universel's own: they take and give Universel values and
+behave the same on every system. In these examples, <code>--&gt;</code> shows a line the script prints.</p>
+<h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
+<p>Each area links to its section below.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Functions</th>
+<th>Namespaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#printing">Printing</a></td>
+<td><code>print</code>, <code>println</code>, <code>printf</code>, <code>eprintln</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#files">Files</a></td>
+<td><code>path</code>, <code>tempFile</code>, <code>tempDir</code>; on paths: <code>write</code>, <code>append</code>, <code>writeLines</code>, <code>copyTo</code>, <code>moveTo</code>, <code>mkdirs</code>, <code>delete</code></td>
+<td><code>Json</code>, <code>Xml</code></td>
+</tr>
+<tr>
+<td><a href="#sequences">Sequences</a></td>
+<td><code>sort</code>, <code>sortBy</code>, <code>sortByDescending</code>, <code>distinct</code>, <code>reverse</code>, <code>count</code>, <code>skip</code>, <code>chunk</code>, <code>toMap</code> (and <a href="../05-functions-and-lambdas/">the terminal functions</a>)</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#text">Text</a></td>
+<td><code>padLeft</code>, <code>padRight</code>, <code>find</code>, <code>findAll</code>, <code>replaceRegex</code>, <code>replaceAllRegex</code>, <code>base64Encode</code>, <code>base64Decode</code>, <code>base64DecodeBytes</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#regular-expressions">Regular expressions</a></td>
+<td>pattern literals (<code>~`(\d+)`i</code>), <code>matches</code>, <code>=~</code>, groups as <code>$1</code> and <code>$name</code></td>
+<td><code>Regex</code>, <code>Match</code></td>
+</tr>
+<tr>
+<td><a href="#dates-and-times">Dates and times</a></td>
+<td><code>now</code>, <code>today</code>, <code>date</code>, <code>time</code>, <code>dateTime</code>, <code>duration</code>, <code>format</code></td>
+<td><code>java.time</code></td>
+</tr>
+<tr>
+<td><a href="#csv">CSV</a></td>
+<td></td>
+<td><code>Csv</code></td>
+</tr>
+<tr>
+<td><a href="#yaml">YAML</a></td>
+<td></td>
+<td><code>Yaml</code></td>
+</tr>
+<tr>
+<td><a href="#running-programs">Running programs</a></td>
+<td><code>run</code>, <code>sh</code>, <code>exit</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#http">HTTP</a></td>
+<td></td>
+<td><code>Http</code></td>
+</tr>
+<tr>
+<td><a href="#tables">Tables</a></td>
+<td><code>table(rows)</code>, <code>table(rows, columns)</code>, <code>rows.table()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#safety">Safety</a></td>
+<td><code>tryOrNull</code>, <code>tryOr</code>, <code>tryOrElse</code>, <code>attempt</code></td>
+<td><code>Safety</code>, <code>Attempt</code></td>
+</tr>
+<tr>
+<td><a href="#odds-and-ends">Odds and ends</a></td>
+<td><code>env</code>, <code>sleep</code>, <code>uuid</code>, <code>random</code>, <code>assert</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="printing">Printing<a class="headerlink" href="#printing" title="Permanent link">&para;</a></h2>
+<p><code>print</code>, <code>println</code>, <code>printf</code>, <code>eprintln</code> (to the standard error). Several values are separated by spaces;
+lists and maps print as JSON, as ush prints them.</p>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Printing</span><a class="uel-try" href="http://localhost:8080/#/reference/08-standard-library/1" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="n">println</span><span class="p">(</span><span class="s">'total'</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="p">{</span><span class="s">'a'</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">})</span>&#10;<span class="n">printf</span><span class="p">(</span><span class="s">'%s: %.2f%n'</span><span class="p">,</span><span class="w"> </span><span class="s">'pi'</span><span class="p">,</span><span class="w"> </span><span class="mf">3.14159</span><span class="p">)</span></code></pre></div><div class="uel-printed">total 3 [1,2] {&quot;a&quot;:1}</div><div class="uel-printed">pi: 3.14</div><div class="uel-result">null</div></div>
+
+<p>From Java, printing goes to <code>System.out</code> (and <code>System.err</code>), or to the streams set with <code>Console.redirect(out, err)</code>
+on the thread running the script; in ush, it goes where ush's output goes, in order with the results.</p>
+<h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">&para;</a></h2>
+<p>A path's members read it (<code>text</code>, <code>lines</code>, <code>json</code>, <code>xml</code>, <code>size</code>, <code>exists</code> ...); these write:
+<code>write(text)</code>, <code>append(text)</code>, <code>writeLines(sequence)</code>, <code>copyTo(path)</code>, <code>moveTo(path)</code>, <code>mkdirs()</code>, <code>delete()</code> (a
+directory with all it holds; false if there was nothing). Writing creates the directories a file needs; text is
+UTF-8; a value that is not text is written as ush shows it (a list as JSON). They work on <code>File</code>s too, and on paths
+known only at runtime. <code>path(text)</code> and <code>path(first, second)</code> make paths; <code>tempFile()</code> and <code>tempDir()</code> new ones.
+<code>Json.read(path)</code>, <code>Json.write(value, path)</code> (indented), <code>Xml.read(path)</code> and <code>Xml.write(node, path)</code> read and write
+files. A failure names the path and the reason: <code>Cannot read /x.txt: no such file or directory</code>.</p>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Writing and copying files</span><a class="uel-try" href="http://localhost:8080/#/reference/08-standard-library/2" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="kt">var</span><span class="w"> </span><span class="n">dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tempDir</span><span class="p">()</span>&#10;<span class="n">path</span><span class="p">(</span><span class="n">dir</span><span class="p">,</span><span class="w"> </span><span class="s">'a/b.txt'</span><span class="p">).</span><span class="n">write</span><span class="p">(</span><span class="s">'one'</span><span class="p">).</span><span class="n">copyTo</span><span class="p">(</span><span class="n">path</span><span class="p">(</span><span class="n">dir</span><span class="p">,</span><span class="w"> </span><span class="s">'c.txt'</span><span class="p">)).</span><span class="n">text</span></code></pre></div><div class="uel-result">one</div></div>
+
+<p>To test whether a file exists, write <code>path(dir, 'name').exists</code>: <code>dir\'name'</code> steps to a child, and is null when there
+is no such child.</p>
+<h2 id="sequences">Sequences<a class="headerlink" href="#sequences" title="Permanent link">&para;</a></h2>
+<p>As well as the <a href="../02-syntax-and-values/#collections">terminal functions</a> (<code>first</code>, <code>sum</code>, <code>take</code> ...), every
+sequence (a list, set, range, stream, JSON array, a value known only at runtime, or null as an empty one) has:
+<code>sort()</code> (natural order, nulls last), <code>sortBy(key)</code> and <code>sortByDescending(key)</code> (by the key a function gives each
+item), <code>distinct()</code>, <code>reverse()</code>, <code>count()</code> and <code>count(p)</code>, <code>skip(n)</code> (lazy, as <code>take(n)</code>), <code>chunk(n)</code> (lists of <code>n</code>)
+and <code>toMap(key, value)</code>. Each gives a list (<code>toMap</code> a map, <code>count</code> an int). A Java method of the same name on the
+receiver is used instead (<code>Stream.count()</code>, <code>Stream.skip(n)</code>).</p>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Sequence functions</span><a class="uel-try" href="http://localhost:8080/#/reference/08-standard-library/3" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="kt">var</span><span class="w"> </span><span class="n">people</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[{</span><span class="s">'name'</span><span class="o">:</span><span class="w"> </span><span class="s">'Cy'</span><span class="p">,</span><span class="w"> </span><span class="s">'age'</span><span class="o">:</span><span class="w"> </span><span class="mi">40</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">'name'</span><span class="o">:</span><span class="w"> </span><span class="s">'Ann'</span><span class="p">,</span><span class="w"> </span><span class="s">'age'</span><span class="o">:</span><span class="w"> </span><span class="mi">31</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">'name'</span><span class="o">:</span><span class="w"> </span><span class="s">'Bo'</span><span class="p">,</span><span class="w"> </span><span class="s">'age'</span><span class="o">:</span><span class="w"> </span><span class="mi">31</span><span class="p">}]</span>&#10;<span class="p">[</span><span class="n">people</span><span class="p">.</span><span class="n">sortBy</span><span class="p">(</span><span class="nv">$0</span><span class="p">.</span><span class="n">age</span><span class="p">)</span><span class="o">\</span><span class="n">name</span><span class="o">\#[]</span><span class="p">,</span>&#10;<span class="w"> </span><span class="p">[</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">].</span><span class="n">count</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">),</span>&#10;<span class="w"> </span><span class="p">[</span><span class="s">'tea'</span><span class="p">,</span><span class="w"> </span><span class="s">'cake'</span><span class="p">].</span><span class="n">toMap</span><span class="p">(</span><span class="nv">$0</span><span class="p">,</span><span class="w"> </span><span class="nv">$0</span><span class="p">.</span><span class="n">length</span><span class="p">()),</span>&#10;<span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">..</span><span class="mi">7</span><span class="p">).</span><span class="n">chunk</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>&#10;<span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">].</span><span class="k">distinct</span><span class="p">().</span><span class="n">sort</span><span class="p">().</span><span class="n">reverse</span><span class="p">()]</span></code></pre></div><div class="uel-result">[[Ann, Bo, Cy], 2, {tea=3, cake=4}, [[1, 2, 3], [4, 5, 6], [7]], [3, 2, 1]]</div></div>
+
+<h2 id="text">Text<a class="headerlink" href="#text" title="Permanent link">&para;</a></h2>
+<p>As well as Java's string methods (<code>matches(re)</code>, <code>replace(text, with)</code>, which replaces plain text, <code>split(re)</code>,
+<code>lines()</code> ...), every string has <code>padLeft(n)</code>, <code>padLeft(n, c)</code>, <code>padRight(n)</code>, <code>padRight(n, c)</code>, <code>find(re)</code> (the first
+match of a regular expression, or null), <code>findAll(re)</code> (a list of every match), and <code>replaceRegex(re, with)</code> and
+<code>replaceAllRegex(re, with)</code> (the first or every match replaced; <code>$1</code> and <code>${name}</code> refer to groups, <code>\\$</code> is a <code>$</code>), <code>base64Encode()</code> (its UTF-8 bytes in Base64), <code>base64Decode()</code> (the UTF-8 text Base64 encodes; URL-safe
+Base64 read too) and <code>base64DecodeBytes()</code> (the bytes); the functions <code>base64Encode(textOrBytes)</code>, <code>base64Decode(text)</code>
+and <code>base64DecodeBytes(text)</code> do the same, and encode bytes too. A match has
+<code>text</code>, <code>start</code>, <code>end</code> (exclusive), <code>groups</code> (each bracketed group's text, null if it took no part), <code>group(n)</code> (0 the
+whole match) and <code>group(name)</code> for <code>(?&lt;name&gt;...)</code>; it shows as its text. A backslash in a quoted string literal is
+written twice, <code>'\\d+'</code>; in a raw string or a pattern literal it is written once (<code>~`\d+`</code>,
+<a href="#regular-expressions">below</a>). A bad expression is an <code>IllegalArgumentException</code> (<code>Not a regular expression: ...</code>).</p>
+<h2 id="regular-expressions">Regular expressions<a class="headerlink" href="#regular-expressions" title="Permanent link">&para;</a></h2>
+<p><a href="../../specification/03-expressions/#311-regular-expressions">Specification 3.11</a>. A pattern literal is <code>~</code> before a string, its contents raw: <code>~`(\d+)`</code>,
+<code>~'\w+'</code>, <code>~"^${prefix}-\d+"</code> (a <code>${…}</code> matched as literal text), with flags after it (<code>i</code> ignore case, <code>m</code> multi-line,
+<code>s</code> dot matches line breaks, <code>x</code> comments, <code>u</code> Unicode case); a bad one is a compile error. It is a <code>Regex</code>: <code>matches</code>,
+<code>find</code>, <code>findAll</code>, <code>replace</code>, <code>replaceAll</code>, <code>split</code>, <code>pattern</code>, <code>flags</code>; <code>Regex(text, flags)</code> makes one at runtime; the
+text functions above take one too. <code>text matches re</code> (the whole text), <code>text contains re</code> and <code>text =~ re</code> (the first
+match, or null). In a condition (<code>if</code>, <code>while</code>, <code>&amp;&amp;</code>, <code>? :</code>, a <code>switch</code> case: <code>case ~`E(\d+)` -&gt;</code>) a successful match binds
+<code>$0</code>, <code>$1</code> … and <code>$name</code> in what it guards. A raw string, <code>`C:\Users`</code>, keeps its backslashes too.</p>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Regular expressions and the groups a match binds</span><a class="uel-try" href="http://localhost:8080/#/reference/08-standard-library/4" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="kt">var</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'deploy 12 to 34'</span>&#10;<span class="kt">var</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span>&#10;<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">line</span><span class="w"> </span><span class="o">=~</span><span class="w"> </span><span class="o">~</span><span class="s">`(\d+) to (?&lt;to&gt;\d+)`</span><span class="p">)</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="nv">$1</span><span class="si">}</span><span class="s">-&gt;</span><span class="si">${</span><span class="n">$to</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>&#10;<span class="n">out</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="s">'2026-12-25'</span><span class="w"> </span><span class="ow">matches</span><span class="w"> </span><span class="o">~</span><span class="s">`\d{4}-\d\d-\d\d`</span><span class="p">)</span>&#10;<span class="n">out</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="s">'ABC'</span><span class="p">.</span><span class="n">replaceAllRegex</span><span class="p">(</span><span class="o">~</span><span class="s">`b`</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="s">'-'</span><span class="p">))</span>&#10;<span class="n">out</span></code></pre></div><div class="uel-result">[12-&gt;34, true, A-C]</div></div>
+
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Matching and padding text</span><a class="uel-try" href="http://localhost:8080/#/reference/08-standard-library/5" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="p">[</span><span class="s">'2026-11-11'</span><span class="p">.</span><span class="n">find</span><span class="p">(</span><span class="s">'(?&lt;year&gt;</span><span class="se">\\</span><span class="s">d+)-(?&lt;month&gt;</span><span class="se">\\</span><span class="s">d+)'</span><span class="p">).</span><span class="k">group</span><span class="p">(</span><span class="s">'month'</span><span class="p">),</span>&#10;<span class="w"> </span><span class="s">'a=1, b=22'</span><span class="p">.</span><span class="n">findAll</span><span class="p">(</span><span class="s">'(</span><span class="se">\\</span><span class="s">w)=(</span><span class="se">\\</span><span class="s">d+)'</span><span class="p">)</span><span class="o">\</span><span class="k">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">\#[]</span><span class="p">,</span>&#10;<span class="w"> </span><span class="s">'ab'</span><span class="p">.</span><span class="n">padRight</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">'|'</span><span class="p">]</span></code></pre></div><div class="uel-result">[11, [1, 22], ab  |]</div></div>
+
+<h2 id="dates-and-times">Dates and times<a class="headerlink" href="#dates-and-times" title="Permanent link">&para;</a></h2>
+<p><code>java.time</code> is imported by default. <code>now()</code> (the local date and time), <code>today()</code>,
+<code>date('2026-11-11')</code> or <code>date(2026, 11, 11)</code>, <code>time('10:15')</code> or <code>time(10, 15)</code>, <code>dateTime('2026-11-11 10:15')</code> (a
+<code>T</code> or a space) and <code>duration('90s')</code> (numbers each with a unit: <code>ms</code>, <code>s</code>, <code>m</code>, <code>h</code>, <code>d</code> of 24 hours, <code>w</code>; so <code>1h30m</code>,
+<code>1.5h</code>, <code>7d</code>; or ISO-8601 <code>PT5M</code>). Every date and time has <code>format(pattern)</code> (<code>yyyy</code>, <code>MM</code>, <code>dd</code>, <code>HH</code>, <code>mm</code>, <code>ss</code>,
+<code>EEE</code>, <code>MMM</code> ..., names in English) as well as Java's methods. Dates compare (<code>&lt;</code>, <code>between</code>, <code>sort()</code>, also with a
+file's <code>lastModified</code>); a date or time plus or minus a duration is a date or time; one date (or time) less another is
+the <code>Duration</code> between them; durations add, subtract and compare (<code>duration('1h') + duration('5m')</code>,
+<code>duration('90m') &gt;= duration('1h')</code>). A text that is not a date says how one is written: <code>Not a date: '11/11/2026' (a date is
+written as 2026-11-11)</code>.</p>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Dates, times and durations</span><a class="uel-try" href="http://localhost:8080/#/reference/08-standard-library/6" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="kt">var</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">date</span><span class="p">(</span><span class="s">'2026-11-11'</span><span class="p">)</span>&#10;<span class="p">[</span><span class="n">d</span><span class="p">.</span><span class="n">format</span><span class="p">(</span><span class="s">'EEE d MMM yyyy'</span><span class="p">),</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">duration</span><span class="p">(</span><span class="s">'7d'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="s">'2026-12-25'</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">d</span><span class="p">).</span><span class="n">toDays</span><span class="p">(),</span>&#10;<span class="w"> </span><span class="n">dateTime</span><span class="p">(</span><span class="s">'2026-11-11 10:00'</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">duration</span><span class="p">(</span><span class="s">'1h30m'</span><span class="p">)]</span></code></pre></div><div class="uel-result">[Wed 11 Nov 2026, 2026-11-04, 44, 2026-11-11T11:30]</div></div>
+
+<h2 id="csv">CSV<a class="headerlink" href="#csv" title="Permanent link">&para;</a></h2>
+<p><code>Csv.parse(text)</code> gives the rows as maps keyed by the header line; <code>Csv.read(path)</code> and a path's
+<code>csv</code> read a file, <code>stdin.csv</code> standard input. Values written as numbers (as JSON writes them: <code>42</code>, <code>-1.5</code>; not <code>007</code>)
+are numbers, so <code>rows[qty &gt; 1]</code> works; other values, and quoted ones, are text. Options are built fluently:
+<code>Csv.options().separator(';').header(false).numbers(false)</code> (no header: each row a list; no numbers:
+every value text), or a map of the same names. <code>Csv.write(rows)</code> writes maps
+(a header of their keys, in the order first met) or lists, quoting where needed (RFC 4180);
+<code>Csv.write(rows, path)</code> writes a file, <code>Csv.write(rows, path, options)</code> with options. A row with more values than the
+header, or an unclosed quote, is an error naming its line.</p>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Reading and writing CSV</span><a class="uel-try" href="http://localhost:8080/#/reference/08-standard-library/7" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="kt">var</span><span class="w"> </span><span class="n">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Csv</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="s">'sku,qty</span><span class="se">\n</span><span class="s">A1,2</span><span class="se">\n</span><span class="s">"B2, large",5</span><span class="se">\n</span><span class="s">'</span><span class="p">)</span>&#10;<span class="n">println</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="n">qty</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">]</span><span class="o">\</span><span class="n">sku</span><span class="o">\#[]</span><span class="p">)</span>&#10;<span class="n">print</span><span class="p">(</span><span class="nc">Csv</span><span class="p">.</span><span class="n">write</span><span class="p">([{</span><span class="s">'sku'</span><span class="o">:</span><span class="w"> </span><span class="s">'A1'</span><span class="p">,</span><span class="w"> </span><span class="s">'qty'</span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">'sku'</span><span class="o">:</span><span class="w"> </span><span class="s">'B, 2'</span><span class="p">,</span><span class="w"> </span><span class="s">'qty'</span><span class="o">:</span><span class="w"> </span><span class="mi">5</span><span class="p">}]))</span></code></pre></div><div class="uel-printed">[&quot;B2, large&quot;]</div><div class="uel-printed">sku,qty</div><div class="uel-printed">A1,2</div><div class="uel-printed">&quot;B, 2&quot;,5</div><div class="uel-result">null</div></div>
+
+<h2 id="yaml">YAML<a class="headerlink" href="#yaml" title="Permanent link">&para;</a></h2>
+<p><code>Yaml.parse(text)</code> reads YAML into the same values as JSON: maps (text keys, in order), lists,
+and YAML 1.2's numbers, <code>true</code>/<code>false</code> and <code>null</code>/<code>~</code>; anything else, <code>yes</code> and dates included, is text. So it
+navigates as JSON does, on every axis. Comments are skipped, anchors and aliases followed; <code>Yaml.parseAll(text)</code> gives
+a list of the documents in a text separated by <code>---</code>. <code>Yaml.read(path)</code>, a path's <code>yaml</code> and <code>stdin.yaml</code> read;
+<code>Yaml.write(value)</code> writes block style (multi-line text as a <code>|</code> block; text that would read as another value
+quoted), <code>Yaml.write(value, path)</code> a file. Text that is not YAML says where: <code>Not YAML: ... line 1, column 4</code>.</p>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Reading and writing YAML</span><a class="uel-try" href="http://localhost:8080/#/reference/08-standard-library/8" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="kt">var</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Yaml</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="s">'server:</span><span class="se">\n</span><span class="s">  port: 8080</span><span class="se">\n</span><span class="s">  hosts: [a, b]</span><span class="se">\n</span><span class="s">'</span><span class="p">)</span>&#10;<span class="n">println</span><span class="p">(</span><span class="n">config</span><span class="p">.</span><span class="n">server</span><span class="p">.</span><span class="n">port</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="n">server</span><span class="p">.</span><span class="n">hosts</span><span class="p">.</span><span class="n">size</span><span class="p">())</span>&#10;<span class="nc">Yaml</span><span class="p">.</span><span class="n">write</span><span class="p">({</span><span class="s">'name'</span><span class="o">:</span><span class="w"> </span><span class="s">'Ann'</span><span class="p">,</span><span class="w"> </span><span class="s">'tags'</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s">'a'</span><span class="p">,</span><span class="w"> </span><span class="s">'b'</span><span class="p">]}).</span><span class="n">replace</span><span class="p">(</span><span class="s">'</span><span class="se">\n</span><span class="s">'</span><span class="p">,</span><span class="w"> </span><span class="s">'|'</span><span class="p">)</span></code></pre></div><div class="uel-printed">8082</div><div class="uel-result">name: Ann|tags:|  - a|  - b|</div></div>
+
+<h2 id="running-programs">Running programs<a class="headerlink" href="#running-programs" title="Permanent link">&para;</a></h2>
+<p><code>run(program, args...)</code> runs a program with its arguments, each given as it is (no
+shell, no quoting; a list gives several), the same on every system, and waits for it. <code>sh(command)</code> gives a command
+line to the system's shell (<code>sh -c</code>, or <code>cmd /c</code> on Windows), for pipes and redirection. Both give a run: <code>status</code>,
+<code>ok</code> (status 0), <code>out</code>, <code>err</code> and <code>lines</code> (of <code>out</code>); it shows as its output, so <code>ush "sh('ls')"</code> prints the listing.
+A map as the last argument is options: <code>input</code> (text, or a sequence of lines), <code>dir</code> (where to run) and <code>env</code>
+(variables to add). A failing program is not an error (its status says so); one that cannot be started is
+(<code>Cannot run x: no such program</code>). <code>exit(status)</code> ends the script: ush exits with the status; from Java, <code>execute</code>
+throws <code>ScriptExit</code> (it never ends the Java program).</p>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Running a shell command</span><a class="uel-try" href="http://localhost:8080/#/reference/08-standard-library/9" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="kt">var</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sh</span><span class="p">(</span><span class="s">'exit 4'</span><span class="p">)</span>&#10;<span class="s">"</span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="n">status</span><span class="si">}</span><span class="s"> </span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="n">ok</span><span class="si">}</span><span class="s"> </span><span class="si">${</span><span class="n">sh</span><span class="p">(</span><span class="s">'echo hi'</span><span class="p">)</span><span class="si">}</span><span class="s">"</span></code></pre></div><div class="uel-result">4 false hi</div></div>
+
+<div class="highlight"><pre><span></span><code>run('git',<span class="w"> </span><span class="s">'</span><span class="n">log</span><span class="s">'</span>,<span class="w"> </span><span class="s">'</span><span class="o">--</span><span class="n">oneline</span><span class="s">'</span>,<span class="w"> </span><span class="s">'</span><span class="o">-</span><span class="mi">3</span><span class="s">'</span>).lines<span class="w">        </span>//<span class="w"> </span>three<span class="w"> </span>lines
+run('sort',<span class="w"> </span>{'input':<span class="w"> </span>['b',<span class="w"> </span><span class="s">'</span><span class="n">a</span><span class="s">'</span>]}).lines<span class="w">           </span>//<span class="w"> </span>[a,<span class="w"> </span>b]
+run('make',<span class="w"> </span><span class="s">'</span><span class="n">test</span><span class="s">'</span>,<span class="w"> </span>{'dir':<span class="w"> </span>project}).ok
+sh('ps<span class="w"> </span>aux<span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nb">grep</span><span class="w"> </span>java').lines.count()
+</code></pre></div>
+<h2 id="http">HTTP<a class="headerlink" href="#http" title="Permanent link">&para;</a></h2>
+<p><code>Http.get(url)</code>, <code>Http.post(url, body)</code>, <code>put</code>, <code>patch</code>, <code>delete</code> and
+<code>Http.request({'method': 'POST', 'url': u, 'headers': {...}, 'body': b})</code> send a request and give the response:
+<code>status</code>, <code>ok</code> (2xx), <code>headers</code> (by lower-case name), <code>header(name)</code>, <code>text</code> (in the content type's charset), <code>json</code>
+and <code>lines</code>; it shows as its text. A failing status is not an error (check <code>ok</code>); a request that cannot be sent is
+(<code>Cannot GET http://...: connection refused</code>). A map or list body is sent as JSON, text as text (unless the headers
+give a <code>Content-Type</code>). Options are the last argument, built fluently:
+<code>Http.options().timeout('10s').connectTimeout('5s').header(name, value).query(name, value)</code> (also <code>headers(map)</code>,
+<code>query(map)</code>), or a map of the same names. <code>timeout</code> limits the whole request (none by default; exceeded,
+<code>Cannot GET …: timed out</code>), <code>connectTimeout</code> connecting (30 seconds by default); a duration is a <code>Duration</code>, text such
+as <code>'10s'</code>, or milliseconds. Requests are sent by a pluggable provider (by default the beanplanet REST client, over the JDK's HTTP
+client); <code>Http.setProvider(p)</code> replaces it, and with none (<code>Http.setProvider(null)</code>, or <code>-Duniversel.http=off</code>) HTTP is
+not available. A <a href="../01-java-api/#the-sandbox">sandbox</a> without the <code>NETWORK</code> capability refuses it too.</p>
+<div class="highlight"><pre><span></span><code>Http.get('https://api.example.com/orders',<span class="w"> </span>Http.options().query('status',<span class="w"> </span><span class="s">'</span><span class="n">open</span><span class="s">'</span>).timeout('10s')).json\items[total<span class="w"> </span><span class="o">&gt;</span><span class="w"> </span>100]\id
+Http.post('https://api.example.com/orders',<span class="w"> </span>{'sku':<span class="w"> </span><span class="s">'</span><span class="nc">A1</span><span class="s">'</span>,<span class="w"> </span><span class="s">'</span><span class="n">qty</span><span class="s">'</span>:<span class="w"> </span>2},<span class="w"> </span>Http.options().header('Authorization',<span class="w"> </span><span class="s">'</span><span class="nc">Bearer</span><span class="w"> </span><span class="s">'</span><span class="w"> </span>+<span class="w"> </span>token)).status
+</code></pre></div>
+<h2 id="tables">Tables<a class="headerlink" href="#tables" title="Permanent link">&para;</a></h2>
+<p><code>table(rows)</code> shows rows as a text table: a row is a map (its keys are columns),
+a record or bean (its properties), a list (columns <code>1</code>, <code>2</code> ...) or a plain value (one column, <code>value</code>). The columns are
+every row's, in the order first met, so maps with different keys and beans of different classes share a table; a row
+without a column leaves it blank. <code>table(rows, columns)</code> chooses and orders the columns. <code>rows.table()</code> is the same as
+a member of any sequence; when the compiler knows the element type (a <code>List&lt;Person&gt;</code>), its properties come first, so
+even an empty list has its header. Numbers are on the right; null is blank; lists and maps are shown as JSON. ush prints
+any result as a table with <code>--table</code>.</p>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Tables</span><a class="uel-try" href="http://localhost:8080/#/reference/08-standard-library/10" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="n">println</span><span class="p">(</span><span class="n">table</span><span class="p">([{</span><span class="s">'name'</span><span class="o">:</span><span class="w"> </span><span class="s">'Cy'</span><span class="p">,</span><span class="w"> </span><span class="s">'age'</span><span class="o">:</span><span class="w"> </span><span class="mi">40</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">'name'</span><span class="o">:</span><span class="w"> </span><span class="s">'Ann'</span><span class="p">,</span><span class="w"> </span><span class="s">'age'</span><span class="o">:</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span><span class="w"> </span><span class="s">'city'</span><span class="o">:</span><span class="w"> </span><span class="s">'Leeds'</span><span class="p">}]))</span></code></pre></div><div class="uel-printed">+------+-----+-------+</div><div class="uel-printed">| name | age | city  |</div><div class="uel-printed">+------+-----+-------+</div><div class="uel-printed">| Cy   |  40 |       |</div><div class="uel-printed">| Ann  |  31 | Leeds |</div><div class="uel-printed">+------+-----+-------+</div><div class="uel-result">null</div></div>
+
+<div class="highlight"><pre><span></span><code><span class="nb">ush</span><span class="w"> </span><span class="na">--table</span><span class="w"> </span>'select<span class="w"> </span>$p.name<span class="w"> </span>as<span class="w"> </span>project,<span class="w"> </span>count()<span class="w"> </span>as<span class="w"> </span>files,<span class="w"> </span>sum($f.size)<span class="w"> </span>/<span class="w"> </span>1048576<span class="w"> </span>as<span class="w"> </span>mb
+<span class="w">     </span>from<span class="w"> </span>dir\*[directory]<span class="w"> </span>as<span class="w"> </span>$p,<span class="w"> </span>$p\\*[file]<span class="w"> </span>as<span class="w"> </span>$f<span class="w"> </span>group<span class="w"> </span>by<span class="w"> </span>$p.name<span class="w"> </span>order<span class="w"> </span>by<span class="w"> </span>mb<span class="w"> </span>desc'
+</code></pre></div>
+<h2 id="safety">Safety<a class="headerlink" href="#safety" title="Permanent link">&para;</a></h2>
+<p><code>Safety</code>, imported by default. Each guards an expression that may fail, written as it is or as a lambda
+(<code>tryOrNull(x.json)</code> or <code>tryOrNull(() -&gt; x.json)</code>: the expression is computed inside the function, its parameter being
+<code>@Lazy</code>), and catches an <code>Exception</code> it throws (not an <code>Error</code>): <code>tryOrNull(e)</code> (its value, or null), <code>tryOr(e,
+otherwise)</code> (or <code>otherwise</code>, computed only then), <code>tryOrElse(e, ex -&gt; …)</code> (or what the handler makes of the exception)
+and <code>attempt(e)</code>, an <code>Attempt</code> keeping the value or the exception to decide later (<code>ok</code>, <code>failed</code>, <code>value</code>, <code>error</code>,
+<code>valueOr(x)</code>, <code>orElse(ex -&gt; …)</code>, <code>orThrow()</code>). A Java function of your own may take an expression so too: a
+<code>Supplier</code> parameter marked <code>@Lazy</code> (<code>org.orthodox.universel.spi.Lazy</code>). Within a filter or a bracketed step,
+the expression may use the item: <code>names\(tryOrNull(Integer.parseInt(.)))</code>.</p>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Guarding what may fail</span><a class="uel-try" href="http://localhost:8080/#/reference/08-standard-library/11" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="s">"</span><span class="si">${</span><span class="n">tryOrNull</span><span class="p">(</span><span class="nc">Integer</span><span class="p">.</span><span class="n">parseInt</span><span class="p">(</span><span class="s">'x'</span><span class="p">))</span><span class="si">}</span><span class="s"> </span><span class="si">${</span><span class="n">tryOr</span><span class="p">(</span><span class="nc">Integer</span><span class="p">.</span><span class="n">parseInt</span><span class="p">(</span><span class="s">'x'</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s"> </span><span class="si">${</span><span class="n">attempt</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">0</span><span class="p">).</span><span class="n">failed</span><span class="si">}</span><span class="s">"</span></code></pre></div><div class="uel-result">null -1 true</div></div>
+
+<h2 id="odds-and-ends">Odds and ends<a class="headerlink" href="#odds-and-ends" title="Permanent link">&para;</a></h2>
+<p><code>env(name)</code> (null if it is not set) and <code>env(name, otherwise)</code>; <code>sleep(duration)</code>
+(<code>'2s'</code>, a <code>Duration</code>, or milliseconds); <code>uuid()</code> (text); <code>random()</code> (Math's, 0 to 1), <code>random(a, b)</code> (a whole
+number from <code>a</code> to <code>b</code>, both included; or with fractions, <code>a</code> to <code>b</code>), <code>random(sequence)</code> (one of its items).
+<code>assert condition : message</code>, or <code>assert(condition, message)</code>: <code>AssertionError</code> (<code>Assertion failed: message</code>) unless
+the condition is true; checked by default, or turned off, or made Java's (only with <code>-ea</code>): <code>-Duniversel.assertions</code>,
+<code>Assertions.setMode(...)</code>, ush <code>--assertions on|off|java</code>
+(<a href="../../specification/02-scripts-and-statements/#211-assertions">specification 2.11</a>).</p>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Environment variables and random numbers</span><a class="uel-try" href="http://localhost:8080/#/reference/08-standard-library/12" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="p">[</span><span class="n">env</span><span class="p">(</span><span class="s">'UNIVERSEL_UNSET'</span><span class="p">,</span><span class="w"> </span><span class="s">'default'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">..</span><span class="mi">100</span><span class="p">)</span><span class="o">\</span><span class="p">(</span><span class="n">random</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">))</span><span class="o">\#{}</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">6</span><span class="p">]</span></code></pre></div><div class="uel-result">[default, true]</div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../07-classes/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Classes and interfaces">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Classes and interfaces
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../09-tools/" class="md-footer__link md-footer__link--next" aria-label="Next: Tools">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Tools
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © Orthodox Group Limited, all rights reserved
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

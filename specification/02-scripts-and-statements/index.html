@@ -1,0 +1,2593 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universel, a language for the JVM to navigate, query and transform any data, and to write whole programs.">
+      
+      
+      
+        <link rel="canonical" href="https://orthodox-engineering.github.io/universel-docs/specification/02-scripts-and-statements/">
+      
+      
+        <link rel="prev" href="../01-lexical-structure/">
+      
+      
+        <link rel="next" href="../03-expressions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/brand/icon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>2. Scripts and statements - Universel</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/brand/site.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-scripts-and-statements" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Universel" class="md-header__button md-logo" aria-label="Universel" data-md-component="logo">
+      
+  <img src="../../assets/brand/mark-on-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Universel
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. Scripts and statements
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user-guide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specification
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cheat-sheet/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cheat sheet
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Java API
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Universel" class="md-nav__button md-logo" aria-label="Universel" data-md-component="logo">
+      
+  <img src="../../assets/brand/mark-on-dark.svg" alt="logo">
+
+    </a>
+    Universel
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user-guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/02-values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/03-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/04-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Variables, statements and loops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/05-collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Collections and ranges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/06-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/07-functions-and-lambdas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Functions and lambdas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/08-files-json-xml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Files, JSON, CSV, YAML and XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/09-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Types and conversions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/10-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. When things go wrong
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/11-the-standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. The standard library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/12-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Programs: compiling several files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/13-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Classes, interfaces, records and enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/14-editors-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Editors and debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/15-embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Embedding Universel in Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/01-java-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running Universel from Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/02-syntax-and-values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syntax and values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/03-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation and select
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/04-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/05-functions-and-lambdas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions and lambdas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/06-types-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/07-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes and interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/08-standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The standard library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/09-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specification
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-lexical-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Lexical structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Scripts and statements
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Scripts and statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-script-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Script structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-statement-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Statement separation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Blocks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-conditional-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Conditional statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-return" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Return
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-assignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Assignment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-declarations-and-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Declarations and functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 Variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9 Loops
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#210-exceptions-try-catch-finally-and-throw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10 Exceptions: try, catch, finally and throw
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#211-assertions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.11 Assertions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#212-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.12 switch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#213-synchronized-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.13 synchronized blocks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#214-files-compiled-as-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.14 Files compiled as units
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-reserved-syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Reserved syntax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Classes, interfaces, records and enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix-a-grammar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix A. Grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-script-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Script structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-statement-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Statement separation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Blocks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-conditional-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Conditional statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-return" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Return
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-assignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Assignment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-declarations-and-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Declarations and functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 Variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9 Loops
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#210-exceptions-try-catch-finally-and-throw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10 Exceptions: try, catch, finally and throw
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#211-assertions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.11 Assertions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#212-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.12 switch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#213-synchronized-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.13 synchronized blocks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#214-files-compiled-as-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.14 Files compiled as units
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="2-scripts-and-statements">2. Scripts and statements<a class="headerlink" href="#2-scripts-and-statements" title="Permanent link">&para;</a></h1>
+<p class="uel-showcase-note">Each example's <b>Try it</b> opens it in the Universel Showcase on your own machine: start it with <code>docker run --rm -p 127.0.0.1:8080:8080 lamerexter/universel-showcase</code>.</p>
+
+<h2 id="21-script-structure">2.1 Script structure<a class="headerlink" href="#21-script-structure" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">Script        </span><span class="o">=</span> <span class="p">[</span> <span class="k">PackageDeclaration </span><span class="p">]</span> <span class="p">{</span> <span class="k">ImportStatement </span><span class="p">}</span> <span class="p">{</span> <span class="k">BodyElement Terminator </span><span class="p">}</span>
+<span class="k">BodyElement   </span><span class="err">=</span> <span class="k">Declaration </span><span class="p">|</span> <span class="k">Statement</span>
+<span class="k">Terminator    </span><span class="err">=</span> <span class="s1">';'</span> <span class="p">{</span> <span class="s1">';'</span> <span class="p">}</span> <span class="p">|</span> <span class="p">(</span><span class="k">a line break</span><span class="p">,</span> <span class="k">a closing </span><span class="s1">'}'</span><span class="p">,</span> <span class="k">the end of input</span><span class="p">,</span> <span class="k">or the end of a block</span><span class="p">)</span>
+</code></pre></div>
+<p>(The exact grammar is in <a href="../appendix-a-grammar/">Appendix A</a>.)
+A script's result is the value of its last statement, when that statement is an expression; this is an implicit
+<code>return</code>. An explicit <code>return</code> ends the script with the given value.</p>
+<div class="highlight"><pre><span></span><code><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w">              </span><span class="go">⇒ 4</span>
+</code></pre></div>
+<p><strong>The binding, and <code>.</code> at the top level.</strong> A script is run with a binding: the value it
+works on. A map binding's keys are names (<code>n * n</code> with <code>{'n': 5}</code>), and a Java object's properties and methods are.
+Outside a filter, select, projection or lambda (where <code>.</code> is the current item, 4.4), <strong><code>.</code> is the binding itself</strong>,
+whatever its type: a list, a string, a map or any object. A script without a binding that uses <code>.</code> there is an error
+at its position: <em>"." at the top level of a script is its binding, and this script has none</em>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">binding</span><span class="w"> </span><span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">]</span><span class="w">                   </span><span class="go">⇒ [10, 20, 30]</span>
+<span class="p">.[.</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">15</span><span class="p">]</span><span class="o">\#[]</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">binding</span><span class="w"> </span><span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">]</span><span class="w">       </span><span class="go">⇒ [20, 30]</span>
+<span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">binding</span><span class="w"> </span><span class="s">'abc'</span><span class="w">                  </span><span class="go">⇒ 3</span>
+<span class="p">.</span><span class="n">v</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">binding</span><span class="w"> </span><span class="p">{</span><span class="s">'v'</span><span class="o">:</span><span class="w"> </span><span class="mi">5</span><span class="p">}</span><span class="w">                      </span><span class="go">⇒ 5</span><span class="w">        </span><span class="c1">// the same as v</span>
+<span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">no</span><span class="w"> </span><span class="n">binding</span><span class="w">                       </span><span class="gr">✗ compile error</span>
+</code></pre></div>
+<p><strong>Imports.</strong> <code>import</code> names a type, <code>import java.time.LocalDate</code>; a type's public static member, a function or a
+constant, used then by its name alone, <code>import java.lang.Math.max</code> (no <code>static</code> is written); or, with <code>*</code>, every type
+of a package, <code>import java.time.*</code>, or every public static member of a type, <code>import java.lang.Math.*</code>. The types and
+functions of Universel files compiled ahead of time are imported alike (<code>import shop.Pricing.twice</code>,
+<a href="#214-files-compiled-as-units">2.14</a>). The script's own functions
+win over imported ones of the same name. Importing one member that the type lacks, or that is not public and static,
+is an error: <em>import java.lang.Math.nope: java.lang.Math has no member nope</em>.</p>
+<h2 id="22-statement-separation">2.2 Statement separation<a class="headerlink" href="#22-statement-separation" title="Permanent link">&para;</a></h2>
+<p><strong>Rule 1: separators.</strong> A statement ends at a semicolon <code>;</code> or at a line terminator.</p>
+<p><strong>Rule 2: no juxtaposition.</strong> Two expressions on the same line without <code>;</code> between them are a syntax error:</p>
+<div class="highlight"><pre><span></span><code><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w">        </span><span class="gr">✗ Expected ';' or a line break before "2"</span>
+<span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w">       </span><span class="go">⇒ 4</span>
+</code></pre></div>
+<p><strong>Rule 3: a line break does not end a statement when the statement is clearly unfinished</strong>, that is:</p>
+<ul>
+<li>inside unclosed brackets: <code>(…)</code>, <code>[…]</code>, or the braces of a map or set literal;</li>
+<li>after a line ending with a binary operator (<code>+</code>, <code>&amp;&amp;</code>, <code>==</code>, <code>in</code>, <code>between … and</code>, …), a comma, <code>?</code>, <code>:</code>, <code>=</code>,
+  <code>.</code> or <code>\</code>;</li>
+<li>before a line beginning with <code>.</code> (member access continues the previous expression), or with <code>?</code> or <code>?:</code> (a
+  conditional or elvis operator continues it: no statement begins with them);</li>
+<li>before a line beginning with <code>else</code> (it continues the preceding <code>if</code>).</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">*</span>
+<span class="w">        </span><span class="n">quantity</span><span class="w">                  </span><span class="c1">// continues: the line ends with '*'</span>
+
+<span class="n">people</span>
+<span class="w">    </span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w">                       </span><span class="c1">// continues: the next line begins with '.'</span>
+
+<span class="n">orders</span><span class="o">\</span>
+<span class="w">    </span><span class="n">lines</span><span class="o">\</span><span class="n">product</span><span class="w">                 </span><span class="c1">// continues: the line ends with '\'</span>
+</code></pre></div>
+<p><strong>Rule 4: a line beginning with <code>\</code>, <code>[</code> or <code>(</code> starts a new statement.</strong> At the start of an expression, <code>\</code> begins
+an absolute path (from the root), and <code>[</code> / <code>(</code> begin a list literal or a parenthesised expression. To break a path
+across lines, end the line with <code>\</code>; to continue a filter or a call, keep its <code>[</code> or <code>(</code> on the same line.</p>
+<div class="highlight"><pre><span></span><code><span class="n">orders</span>
+<span class="o">\</span><span class="n">lines</span><span class="w">             </span><span class="c1">// two statements: 'orders', then the absolute path '\lines'</span>
+
+<span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">]</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w">                </span><span class="c1">// two statements: the second is the list [1]</span>
+</code></pre></div>
+<p><strong>Rule 5: <code>return</code> takes its expression from the same line only.</strong> A <code>return</code> at the end of a line returns no value
+(and is an error in a method that must return one).</p>
+<p><strong>Rule 6: a statement may follow a block on the same line</strong>, since the closing <code>}</code> ends it unambiguously:
+<code>int f(int x) { return x + 1 } f(2) ⇒ 3</code>. Import statements end at the end of their name, optionally followed by <code>;</code> as in Java (<code>import java.time.LocalDateTime; LocalDateTime.now()</code>).</p>
+<p><strong>Why these rules:</strong> they make every line break unambiguous without forcing semicolons, and they rule out the class
+of silent error where a missing operator runs two expressions together, e.g. <code>[10, 20, 30][1]</code> meaning "the list
+<code>[1]</code>" (see <a href="../04-navigation/#42-the-postfix-chain">4.2</a> for the indexing form).</p>
+<h2 id="23-blocks">2.3 Blocks<a class="headerlink" href="#23-blocks" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">Block </span><span class="o">=</span> <span class="s1">'{'</span> <span class="p">{</span> <span class="k">Statement </span><span class="p">}</span> <span class="s1">'}'</span>
+</code></pre></div>
+<p>A block appears <strong>only</strong> as the body of <code>if</code>, <code>else</code>, a loop, a method or a function. A <code>{</code> at the start of a
+statement always begins a map or set literal (<a href="../03-expressions/#37-collection-literals">3.7</a>), never a block.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">'positive'</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">'not positive'</span><span class="w"> </span><span class="p">}</span>
+<span class="p">{</span><span class="s">'a'</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span><span class="w">           </span><span class="go">⇒ {a=1}</span><span class="w">        </span><span class="c1">// a map literal, not a block</span>
+</code></pre></div>
+<h2 id="24-conditional-statement">2.4 Conditional statement<a class="headerlink" href="#24-conditional-statement" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">IfStatement </span><span class="o">=</span> <span class="s1">'if'</span> <span class="s1">'('</span> <span class="k">Expression </span><span class="s1">')'</span> <span class="k">Body </span><span class="p">{</span> <span class="s1">'else'</span> <span class="s1">'if'</span> <span class="s1">'('</span> <span class="k">Expression </span><span class="s1">')'</span> <span class="k">Body </span><span class="p">}</span> <span class="p">[</span> <span class="s1">'else'</span> <span class="k">Body </span><span class="p">]</span>
+<span class="k">Body        </span><span class="err">=</span> <span class="k">Block </span><span class="p">|</span> <span class="k">Statement</span>
+</code></pre></div>
+<p><code>if</code> is an expression-statement: its value is the value of the branch taken.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">2</span><span class="w">                          </span><span class="go">⇒ 1</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">'pos'</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">'neg'</span><span class="w"> </span><span class="p">}</span><span class="w">         </span><span class="go">⇒ pos</span>
+</code></pre></div>
+<p><code>else if</code> may be separated by any whitespace, including a line break.</p>
+<p>A branch that ends in <code>break</code>, <code>continue</code>, <code>return</code> or <code>throw</code> gives no value, so it has no say in the <code>if</code>'s type;
+if every branch does (or a branch is a loop), the <code>if</code> is a statement with no value:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">sign</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<h2 id="25-return">2.5 Return<a class="headerlink" href="#25-return" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">ReturnStatement </span><span class="o">=</span> <span class="s1">'return'</span> <span class="p">[</span> <span class="k">Expression </span><span class="p">]</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w">       </span><span class="go">⇒ 3</span>
+</code></pre></div>
+<h2 id="26-assignment">2.6 Assignment<a class="headerlink" href="#26-assignment" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">AssignmentStatement </span><span class="o">=</span> <span class="k">Target AssignmentOperator Expression</span>
+<span class="k">AssignmentOperator  </span><span class="err">=</span> <span class="s1">'='</span> <span class="p">|</span> <span class="s1">'+='</span> <span class="p">|</span> <span class="s1">'-='</span> <span class="p">|</span> <span class="s1">'*='</span> <span class="p">|</span> <span class="s1">'/='</span> <span class="p">|</span> <span class="s1">'%='</span> <span class="p">|</span> <span class="s1">'&amp;='</span> <span class="p">|</span> <span class="s1">'|='</span> <span class="p">|</span> <span class="s1">'^='</span> <span class="p">|</span> <span class="s1">'&lt;&lt;='</span> <span class="p">|</span> <span class="s1">'&gt;&gt;='</span> <span class="p">|</span> <span class="s1">'&gt;&gt;&gt;='</span> <span class="p">|</span> <span class="s1">'?='</span>
+</code></pre></div>
+<p>Assignment is a <strong>statement</strong>, not an expression, so it cannot appear inside another expression (the one exception:
+the whole of a bracketed navigation step, <code>lines\(total = qty * price)</code>, <a href="../04-navigation/#419-assignment-through-navigation">4.19</a>). This prevents
+writing <code>=</code> for <code>==</code> by mistake:</p>
+<div class="highlight"><pre><span></span><code><span class="n">people</span><span class="p">[</span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18</span><span class="p">]</span><span class="w">   </span><span class="gr">✗ Assignment is not an expression (did you mean '=='?)</span>
+</code></pre></div>
+<p>Targets are variables (script variables, local variables and parameters, 2.8), and <strong>members, elements and paths</strong>
+reached by navigation (<code>order.status = 'sent'</code>, <code>xs[0] = 1</code>, <code>lines\qty *= 2</code>, <a href="../04-navigation/#419-assignment-through-navigation">4.19</a>). The rules for variables:</p>
+<ul>
+<li><strong>Compound assignment</strong> <code>x op= y</code> is <code>x = x op y</code>, the result converted to x's type (<code>byte b; b += 1</code>; <code>int i; i *=
+  2.5</code> gives an int); <code>s += 'b'</code> appends to a string.</li>
+<li><strong><code>x ?= v</code></strong> assigns <code>v</code> only if <code>x</code> is null (as <code>x ?: v</code> would give it), computing <code>v</code> only then:
+  <code>String s = null; s ?= 'set'; s ?= 'again'</code> leaves <code>s</code> as <code>set</code>.</li>
+<li><strong><code>x++</code>, <code>++x</code>, <code>x--</code>, <code>--x</code></strong> are statements adding or subtracting 1. They change a variable, so they are not part of
+  an expression: <code>x++ + 1</code> is an error.</li>
+<li><strong>Conversion:</strong> a value of the variable's type or a subtype is assigned as it is; a
+  sequence converts to the declared collection type (<a href="../04-navigation/#412-sequences-and-conversion">4.12</a>) and a function adapts to another
+  interface (<a href="../03-expressions/#310-lambdas">3.10</a>). Otherwise
+  the value is converted by the <strong>type converters</strong> (beanplanet's, Universel's, an extension's), each of which declares
+  its conversion <strong>widening</strong> (it never fails, loses nothing and assumes nothing: <code>int</code> to <code>long</code> or <code>Long</code>,
+  <code>ZonedDateTime</code> to <code>Instant</code>, boxing) or <strong>narrowing</strong> (it may lose information, assume something or fail: <code>double</code>
+  to <code>int</code>, <code>long</code> to <code>int</code>, text to a number, a <code>LocalDateTime</code> to an <code>Instant</code> in the system's time zone, unboxing,
+  any value to text); an undeclared converter is never treated as narrowing. Widening conversions are always made;
+  narrowing ones as the <strong>compiler option <code>allowNarrowingConversions</code></strong> says:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Narrowing conversions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code> (the default)</td>
+<td>made</td>
+</tr>
+<tr>
+<td><code>warn</code></td>
+<td>made, each reported by a compiler warning</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>errors: <em>… by a narrowing conversion: convert it explicitly with to</em></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.7</span><span class="w">               </span><span class="go">⇒ 3 (✗ with allowNarrowingConversions false; int count = 3.7 to int is always allowed)</span>
+<span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="w">                    </span><span class="go">⇒ 5 (widening: always)</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'42'</span><span class="w">                  </span><span class="go">⇒ 42; int n = 'x' ✗ NumberFormatException, when run</span>
+<span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w">                  </span><span class="gr">✗ A value of type "List&lt;Integer&gt;" cannot be assigned to "n", of type "long" (no conversion)</span>
+</code></pre></div>
+<p>A compound assignment's result is converted to the variable's type as Java's is, whatever the option (<code>byte b;
+  b += 1</code>). A value of a type known only at runtime (<code>int k = m.n</code> over a map) is converted when assigned, by the same
+  rule. Set the option with <code>Universel.builder().allowNarrowingConversions(false)</code> (or <code>NarrowingConversions.WARN</code>),
+  or for every engine with the system property <code>universel.allowNarrowingConversions=true|false|warn</code>.</p>
+<ul>
+<li>A <strong>final</strong> variable cannot be assigned. Assigning to a name that is no variable (an undeclared name, or a name of
+  the binding) is an error: <code>x = 3</code> ✗ <em>Cannot assign to "x": no variable of that name is declared</em>.</li>
+<li><strong>Undeclared assignments, configurable.</strong> With the compiler option <code>allowUndeclaredAssignments</code>
+  (off by default), an assignment to a name the script does not declare sets it on the binding if the binding can take
+  it: a map (any name; a <code>MapBinding</code>'s declared type converted to), or an object with a settable property of that name
+  (converted to its type). With no binding, the name becomes a script variable of a type known only at runtime, as if
+  declared <code>Object name</code> at the script's start. Otherwise (a binding that cannot take the name) it is the error above.
+  A name the script declares (a variable, function or parameter) is always that. Plain, compound and <code>++</code>/<code>--</code>
+  assignments; in loops, <code>if</code>s and blocks, and in functions and lambdas too (a binding's names are read there as at the
+  top of the script).</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">10</span><span class="w">          </span><span class="n">with</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">map</span><span class="w"> </span><span class="n">binding</span><span class="w"> </span><span class="p">{</span><span class="n">x</span><span class="o">:</span><span class="w"> </span><span class="mi">3</span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">map</span><span class="w"> </span><span class="n">gets</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span>
+<span class="n">qty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'42'</span><span class="w">              </span><span class="n">with</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">bean</span><span class="w"> </span><span class="n">binding</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">setQty</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">qty</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="mi">42</span>
+<span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">].</span><span class="n">forEach</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w"> </span><span class="n">count</span><span class="w">     </span><span class="n">with</span><span class="w"> </span><span class="n">no</span><span class="w"> </span><span class="n">binding</span><span class="o">:</span><span class="w"> </span><span class="mi">3</span>
+</code></pre></div>
+<h2 id="27-declarations-and-functions">2.7 Declarations and functions<a class="headerlink" href="#27-declarations-and-functions" title="Permanent link">&para;</a></h2>
+<p>Scripts may declare fields and methods (functions) in Java style:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span>
+<span class="n">f</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w">                                   </span><span class="go">⇒ 3</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">scaled</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">scale</span><span class="w"> </span><span class="p">}</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">][</span><span class="n">scaled</span><span class="p">(.)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">15</span><span class="p">]</span><span class="w">              </span><span class="go">⇒ [2, 3]</span>
+<span class="n">people</span><span class="o">\</span><span class="p">{</span><span class="n">name</span><span class="o">:</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">band</span><span class="o">:</span><span class="w"> </span><span class="n">band</span><span class="p">(</span><span class="n">age</span><span class="p">)}</span><span class="w">   </span><span class="n">functions</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">filters</span><span class="p">,</span><span class="w"> </span><span class="n">projections</span><span class="p">,</span><span class="w"> </span><span class="n">expression</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">selects</span>
+</code></pre></div>
+<ul>
+<li>A function may be called wherever an expression may: in filters, projections, expression steps (<code>\(f(.))</code>),
+  selects, nested per-item steps and loops. It sees the script's variables (and may change them), and may call itself.</li>
+<li><strong>Arguments</strong> are converted as assignment converts (2.6): boxing, unboxing, widening; a sequence to the parameter's
+  collection or array type; and a value known only at runtime (from a map binding, or a list of mixed types) to the
+  parameter's type, converted when called. An argument of another known type is an error.</li>
+<li>A function whose last statement returns or throws on every path needs nothing after it; one ending with a loop or a
+  <code>try</code> statement returns <code>null</code> (or nothing, if <code>void</code>).</li>
+<li><strong>Variable arity.</strong> The last parameter may take any number of arguments, <code>Type... name</code>: inside
+  the function it is an array, <code>Type[]</code>. A call gives the trailing arguments one by one (each converted to the element
+  type, as assignment converts), or none, or an array of them; as in Java, an array given alone is passed as it is. The
+  function is a variable-arity method to Java callers too.</li>
+</ul>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Variable arity</span><a class="uel-try" href="http://localhost:8080/#/spec/02-scripts-and-statements/1" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">sum</span><span class="p">(</span><span class="kt">int</span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="n">xs</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">xs</span><span class="p">)</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="p">}</span>&#10;<span class="w">  </span><span class="s">"</span><span class="si">${</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s"> </span><span class="si">${</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s"> </span><span class="si">${</span><span class="n">sum</span><span class="p">(</span><span class="kd">new</span><span class="w"> </span><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="si">}</span><span class="s">)}"</span></code></pre></div><div class="uel-result">6 0 9</div></div>
+
+<ul>
+<li><strong><code>synchronized</code> functions</strong> hold the script object's monitor while they run, as Java's
+  <code>synchronized</code> methods do (see <a href="#213-synchronized-blocks">2.13</a>).</li>
+</ul>
+<p>Lambdas are specified in <a href="../03-expressions/#310-lambdas">3.10</a>.</p>
+<h2 id="28-variables">2.8 Variables<a class="headerlink" href="#28-variables" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">VariableDeclaration </span><span class="o">=</span> <span class="p">[</span><span class="s1">'final'</span><span class="p">]</span> <span class="p">(</span> <span class="s1">'var'</span> <span class="p">|</span> <span class="k">Type </span><span class="p">)</span> <span class="k">Declarator </span><span class="p">{</span> <span class="s1">','</span> <span class="k">Declarator </span><span class="p">}</span>
+<span class="k">Declarator          </span><span class="err">=</span> <span class="k">Name </span><span class="p">[</span> <span class="s1">'='</span> <span class="k">Expression </span><span class="p">]</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kt">long</span><span class="w"> </span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="w">                 </span><span class="n">a</span><span class="w"> </span><span class="n">typed</span><span class="w"> </span><span class="n">variable</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="w">                  </span><span class="n">its</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">initial</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">(</span><span class="n">an</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">'a'</span><span class="p">,</span><span class="w"> </span><span class="s">'bb'</span><span class="p">]</span><span class="w">            </span><span class="nc">List</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w">                </span><span class="n">several</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">once</span><span class="p">;</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'x'</span><span class="w"> </span><span class="n">gives</span><span class="w"> </span><span class="n">each</span><span class="w"> </span><span class="n">its</span><span class="w"> </span><span class="n">own</span><span class="w"> </span><span class="n">type</span>
+<span class="kd">final</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="k">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="w">            </span><span class="n">cannot</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">assigned</span><span class="w"> </span><span class="n">again</span>
+<span class="kd">static</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">            </span><span class="n">shared</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">every</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">compiled</span><span class="w"> </span><span class="n">script</span><span class="w"> </span><span class="p">(</span><span class="kd">static</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">either</span><span class="w"> </span><span class="k">order</span><span class="p">)</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w">                       </span><span class="n">no</span><span class="w"> </span><span class="n">initial</span><span class="w"> </span><span class="n">value</span><span class="o">:</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">type</span><span class="s">'s default (0, false or null)</span>
+</code></pre></div>
+<ul>
+<li><strong>At the top of a script</strong>, a declaration is a <strong>script variable</strong>: visible to the whole script, including its
+  functions, filters, projections and selects. Its initial value is computed <strong>where it is declared, in order among the
+  script's statements</strong>, and may use the binding (<code>var min = args[0] to long</code>): after
+  <code>Object d = null; d = 'x'</code>, <code>var m = {'k': d}</code> is <code>{k=x}</code>. Until its declaration runs, a function reading it sees its
+  type's default. Script variables are not hidden by the binding's names. (A <code>static</code> variable is shared by every run of
+  the compiled script, initialised once, and cannot use the binding.)</li>
+<li><strong>In a function's body or a block</strong> (<code>if</code>, <code>else</code>), a declaration is a <strong>local variable</strong>: visible from the
+  declaration to the end of its block, and new for each call (recursion works). Locals are captured by the filters,
+  projections, expression steps, selects and per-item steps that use them.</li>
+<li><code>var</code> needs an initial value, whose type must not be null: <code>var x</code> ✗, <code>var x = null</code> ✗ (write <code>String x = null</code>).</li>
+<li>A local cannot be declared twice in a block, nor with the name of a local of an enclosing block or a parameter; it may
+  have the name of a script variable or a binding name, which it then hides. A script variable cannot be declared
+  twice either (<code>var x = 1</code> then <code>var x = 2</code> ✗), nor a class's field.</li>
+<li>A variable whose initial value is in error stays declared, its type unknown: its uses are not reported again (nor
+  those of variables computed from it), so the errors listed are the real ones, as Java's are.</li>
+<li>Inside a filter, the item's members come before outer variables (4.4), but a child of a file or path found only by its
+  name does not: <code>files[length &gt;= min]</code> uses the variable <code>min</code> (write <code>\min</code> or <code>child::min</code> for the child).</li>
+</ul>
+<h2 id="29-loops">2.9 Loops<a class="headerlink" href="#29-loops" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">WhileStatement    </span><span class="o">=</span> <span class="s1">'while'</span> <span class="s1">'('</span> <span class="k">Expression </span><span class="s1">')'</span> <span class="k">Body</span>
+<span class="k">DoWhileStatement  </span><span class="err">=</span> <span class="s1">'do'</span> <span class="k">Body </span><span class="s1">'while'</span> <span class="s1">'('</span> <span class="k">Expression </span><span class="s1">')'</span>
+<span class="k">ForStatement      </span><span class="err">=</span> <span class="s1">'for'</span> <span class="s1">'('</span> <span class="p">[</span> <span class="k">ForInit </span><span class="p">]</span> <span class="s1">';'</span> <span class="p">[</span> <span class="k">Expression </span><span class="p">]</span> <span class="s1">';'</span> <span class="p">[</span> <span class="k">Statement </span><span class="p">{</span> <span class="s1">','</span> <span class="k">Statement </span><span class="p">}</span> <span class="p">]</span> <span class="s1">')'</span> <span class="k">Body</span>
+<span class="k">ForInit           </span><span class="err">=</span> <span class="k">VariableDeclaration </span><span class="p">|</span> <span class="k">Statement </span><span class="p">{</span> <span class="s1">','</span> <span class="k">Statement </span><span class="p">}</span>
+<span class="k">ForEachStatement  </span><span class="err">=</span> <span class="s1">'for'</span> <span class="s1">'('</span> <span class="p">[</span><span class="s1">'final'</span><span class="p">]</span> <span class="p">[</span> <span class="s1">'var'</span> <span class="p">|</span> <span class="k">Type </span><span class="p">]</span> <span class="k">Name </span><span class="p">(</span> <span class="s1">':'</span> <span class="p">|</span> <span class="s1">'in'</span> <span class="p">)</span> <span class="k">Expression </span><span class="s1">')'</span> <span class="k">Body</span>
+<span class="k">BreakStatement    </span><span class="err">=</span> <span class="s1">'break'</span> <span class="p">[</span> <span class="k">Name </span><span class="p">]</span>
+<span class="k">ContinueStatement </span><span class="err">=</span> <span class="s1">'continue'</span> <span class="p">[</span> <span class="k">Name </span><span class="p">]</span>
+<span class="k">LabelledLoop      </span><span class="err">=</span> <span class="k">Name </span><span class="s1">':'</span> <span class="p">(</span> <span class="k">WhileStatement </span><span class="p">|</span> <span class="k">DoWhileStatement </span><span class="p">|</span> <span class="k">ForStatement </span><span class="p">|</span> <span class="k">ForEachStatement </span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="w"> </span><span class="p">}</span>
+<span class="k">do</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">i</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">break</span><span class="w"> </span><span class="p">}</span><span class="w">         </span><span class="n">no</span><span class="w"> </span><span class="n">condition</span><span class="o">:</span><span class="w"> </span><span class="n">until</span><span class="w"> </span><span class="k">break</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">w</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">words</span><span class="p">)</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w">          </span><span class="n">w</span><span class="w"> </span><span class="n">takes</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">element</span><span class="w"> </span><span class="n">type</span><span class="o">:</span><span class="w"> </span><span class="nc">String</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">words</span><span class="p">)</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w">                     </span><span class="n">the</span><span class="w"> </span><span class="n">same</span><span class="p">,</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="s">'in'</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">'1,2,3'</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="s">','</span><span class="p">))</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w">         </span><span class="n">a</span><span class="w"> </span><span class="n">declared</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">converts</span><span class="w"> </span><span class="n">each</span><span class="w"> </span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="ow">as</span><span class="w"> </span><span class="n">assignment</span><span class="w"> </span><span class="n">does</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="s">'a'</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">})</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">getKey</span><span class="p">()</span><span class="w">                </span><span class="n">a</span><span class="w"> </span><span class="n">map</span><span class="s">'s entries</span>
+<span class="s">for (n : people[age &gt; 18]</span><span class="se">\a</span><span class="s">ge) ...           any sequence: collection, array, stream, iterator, navigation</span>
+<span class="s">for (x : null) ...                           no items; a single value is one item</span>
+</code></pre></div>
+<ul>
+<li>A loop is a <strong>statement</strong>: it gives no value. A script or function ending with a loop gives <code>null</code> (or nothing, if
+  <code>void</code>).</li>
+<li><strong>For-each</strong> takes any sequence: a collection, an array, a stream, an iterator, a map (its entries), the result of a
+  navigation, or a value known only at runtime. <code>null</code> has no items; any other single value is one item. The variable
+  has the declared type, else the items' element type (<code>Object</code> if unknown); it is new for each loop, and a <code>final</code> one
+  cannot be assigned.</li>
+<li>In the <strong>classic <code>for</code></strong>, variables declared by the initialiser are visible in the rest of the loop; the condition, if
+  absent, is true; updates, separated by commas, run after each pass.</li>
+<li><strong><code>break</code></strong> leaves the innermost loop; <strong><code>continue</code></strong> goes to its next pass (in a <code>do</code>-<code>while</code> and a <code>for</code>, through the
+  condition and the updates). Both are errors outside a loop. <code>break</code> and <code>continue</code> are not reserved: on their own (at
+  the end of a statement) they are statements; elsewhere they are names.</li>
+<li><strong>Labelled loops.</strong> A loop may be labelled, <code>outer: for (...)</code>; <code>break outer</code> leaves that loop and
+  <code>continue outer</code> goes on to its next pass, from within loops nested in it. The finally blocks being left run first, as
+  for <code>break</code> and <code>continue</code>. A label names a loop only (not a block); a label no enclosing loop has, or a label used
+  again within its own loop, is an error. The label follows <code>break</code> or <code>continue</code> on the same line.</li>
+</ul>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Labelled break</span><a class="uel-try" href="http://localhost:8080/#/spec/02-scripts-and-statements/2" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="w">  </span><span class="kt">var</span><span class="w"> </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">''</span>&#10;<span class="w">  </span><span class="k">outer</span><span class="o">:</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="n">i</span><span class="si">}</span><span class="s">,</span><span class="si">${</span><span class="n">j</span><span class="si">}</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="w"> </span><span class="k">outer</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>&#10;<span class="w">  </span><span class="n">found</span></code></pre></div><div class="uel-result">2,2</div></div>
+
+<ul>
+<li>A loop's variable cannot have the name of a local of an enclosing block or a parameter.</li>
+<li>Loop variables are locals, so filters, projections and selects inside the loop capture them.</li>
+</ul>
+<h2 id="210-exceptions-try-catch-finally-and-throw">2.10 Exceptions: try, catch, finally and throw<a class="headerlink" href="#210-exceptions-try-catch-finally-and-throw" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">TryStatement   </span><span class="o">=</span> <span class="s1">'try'</span> <span class="k">Block </span><span class="p">{</span> <span class="k">CatchClause </span><span class="p">}</span> <span class="p">[</span> <span class="s1">'finally'</span> <span class="k">Block </span><span class="p">]</span>      <span class="k">at least one catch clause or a finally block</span>
+<span class="k">CatchClause    </span><span class="err">=</span> <span class="s1">'catch'</span> <span class="s1">'('</span> <span class="p">[</span><span class="s1">'final'</span><span class="p">]</span> <span class="p">[</span> <span class="k">Type </span><span class="p">{</span> <span class="s1">'|'</span> <span class="k">Type </span><span class="p">}</span> <span class="p">]</span> <span class="k">Name </span><span class="s1">')'</span> <span class="k">Block</span>
+<span class="k">ThrowStatement </span><span class="err">=</span> <span class="s1">'throw'</span> <span class="k">Expression</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Integer</span><span class="p">.</span><span class="n">parseInt</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">NumberFormatException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">}</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">IOException</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">IllegalStateException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">getMessage</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span><span class="w">                  </span><span class="n">any</span><span class="w"> </span><span class="nc">Exception</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">file</span><span class="p">.</span><span class="n">close</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="k">throw</span><span class="w"> </span><span class="nc">IllegalArgumentException</span><span class="p">(</span><span class="s">'negative: '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li>A <strong>catch clause</strong> names one or more exception types (<code>A | B e</code>; the variable has their nearest common superclass),
+  or none, for any <code>Exception</code>. The first clause whose type matches runs. Its variable is visible in its block only.
+  Types may be imported or qualified (<code>java.io.IOException</code>).</li>
+<li>The <strong>finally block</strong> runs however the try and catch blocks are left: at their end, by an exception (which then
+  carries on), or by <code>return</code>, <code>break</code> or <code>continue</code>. A value being returned is computed before it runs.</li>
+<li><strong>throw</strong> takes any <code>Throwable</code>, checked or not (there is no <code>throws</code> clause: Universel does not check exceptions).
+  Throwing a value of another known type is a compile error; a value known only at runtime is checked when thrown.</li>
+<li><code>try</code> is a <strong>statement</strong>: it gives no value; a script ending with one gives <code>null</code>.</li>
+</ul>
+<h2 id="211-assertions">2.11 Assertions<a class="headerlink" href="#211-assertions" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">AssertStatement </span><span class="o">=</span> <span class="s1">'assert'</span> <span class="k">Expression </span><span class="p">[</span> <span class="s1">':'</span> <span class="k">Expression </span><span class="p">]</span>
+                <span class="p">|</span> <span class="s1">'assert'</span> <span class="s1">'('</span> <span class="k">Expression </span><span class="s1">','</span> <span class="k">Expression </span><span class="s1">')'</span>
+</code></pre></div>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">Assertions</span><a class="uel-try" href="http://localhost:8080/#/spec/02-scripts-and-statements/3" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="kt">var</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>&#10;<span class="k">assert</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">'n must be positive'</span>&#10;<span class="k">assert</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="s">"n is </span><span class="si">${</span><span class="n">n</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>&#10;<span class="n">n</span></code></pre></div><div class="uel-result">5</div></div>
+
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">A failing assertion</span><a class="uel-try" href="http://localhost:8080/#/spec/02-scripts-and-statements/4" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="k">assert</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">'one is not more than two'</span></code></pre></div><div class="uel-error">runtime AssertionError Assertion failed: one is not more than two</div></div>
+
+<ul>
+<li>An assertion is checked by default (unlike Java's, which are off unless enabled). Assertions may be turned off, or
+  made Java's (checked only when the JVM runs with <code>-ea</code>): <code>-Duniversel.assertions=off|on|java</code>,
+  <code>Assertions.setMode('off')</code> from Java, or ush's <code>--assertions off</code>. When they are not checked, the condition and the
+  message are not evaluated. A condition that is not true throws
+  an <code>AssertionError</code>: <code>Assertion failed</code>, then <code>:</code> and the message if there is one. A null condition is not true;
+  one that is not a boolean is an <code>IllegalArgumentException</code>.</li>
+<li><code>assert</code> is a <strong>statement</strong>, as in Java; <code>assert(condition, message)</code> is the same written as a call.</li>
+</ul>
+<h2 id="212-switch">2.12 switch<a class="headerlink" href="#212-switch" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">SwitchExpression </span><span class="o">=</span> <span class="s1">'switch'</span> <span class="s1">'('</span> <span class="k">Expression </span><span class="s1">')'</span> <span class="s1">'{'</span> <span class="p">{</span> <span class="k">SwitchCase </span><span class="p">}</span> <span class="s1">'}'</span>
+<span class="k">SwitchCase       </span><span class="err">=</span> <span class="p">(</span> <span class="s1">'case'</span> <span class="k">CaseLabels </span><span class="p">|</span> <span class="s1">'default'</span> <span class="p">)</span> <span class="p">[</span> <span class="s1">'when'</span> <span class="k">Expression </span><span class="p">]</span> <span class="s1">'-&gt;'</span> <span class="p">(</span> <span class="k">Block </span><span class="p">|</span> <span class="k">ThrowStatement </span><span class="p">|</span> <span class="k">Statement </span><span class="p">)</span>
+<span class="k">CaseLabels       </span><span class="err">=</span> <span class="k">Type Name                                   a type pattern</span>
+                 <span class="p">|</span> <span class="k">RecordPattern                               a record pattern</span>
+                 <span class="p">|</span> <span class="k">CaseLabel </span><span class="p">{</span> <span class="s1">','</span> <span class="k">CaseLabel </span><span class="p">}</span>
+<span class="k">RecordPattern    </span><span class="err">=</span> <span class="k">Type </span><span class="s1">'('</span> <span class="p">[</span> <span class="k">ComponentPattern </span><span class="p">{</span> <span class="s1">','</span> <span class="k">ComponentPattern </span><span class="p">}</span> <span class="p">]</span> <span class="s1">')'</span>
+<span class="k">ComponentPattern </span><span class="err">=</span> <span class="s1">'var'</span> <span class="k">Name </span><span class="p">|</span> <span class="k">Type Name </span><span class="p">|</span> <span class="k">RecordPattern</span>
+<span class="k">CaseLabel        </span><span class="err">=</span> <span class="k">Expression </span><span class="p">|</span> <span class="s1">'null'</span> <span class="p">|</span> <span class="s1">'default'</span>             <span class="k">a value</span><span class="p">,</span> <span class="k">a range</span><span class="p">,</span> <span class="k">null</span><span class="p">;</span> <span class="k">default with null</span>
+</code></pre></div>
+<p>Java 21's arrow form: a case's body runs alone, with no falling through to the next.</p>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">switch on values</span><a class="uel-try" href="http://localhost:8080/#/spec/02-scripts-and-statements/5" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>&#10;<span class="kt">var</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">'one'</span><span class="p">;</span><span class="w"> </span><span class="k">case</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">'few'</span><span class="p">;</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">'many'</span><span class="w"> </span><span class="p">}</span>&#10;<span class="n">size</span></code></pre></div><div class="uel-result">few</div></div>
+
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">switch on types, with a guard</span><a class="uel-try" href="http://localhost:8080/#/spec/02-scripts-and-statements/6" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="nc">Object</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'hello'</span>&#10;<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>&#10;<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">Integer</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>&#10;<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">String</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">toUpperCase</span><span class="p">()</span>&#10;<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">String</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">s</span>&#10;<span class="w">    </span><span class="k">default</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">'other'</span>&#10;<span class="p">}</span></code></pre></div><div class="uel-result">HELLO</div></div>
+
+<ul>
+<li><strong>A statement and an expression.</strong> Written where a statement is, a switch is a statement; elsewhere (<code>var size =
+  switch …</code>, an argument) an expression. Either gives its case's value, as an <code>if</code> does: their common type (<code>void</code> if
+  the cases are statements, or none gives a value); a function or script ending with one gives it.</li>
+<li><strong>The cases</strong> are tried in order, <code>default</code> last wherever it is written. A case's labels are tests of the selector,
+  computed once: a <strong>value</strong> matches if equal to it (<code>==</code>: numbers by value, strings and other objects by <code>equals</code>); a
+  <strong>range</strong> (<code>case 1..5</code>) if it contains it; <strong><code>null</code></strong> if it is null; a <strong>name alone</strong> of a constant of the selector's
+  enum (<code>case SATURDAY</code>, as in Java), else the name's value. A <strong>type pattern</strong> (<code>case String s</code>) matches a value of
+  the type, which its variable then holds, visible in its guard and body. A <strong>record pattern</strong> (<code>case Circle(var r)</code>)
+  matches a record of the type whose components match their patterns, each component's variable visible in the
+  guard and body; see 5.5. A <strong>guard</strong> (<code>when condition</code>) must also be true. A null selector matches <code>case null</code>, else <code>default</code>.</li>
+<li><strong>A body</strong> is an expression or a statement (an assignment, <code>count++</code>), a block (its last expression its value) or a
+  <code>throw</code>. A <code>{</code> after <code>-&gt;</code> always begins a block: a map or set as the value is written in brackets.</li>
+<li><strong>No case matching</strong>, and no default: a <strong>statement</strong> does nothing (and gives <code>null</code>, as an <code>if</code> without an <code>else</code>);
+  an <strong>expression</strong> fails at runtime, <em>No case of the switch matches 9, and it has no default</em> (Java requires such a
+  switch to be exhaustive when compiled; Universel cannot always know).</li>
+<li><strong>Exhaustive over a sealed type</strong> (as Java's): a switch over a sealed type without a <code>default</code>, an
+  expression or one of patterns, must cover each of its permitted subclasses (7.11), or it is an error: a case covers
+  a type by a type pattern of it (or of a supertype) without a guard, or by a record pattern of it whose components
+  each match any value of their type. Such a switch needs no <code>default</code>.</li>
+<li>A constant label given twice is an error; a switch has one <code>default</code> at most.</li>
+<li><code>switch</code> and <code>default</code> are not reserved: <code>switch</code> followed by a bracketed selector and <code>{</code> is a switch, and
+  elsewhere a name (<code>var switch = 3</code>).</li>
+<li>Not checked: whether a switch over an enum, or over a sealed type's record components (<code>case Pair(A a, var b)</code> and
+  <code>case Pair(B b, var c)</code> together), covers every value; give a <code>default</code>.</li>
+</ul>
+<h2 id="213-synchronized-blocks">2.13 synchronized blocks<a class="headerlink" href="#213-synchronized-blocks" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">SynchronizedStatement </span><span class="o">=</span> <span class="s1">'synchronized'</span> <span class="s1">'('</span> <span class="k">Expression </span><span class="s1">')'</span> <span class="k">Block</span>
+</code></pre></div>
+<div class="uel-example"><div class="uel-example-head"><span class="uel-example-title">synchronized block</span><a class="uel-try" href="http://localhost:8080/#/spec/02-scripts-and-statements/7" title="Open in the Showcase">Try it</a></div><div class="highlight"><pre><code><span class="kt">var</span><span class="w"> </span><span class="n">lock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Object</span><span class="p">()</span>&#10;<span class="kt">var</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>&#10;<span class="kd">synchronized</span><span class="w"> </span><span class="p">(</span><span class="n">lock</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">n</span><span class="o">++</span><span class="w"> </span><span class="p">}</span>&#10;<span class="n">n</span></code></pre></div><div class="uel-result">1</div></div>
+
+<ul>
+<li>As Java's: the block runs holding the lock's monitor, which is released however the block is left (at its end, by
+  <code>return</code>, <code>break</code> or <code>continue</code>, or by an exception). A null lock is a <code>NullPointerException</code>. The block is a
+  statement: it gives no value.</li>
+<li>A function declared <code>synchronized</code> holds the script object's monitor while it runs.</li>
+<li>Running sections of code in parallel is a proposal for later:
+  parallel sections.</li>
+</ul>
+<h2 id="214-files-compiled-as-units">2.14 Files compiled as units<a class="headerlink" href="#214-files-compiled-as-units" title="Permanent link">&para;</a></h2>
+<p>A <code>.uel</code> file may be compiled ahead of time, as a <strong>unit</strong>, instead of being run as a script:</p>
+<ul>
+<li><strong>Its class</strong> is named after the file: its name without the extension, each part between characters a name cannot
+  have capitalised (<code>report.uel</code> is <code>Report</code>, <code>monthly-summary.uel</code> <code>MonthlySummary</code>), in the package the file
+  declares (<code>package reports.monthly</code>). A file whose name starts with a digit is an error.</li>
+<li><strong><code>public static Object run(Object binding)</code></strong> runs it with a binding: a <code>Map</code>, whose keys are names, or any other
+  object, whose properties are names, or <code>null</code> (no names). A primitive result is boxed; a statement's, <code>null</code>.</li>
+<li><strong><code>public static void main(String[] args)</code></strong> runs it as <code>ush</code> runs the file: with the standard binding (<code>args</code>,
+  <code>env</code>, <code>dir</code>, <code>home</code>, <code>stdin</code>), printing its result (a sequence's items one per line, as <code>ush</code> does). <code>exit(n)</code> ends
+  it with status <code>n</code>; an error is printed as <code>Report: IndexOutOfBoundsException: … (line 2)</code>, and ends it with status</li>
+<li>So <code>java Report a b</code> behaves as <code>ush report.uel a b</code>.</li>
+<li><strong>Names</strong> the file does not declare are read from the binding <strong>when it runs</strong>, not checked when compiled: a
+  name the binding lacks is <code>null</code> (as a map binding's missing key). They are read so in functions and lambdas
+  too.</li>
+<li>A unit needs only the <code>universel-runtime</code> jar to run, not the compiler.</li>
+<li><strong>Functions</strong> are static methods of the class, unless they use the file's variables or binding, or <code>this</code>, or
+  call a function that does: those belong to a run (the file's object). So <code>Report.doubled(3)</code> may be called from
+  Java and other files. A declared <code>public</code>, <code>private</code>, <code>protected</code> or <code>static</code> is honoured; with no visibility
+  declared, a function is public.</li>
+<li><strong>Several files compiled together</strong> may call each other's functions, whatever their order, both ways:
+  <code>Pricing.total(amounts)</code>, another file's class named by its simple name in the same package, imported, or in full.
+  Its functions may be imported, one by one or all at once, and then called by name alone: <code>import shop.Pricing.twice</code>
+  or <code>import shop.Pricing.*</code>, then <code>twice(5)</code>; <code>import shop.*</code> imports the package's files' types.
+  A function called from another file must be static: calling one that uses its file's variables or binding is an
+  error, <em>Counter.next uses its file's variables or binding, so cannot be called from another file</em>; a private one
+  cannot be called from another file. If a file of the set cannot be parsed, its syntax errors are reported and the
+  other files are not compiled, each saying so (<em>a.uel was not compiled: one of the files compiled with it could not
+  be parsed (broken.uel)</em>), rather than failing on the classes the broken file would have declared.</li>
+<li><strong><code>uelc</code></strong> compiles files together and writes their classes to a directory or a jar: <code>uelc -d classes src</code>,
+  <code>uelc --jar app.jar --main Report src</code>; then <code>java -cp classes:universel-runtime.jar Report</code>
+  (<a href="../../reference/09-tools/#uelc-the-universel-compiler">reference guide</a>).</li>
+<li><strong>Debugging information</strong>: a compiled class names its <code>.uel</code> file (its source file attribute) and gives
+  each statement's line and its methods' parameters' and local variables' names (their local variable table), so Java
+  debuggers stop at, show and step through Universel lines.</li>
+<li><strong>Maven</strong>: the <code>universel-maven-plugin</code> compiles a module's <code>src/main/universel</code> and
+  <code>src/test/universel</code> as a set, after its Java, against its class path and its Java classes, which are given Java
+  stubs of its Universel types to compile against, so that each uses the other
+  (<a href="../../reference/09-tools/#the-maven-plugin">reference guide</a>). A file sees the classes of its own package
+  compiled before (its module's Java, its main classes from its tests), after its single-type imports, as Java does.</li>
+<li><strong>No binding is declared</strong>: a file's binding is whatever <code>run</code> is given, of any type; <code>main</code>
+  gives the standard binding.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../01-lexical-structure/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 1. Lexical structure">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                1. Lexical structure
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../03-expressions/" class="md-footer__link md-footer__link--next" aria-label="Next: 3. Expressions">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                3. Expressions
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © Orthodox Group Limited, all rights reserved
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

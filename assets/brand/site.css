@@ -1,0 +1,117 @@
+/* Universel's brand ("Pathfinder") on the documentation site: the palette, the type and the code colours, as the
+   Showcase wears them. Change the brand in its brand kit, not here. */
+@import url("fonts.css");
+
+:root {
+  --uel-midnight: #0B1426;
+  --uel-panel: #13203A;
+  --uel-teal: #2DD4BF;
+  --uel-teal-deep: #0F766E;
+  --uel-amber: #F5B83D;
+  --uel-mist: #E6EDF5;
+  --uel-slate: #64748B;
+  --uel-muted: #7F8FA8;
+  --uel-success: #34D399;
+  --uel-error: #F87171;
+  --md-text-font: "Inter";
+  --md-code-font: "JetBrains Mono";
+}
+
+/* Light: Mist and white, Deep Teal links, the header Midnight. */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--uel-midnight);
+  --md-primary-fg-color--light: var(--uel-panel);
+  --md-primary-fg-color--dark: var(--uel-midnight);
+  --md-primary-bg-color: var(--uel-mist);
+  --md-accent-fg-color: var(--uel-teal-deep);
+  --md-typeset-a-color: var(--uel-teal-deep);
+  --md-code-bg-color: #F3F6FA;
+  --uel-keyword: #B45309; --uel-name: #0B1426; --uel-operator: #0F766E; --uel-string: #047857;
+  --uel-number: #C2410C; --uel-comment: #64748B;
+  --uel-result: #0F766E; --uel-error-text: #B91C1C;
+}
+
+/* Dark (the default): Midnight, with Midnight Panel for code, Signal Teal links. */
+[data-md-color-scheme="slate"] {
+  --md-hue: 220;
+  --md-default-bg-color: var(--uel-midnight);
+  --md-default-fg-color: var(--uel-mist);
+  --md-default-fg-color--light: #C3CEDC;
+  --md-default-fg-color--lighter: var(--uel-muted);
+  --md-default-fg-color--lightest: rgba(230, 237, 245, 0.12);
+  --md-primary-fg-color: var(--uel-midnight);
+  --md-primary-bg-color: var(--uel-mist);
+  --md-accent-fg-color: var(--uel-teal);
+  --md-typeset-a-color: var(--uel-teal);
+  --md-code-bg-color: var(--uel-panel);
+  --md-code-fg-color: var(--uel-mist);
+  --md-footer-bg-color: var(--uel-panel);
+  --md-footer-bg-color--dark: var(--uel-midnight);
+  --uel-keyword: #F5B83D; --uel-name: #E6EDF5; --uel-operator: #2DD4BF; --uel-string: #A7F3D0;
+  --uel-number: #FDBA74; --uel-comment: #64748B;
+  --uel-result: #2DD4BF; --uel-error-text: #F87171;
+}
+
+.md-header, .md-tabs { background-color: var(--uel-midnight); color: var(--uel-mist); }
+.md-header__title, .md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4, .md-nav__title {
+  font-family: "Space Grotesk", sans-serif;
+}
+.md-typeset h1 { font-weight: 600; }
+.md-header__title { font-weight: 600; letter-spacing: 0.01em; text-transform: lowercase; }  /* the wordmark: universel */
+code, kbd, pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }  /* code as written */
+
+/* Universel code in the brand's code colours. */
+.highlight .k, .highlight .kd, .highlight .kt, .highlight .kc, .highlight .ow { color: var(--uel-keyword); }
+.highlight .o, .highlight .si { color: var(--uel-operator); }
+.highlight .s, .highlight .se { color: var(--uel-string); }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mb { color: var(--uel-number); }
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .ch { color: var(--uel-comment); font-style: normal; }
+.highlight .n, .highlight .nc, .highlight .nv, .highlight .bp, .highlight .nd, .highlight .p { color: var(--uel-name); }
+
+/* The documents' notation in code: what an example gives (⇒), the error it produces (✗). */
+.highlight .go { color: var(--uel-result); }
+.highlight .gp { color: var(--uel-comment); user-select: none; }   /* $ and uel> prompts */
+.highlight .nb { color: var(--uel-operator); }                      /* ush, uelc ... */
+.highlight .na { color: var(--uel-number); }                        /* options */
+.highlight .gr { color: var(--uel-error-text); }
+
+/* Other languages (Java, shell, XML, grammar) in the same colours, through Material's code variables. */
+[data-md-color-scheme] {
+  --md-code-hl-keyword-color: var(--uel-keyword);
+  --md-code-hl-operator-color: var(--uel-operator);
+  --md-code-hl-punctuation-color: var(--uel-name);
+  --md-code-hl-string-color: var(--uel-string);
+  --md-code-hl-special-color: var(--uel-operator);
+  --md-code-hl-number-color: var(--uel-number);
+  --md-code-hl-constant-color: var(--uel-keyword);
+  --md-code-hl-function-color: var(--uel-name);
+  --md-code-hl-name-color: var(--uel-name);
+  --md-code-hl-variable-color: var(--uel-name);
+  --md-code-hl-comment-color: var(--uel-comment);
+  --md-code-hl-generic-color: var(--uel-result);
+}
+
+/* An example: its title and "Try it", its script, what it prints and gives. */
+.md-typeset .uel-example { margin: 1em 0; border-left: 0.2rem solid var(--md-accent-fg-color); padding-left: 0.6rem; }
+.md-typeset .uel-example-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1em;
+  font-size: 0.75rem; color: var(--md-default-fg-color--light); }
+.md-typeset .uel-example-title { font-weight: 600; }
+.md-typeset .uel-try { font-size: 0.7rem; white-space: nowrap; color: var(--uel-amber); }
+.md-typeset .uel-try::after { content: " \25B8"; }
+.md-typeset [data-md-color-scheme="default"] .uel-try, [data-md-color-scheme="default"] .md-typeset .uel-try { color: #B45309; }
+.md-typeset .uel-example .highlight { margin: 0.3em 0; }
+.md-typeset .uel-example .highlight pre { margin: 0; }
+.md-typeset .uel-binding { font-size: 0.7rem; color: var(--md-default-fg-color--light); }
+.md-typeset .uel-result, .md-typeset .uel-error, .md-typeset .uel-printed {
+  font-family: "JetBrains Mono", monospace; font-size: 0.75rem; white-space: pre-wrap; padding: 0 0.6em; }
+.md-typeset .uel-result { color: var(--uel-result); }
+.md-typeset .uel-result::before { content: "\21D2  "; color: var(--md-default-fg-color--lighter); }
+.md-typeset .uel-error { color: var(--uel-error-text); }
+.md-typeset .uel-error::before { content: "\2717  "; }
+.md-typeset .uel-printed { color: var(--md-default-fg-color--light); }
+.md-typeset .uel-printed::before { content: "\203A  "; color: var(--md-default-fg-color--lighter); }
+.md-typeset .uel-showcase-note { font-size: 0.7rem; color: var(--md-default-fg-color--light);
+  border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.2rem; padding: 0.4em 0.7em; }
+
+/* A table's first column names things: keep its code whole (domain::name, not domain::nam|e). */
+.md-typeset table:not([class]) td:first-child code { white-space: nowrap; }

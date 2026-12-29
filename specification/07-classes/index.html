@@ -1,0 +1,2527 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universel, a language for the JVM to navigate, query and transform any data, and to write whole programs.">
+      
+      
+      
+        <link rel="canonical" href="https://orthodox-engineering.github.io/universel-docs/specification/07-classes/">
+      
+      
+        <link rel="prev" href="../06-reserved-syntax/">
+      
+      
+        <link rel="next" href="../appendix-a-grammar/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/brand/icon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>7. Classes, interfaces, records and enums - Universel</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/brand/site.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#7-classes-interfaces-records-and-enums" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Universel" class="md-header__button md-logo" aria-label="Universel" data-md-component="logo">
+      
+  <img src="../../assets/brand/mark-on-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Universel
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. Classes, interfaces, records and enums
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user-guide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specification
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cheat-sheet/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cheat sheet
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Java API
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Universel" class="md-nav__button md-logo" aria-label="Universel" data-md-component="logo">
+      
+  <img src="../../assets/brand/mark-on-dark.svg" alt="logo">
+
+    </a>
+    Universel
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user-guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/02-values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/03-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/04-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Variables, statements and loops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/05-collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Collections and ranges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/06-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/07-functions-and-lambdas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Functions and lambdas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/08-files-json-xml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Files, JSON, CSV, YAML and XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/09-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Types and conversions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/10-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. When things go wrong
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/11-the-standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. The standard library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/12-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Programs: compiling several files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/13-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Classes, interfaces, records and enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/14-editors-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Editors and debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/15-embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Embedding Universel in Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/01-java-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running Universel from Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/02-syntax-and-values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syntax and values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/03-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation and select
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/04-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/05-functions-and-lambdas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions and lambdas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/06-types-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/07-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes and interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/08-standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The standard library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/09-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specification
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-lexical-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Lexical structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-scripts-and-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Scripts and statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-reserved-syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Reserved syntax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Classes, interfaces, records and enums
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Classes, interfaces, records and enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#71-class-and-interface-declarations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Class and interface declarations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72-members-and-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Members and visibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-constructors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Constructors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74-inheritance-and-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Inheritance and interfaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#75-nested-inner-and-anonymous-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5 Nested, inner and anonymous classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#76-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6 Annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#77-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7 Properties
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#78-classes-across-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8 Classes across files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#79-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.9 Records
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#710-enums" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.10 Enums
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#711-sealed-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.11 Sealed types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#712-generic-declarations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.12 Generic declarations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#713-generated-builders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.13 Generated builders
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#714-operator-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.14 Operator methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix-a-grammar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix A. Grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#71-class-and-interface-declarations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Class and interface declarations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72-members-and-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Members and visibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-constructors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Constructors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74-inheritance-and-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Inheritance and interfaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#75-nested-inner-and-anonymous-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5 Nested, inner and anonymous classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#76-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6 Annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#77-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7 Properties
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#78-classes-across-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8 Classes across files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#79-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.9 Records
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#710-enums" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.10 Enums
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#711-sealed-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.11 Sealed types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#712-generic-declarations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.12 Generic declarations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#713-generated-builders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.13 Generated builders
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#714-operator-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.14 Operator methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="7-classes-interfaces-records-and-enums">7. Classes, interfaces, records and enums<a class="headerlink" href="#7-classes-interfaces-records-and-enums" title="Permanent link">&para;</a></h1>
+<p>Classes, interfaces, records and enums are declared with Java's syntax, with a few additions (properties, 7.7;
+generated builders, 7.13; operator methods, 7.14).</p>
+<h2 id="71-class-and-interface-declarations">7.1 Class and interface declarations<a class="headerlink" href="#71-class-and-interface-declarations" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">ClassDeclaration     </span><span class="o">=</span> <span class="p">{</span> <span class="k">Annotation </span><span class="p">}</span> <span class="k">Modifiers </span><span class="p">{</span> <span class="k">ClassWord </span><span class="p">}</span> <span class="s1">'class'</span> <span class="k">Identifier </span><span class="p">[</span> <span class="s1">'extends'</span> <span class="k">Type </span><span class="p">]</span>
+                       <span class="p">[</span> <span class="s1">'implements'</span> <span class="k">Type </span><span class="p">{</span> <span class="s1">','</span> <span class="k">Type </span><span class="p">}</span> <span class="p">]</span> <span class="k">ClassBody</span>
+<span class="k">InterfaceDeclaration </span><span class="err">=</span> <span class="p">{</span> <span class="k">Annotation </span><span class="p">}</span> <span class="k">Modifiers </span><span class="s1">'interface'</span> <span class="k">Identifier </span><span class="p">[</span> <span class="s1">'extends'</span> <span class="k">Type </span><span class="p">{</span> <span class="s1">','</span> <span class="k">Type </span><span class="p">}</span> <span class="p">]</span> <span class="k">ClassBody</span>
+<span class="k">ClassBody            </span><span class="err">=</span> <span class="s1">'{'</span> <span class="p">{</span> <span class="k">Member StatementTerminator </span><span class="p">}</span> <span class="s1">'}'</span>
+<span class="k">Member               </span><span class="err">=</span> <span class="k">FieldDeclaration </span><span class="p">|</span> <span class="k">MethodDeclaration </span><span class="p">|</span> <span class="k">ConstructorDeclaration </span><span class="p">|</span> <span class="k">ClassDeclaration </span><span class="p">|</span> <span class="k">InterfaceDeclaration</span>
+<span class="k">ClassWord            </span><span class="err">=</span> <span class="s1">'get'</span> <span class="p">|</span> <span class="s1">'set'</span> <span class="p">|</span> <span class="s1">'data'</span>                                     <span class="p">(</span><span class="k">contextual</span><span class="p">,</span> <span class="err">7</span><span class="p">.</span><span class="err">7)</span>
+</code></pre></div>
+<ul>
+<li>A class or interface is declared at the top of a script or file, or within another class (7.5). Each is a JVM class
+  of its own, in the file's package: in a script, beside the script's own class; in a file compiled as a unit, beside
+  the file's class (which may not have the same name: <code>class Order</code> in <code>order.uel</code> is an error).</li>
+<li>Members are separated as statements are (2.2): a new line or <code>;</code>.</li>
+<li>Classes are compiled in three passes: their names (empty classes), then their signatures, then everything. So a
+  signature may name any class of the file or set (<code>Node next</code>), and every member is known to every body.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kt">class</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="nc">Point</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="bp">this</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="bp">this</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">new</span><span class="w"> </span><span class="nc">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">).</span><span class="n">sum</span><span class="p">()</span><span class="w">                                   </span><span class="go">⇒ 3</span>
+</code></pre></div>
+<h2 id="72-members-and-visibility">7.2 Members and visibility<a class="headerlink" href="#72-members-and-visibility" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Fields</strong> are instance or <code>static</code>, with or without an initial value. A field's access is as declared: <code>public</code>,
+  <code>protected</code>, <code>private</code>, or none, which is package-private, as Java's. Code of the class's package (the script
+  beside it, the file's other classes, the set's files in that package) reads and assigns package-private and
+  protected fields; a private field is read only within its class. Read from another package, such a field is an error
+  saying that it is not public.</li>
+<li><strong>Methods</strong> are as functions are (2.7): a body's last value is the result. A method without a body is <code>abstract</code>.
+  Methods and constructors are public unless declared otherwise; so are classes.</li>
+<li><strong>Named alone</strong> in a method, a name is the method's local or parameter, the class's own member, a member it
+  inherits (7.4), or, in an inner class, its outer instance's (7.5).</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kt">class</span><span class="w"> </span><span class="nc">P</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">new</span><span class="w"> </span><span class="nc">P</span><span class="p">().</span><span class="n">x</span><span class="w">                                               </span><span class="gr">✗ compile error: "x" could not be resolved</span>
+</code></pre></div>
+<ul>
+<li><code>equals</code>, <code>contains</code> and <code>not</code>, though words of Universel, name methods of a class (to override <code>Object.equals</code>,
+  implement Java's <code>contains</code>, or declare an operator method, <a href="#714-operator-methods">7.14</a>).</li>
+</ul>
+<h2 id="73-constructors">7.3 Constructors<a class="headerlink" href="#73-constructors" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">ConstructorDeclaration </span><span class="o">=</span> <span class="k">Modifiers Identifier FormalParameters </span><span class="s1">'{'</span> <span class="p">[</span> <span class="p">(</span> <span class="s1">'this'</span> <span class="p">|</span> <span class="s1">'super'</span> <span class="p">)</span> <span class="k">Arguments </span><span class="p">]</span> <span class="k">Statements </span><span class="s1">'}'</span>
+</code></pre></div>
+<ul>
+<li>A constructor is named after its class. Its first statement may be <code>this(…)</code> (another of the class's constructors)
+  or <code>super(…)</code> (the superclass's); otherwise <code>super()</code> is implicit. Then the fields' initial values are set (not
+  after <code>this(…)</code>), then the body runs.</li>
+<li>A class declaring no constructor has one without arguments.</li>
+<li>A <code>final</code> field without an initial value is set by the constructors, as Java's.</li>
+<li>Creating an object no constructor fits is an error: <em>No constructor of Order takes (String, String)</em>; so is
+  creating an abstract class.</li>
+<li><strong><code>new</code> is optional</strong>, for the script's classes and records as for Java's: <code>Point(1, 2)</code> is
+  <code>new Point(1, 2)</code>, and <code>Shop.Item('a')</code> a member class's; an inner class so created in its outer class is given
+  its outer instance. A function or method of the class's name is called instead. An enum is never constructed.</li>
+</ul>
+<h2 id="74-inheritance-and-interfaces">7.4 Inheritance and interfaces<a class="headerlink" href="#74-inheritance-and-interfaces" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>extends</code> a class, Java's or Universel's; <code>implements</code> interfaces. Overriding is virtual, as Java's. An inherited
+  method, field or property is named alone; <code>super.name(…)</code> calls the superclass's method.</li>
+<li>A supertype's type arguments are kept (<code>extends ArrayList&lt;String&gt;</code>: <code>get(0)</code> is a <code>String</code>), with Java's generic
+  signature and bridge methods, so Java's generics and <code>Collections.sort</code> see <code>Comparable&lt;Name&gt;</code>.</li>
+<li>An interface has abstract methods, <code>default</code> methods (<code>default</code> a word, not a keyword), <code>static</code> methods and
+  constants; a lambda stands for one with a single abstract method.</li>
+<li>Checked exceptions are not enforced; <code>throws</code> is allowed, for Java callers.</li>
+</ul>
+<h2 id="75-nested-inner-and-anonymous-classes">7.5 Nested, inner and anonymous classes<a class="headerlink" href="#75-nested-inner-and-anonymous-classes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A member class</strong> is the JVM class <code>Outer$Inner</code>, named <code>Inner</code> in the file and <code>Outer.Inner</code> anywhere.</li>
+<li>A <code>static</code> member class (or an interface's) is nested. Any other is an <strong>inner class</strong>: it keeps its outer instance
+  (<code>this$0</code>, set before <code>super(…)</code>, as Java's); <code>new Inner(…)</code> in the outer class's instance members, or in another
+  inner class of it, gives it the outer instance. Its methods read, call and assign the outer instance's members by
+  name.</li>
+<li><strong>An anonymous class</strong>, <code>new Type(arguments) { members }</code> (its <code>{</code> on the line of its <code>)</code>), extends the class or
+  implements the interface; it is named <code>Outer$1</code>, <code>Outer$2</code>, …. Its members see the names around it: the enclosing
+  instance's members, through the instance it keeps, the script's variables included; and the enclosing function's
+  variables and parameters, captured as their values when it is created (<code>val$name</code>), as Java captures them (they
+  cannot be assigned in it). Anonymous classes nest.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="nc">Runnable</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">new</span><span class="w"> </span><span class="nc">Runnable</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="n">r</span><span class="p">.</span><span class="n">run</span><span class="p">()</span><span class="w">                                                 </span>›<span class="w"> </span><span class="mi">3</span>
+</code></pre></div>
+<h2 id="76-annotations">7.6 Annotations<a class="headerlink" href="#76-annotations" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">Annotation   </span><span class="o">=</span> <span class="s1">'@'</span> <span class="k">QualifiedName </span><span class="p">[</span> <span class="s1">'('</span> <span class="p">[</span> <span class="k">ElementValue </span><span class="p">|</span> <span class="k">Identifier </span><span class="s1">'='</span> <span class="k">ElementValue </span><span class="p">{</span> <span class="s1">','</span> <span class="k">Identifier </span><span class="s1">'='</span> <span class="k">ElementValue </span><span class="p">}</span> <span class="p">]</span> <span class="s1">')'</span> <span class="p">]</span>
+<span class="k">ElementValue </span><span class="err">=</span> <span class="k">Annotation </span><span class="p">|</span> <span class="s1">'{'</span> <span class="p">[</span> <span class="k">ElementValue </span><span class="p">{</span> <span class="s1">','</span> <span class="k">ElementValue </span><span class="p">}</span> <span class="p">]</span> <span class="s1">'}'</span> <span class="p">|</span> <span class="s1">'['</span> <span class="err">…</span> <span class="s1">']'</span> <span class="p">|</span> <span class="k">Expression</span>
+</code></pre></div>
+<ul>
+<li>Java's annotations precede a class, interface, field, method, constructor or parameter. A value is a literal, an
+  enum constant, a constant (<code>Integer.MAX_VALUE</code>), a class (<code>String</code> or <code>String.class</code>), an array (one value alone is
+  an array of one) or another annotation, each taken as its element's type declares.</li>
+<li>They are kept as Java keeps them: runtime retention visible to reflection, class retention in the class file,
+  source retention (<code>@Override</code>) left out. The annotation type is found through the file's imports, its classes,
+  <code>java.lang</code> or its qualified name; one not found, or a value of the wrong kind, is an error.</li>
+<li>○ Declaring annotation types (<code>@interface</code>) in Universel is not supported.</li>
+</ul>
+<h2 id="77-properties">7.7 Properties<a class="headerlink" href="#77-properties" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>get</code> and <code>set</code> among a field's modifiers give it a getter, <code>getName()</code> (<code>isName()</code> for a <code>boolean</code>), and a setter,
+  <code>setName(value)</code>, each public unless an access modifier follows its word (<code>get set private int balance</code>: a private
+  setter). The field's own access precedes the words. <code>set</code> on a <code>final</code> field is an error.</li>
+<li><code>data</code> among a field's modifiers gives it both accessors (no setter for a final field; an access modifier after the
+  word gives both its access, the field's own <code>get</code> or <code>set</code> word deciding its own), and makes it a part of the class's
+  <code>equals</code>, <code>hashCode</code> and <code>toString</code>: in a class not marked <code>data</code>, these come from its <code>data</code> fields only, in order.
+  No constructor is generated for <code>data</code> fields. <code>data</code> on a static field, a method or a constructor is an error.</li>
+<li><code>get</code> or <code>set</code> before <code>class</code> gives every instance field the accessor (no setter for a final field). <code>data</code> gives
+  both, <code>equals</code>, <code>hashCode</code> and <code>toString</code> from the fields (<code>Point(x=1, y=2)</code>), and, if no constructor is declared,
+  one taking the final fields without initial values.</li>
+<li>A method the class declares itself is never generated. The accessors are ordinary methods: Java's <code>Introspector</code>,
+  and the frameworks using it, see bean properties.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">data</span><span class="w"> </span><span class="kt">class</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">new</span><span class="w"> </span><span class="nc">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kd">new</span><span class="w"> </span><span class="nc">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">                      </span><span class="go">⇒ true</span>
+</code></pre></div>
+<h2 id="78-classes-across-files">7.8 Classes across files<a class="headerlink" href="#78-classes-across-files" title="Permanent link">&para;</a></h2>
+<ul>
+<li>In a set of files compiled together (<code>uelc</code>, 2.14), a class of one file is used by another: by its name in the same
+  package, through an import from another (<code>import shop.Order</code>, <code>import shop.*</code>). One file's class may extend or
+  implement another's. Package-private fields are reached only from the package.</li>
+<li><code>uelc</code> writes declared classes beside the files' own (<code>shop/Order.class</code>, <code>shop/Order$Line.class</code>).</li>
+</ul>
+<h2 id="79-records">7.9 Records<a class="headerlink" href="#79-records" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">RecordDeclaration </span><span class="o">=</span> <span class="p">{</span> <span class="k">Annotation </span><span class="p">}</span> <span class="k">Modifiers </span><span class="s1">'record'</span> <span class="k">Identifier FormalParameters </span><span class="p">[</span> <span class="s1">'implements'</span> <span class="k">Type </span><span class="p">{</span> <span class="s1">','</span> <span class="k">Type </span><span class="p">}</span> <span class="p">]</span> <span class="k">ClassBody</span>
+<span class="k">CompactConstructor </span><span class="err">=</span> <span class="k">Identifier </span><span class="s1">'{'</span> <span class="k">Statements </span><span class="s1">'}'</span>                                <span class="p">(</span><span class="k">in a record</span><span class="err">'</span><span class="k">s body</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li>Java's records: a final class extending <code>java.lang.Record</code>, compiled as a JVM record (class file version 17, the
+  <code>Record</code> attribute), so <code>isRecord()</code>, its components and Java's frameworks see it. <code>record</code> is a word, not a keyword.</li>
+<li>Each component is a private final field with an accessor of its name (<code>p.x()</code>); a canonical constructor sets them,
+  after a compact constructor's statements (<code>Range { if (lo &gt; hi) throw … }</code>); <code>equals</code>, <code>hashCode</code> and <code>toString</code> come
+  from the components (<code>Point[x=1, y=2]</code>). An accessor, a constructor of the components, <code>equals</code>, <code>hashCode</code> or
+  <code>toString</code> the record declares is kept. A record declares no other instance field; static members are allowed.</li>
+<li>A record within a class is static.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kt">record</span><span class="w"> </span><span class="nc">Point</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">new</span><span class="w"> </span><span class="nc">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">                                          </span><span class="go">⇒ Point[x=1, y=2]</span>
+<span class="kd">new</span><span class="w"> </span><span class="nc">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kd">new</span><span class="w"> </span><span class="nc">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">                       </span><span class="go">⇒ true</span>
+</code></pre></div>
+<h2 id="710-enums">7.10 Enums<a class="headerlink" href="#710-enums" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">EnumDeclaration </span><span class="o">=</span> <span class="p">{</span> <span class="k">Annotation </span><span class="p">}</span> <span class="k">Modifiers </span><span class="s1">'enum'</span> <span class="k">Identifier </span><span class="p">[</span> <span class="s1">'implements'</span> <span class="k">Type </span><span class="p">{</span> <span class="s1">','</span> <span class="k">Type </span><span class="p">}</span> <span class="p">]</span>
+                  <span class="s1">'{'</span> <span class="p">[</span> <span class="k">EnumConstant </span><span class="p">{</span> <span class="s1">','</span> <span class="k">EnumConstant </span><span class="p">}</span> <span class="p">[</span> <span class="s1">','</span> <span class="p">]</span> <span class="p">]</span> <span class="p">[</span> <span class="s1">';'</span> <span class="p">]</span> <span class="p">{</span> <span class="k">Member StatementTerminator </span><span class="p">}</span> <span class="s1">'}'</span>
+<span class="k">EnumConstant    </span><span class="err">=</span> <span class="k">Identifier </span><span class="p">[</span> <span class="k">Arguments </span><span class="p">]</span> <span class="p">[</span> <span class="k">ClassBody </span><span class="p">]</span>
+</code></pre></div>
+<ul>
+<li>Java's enums: a final class extending <code>java.lang.Enum</code>, compiled as a JVM enum, so <code>EnumSet</code>, <code>switch</code> and Java's
+  frameworks see it. Each constant is a public static final field; <code>values()</code> and <code>valueOf(name)</code> are generated; its
+  constructors are private (given the constant's name and ordinal first).</li>
+<li>Constants may take arguments for a constructor; an enum may have fields, methods and interfaces; <code>switch</code> over its
+  constants (<code>case RED -&gt;</code>). An enum within a class is static.</li>
+<li>A constant may have a body of its own, as Java's: the constant is then an instance of an anonymous subclass
+  of the enum, whose methods implement or override the enum's (public unless declared otherwise). Such an enum is not
+  final, and abstract if it declares abstract methods; each of its constants must then have a body implementing each
+  of them (an error otherwise). Its constructors are the package's, not private, so the constants' classes can call
+  them. The constant is still the enum's: <code>getDeclaringClass()</code>, <code>EnumSet</code> and <code>switch</code> see it as such.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kt">enum</span><span class="w"> </span><span class="nc">Planet</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">EARTH</span><span class="p">(</span><span class="mf">5.97</span><span class="p">),</span><span class="w"> </span><span class="nc">MARS</span><span class="p">(</span><span class="mf">0.64</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">mass</span><span class="p">;</span><span class="w"> </span><span class="nc">Planet</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="nc">Planet</span><span class="p">.</span><span class="nc">MARS</span><span class="p">.</span><span class="n">mass</span><span class="w">                                         </span><span class="go">⇒ 0.64</span>
+<span class="kt">enum</span><span class="w"> </span><span class="nc">Op</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">ADD</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">apply</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nc">TIMES</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">apply</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="kd">abstract</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">apply</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="nc">Op</span><span class="p">.</span><span class="nc">TIMES</span><span class="p">.</span><span class="n">apply</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w">                                     </span><span class="go">⇒ 6</span>
+</code></pre></div>
+<h2 id="711-sealed-types">7.11 Sealed types<a class="headerlink" href="#711-sealed-types" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">ClassWord   </span><span class="o">=</span> <span class="err">…</span> <span class="p">|</span> <span class="s1">'sealed'</span> <span class="p">|</span> <span class="s1">'non-sealed'</span>
+<span class="k">Permits     </span><span class="err">=</span> <span class="s1">'permits'</span> <span class="k">Type </span><span class="p">{</span> <span class="s1">','</span> <span class="k">Type </span><span class="p">}</span>                <span class="k">after a class</span><span class="s1">'s or interface'</span><span class="k">s extends and implements</span>
+</code></pre></div>
+<ul>
+<li>Java's sealed classes and interfaces, compiled with their <code>PermittedSubclasses</code> (class file version 17), so Java and
+  its reflection see them (<code>isSealed()</code>): <code>sealed interface Shape permits Circle, Square</code>. Without <code>permits</code>, a sealed
+  type permits the classes the script declares extending it. <code>sealed</code>, <code>non-sealed</code> and <code>permits</code> are words, not
+  keywords; a word and the modifiers may come in any order (<code>sealed abstract class</code>).</li>
+<li>A permitted class is one the script declares, extends or implements the sealed type directly, and is final (a
+  record, an enum), sealed or <code>non-sealed</code> (open to any subclass again); a class of the script extending a sealed
+  type that does not permit it is an error, as is <code>non-sealed</code> without a sealed supertype.</li>
+<li>A <code>switch</code> over a sealed type covers it if it covers each permitted class (2.12): it then needs no <code>default</code>, and
+  without one must.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kd">sealed</span><span class="w"> </span><span class="kt">interface</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="kd">permits</span><span class="w"> </span><span class="nc">Circle</span><span class="p">,</span><span class="w"> </span><span class="nc">Square</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">record</span><span class="w"> </span><span class="nc">Circle</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">record</span><span class="w"> </span><span class="nc">Square</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">side</span><span class="p">)</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">area</span><span class="p">(</span><span class="nc">Shape</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">case</span><span class="w"> </span><span class="nc">Circle</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">r</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">r</span><span class="p">();</span><span class="w"> </span><span class="k">case</span><span class="w"> </span><span class="nc">Square</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">q</span><span class="p">.</span><span class="n">side</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">q</span><span class="p">.</span><span class="n">side</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<h2 id="712-generic-declarations">7.12 Generic declarations<a class="headerlink" href="#712-generic-declarations" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">TypeParameters </span><span class="o">=</span> <span class="s1">'&lt;'</span> <span class="k">TypeParameter </span><span class="p">{</span> <span class="s1">','</span> <span class="k">TypeParameter </span><span class="p">}</span> <span class="s1">'&gt;'</span>      <span class="k">after a class</span><span class="s1">'s, interface'</span><span class="k">s or record</span><span class="s1">'s name;</span>
+<span class="s1">                                                                  before a method'</span><span class="k">s or function</span><span class="s1">'s result type</span>
+<span class="s1">TypeArguments  = '</span><span class="err">&lt;</span><span class="s1">' Type { '</span><span class="p">,</span><span class="s1">' Type } '</span><span class="err">&gt;</span><span class="s1">'                        before a call'</span><span class="k">s name</span><span class="err">:</span> <span class="k">U</span><span class="p">.</span><span class="err">&lt;</span><span class="k">String</span><span class="err">&gt;</span><span class="k">first</span><span class="err">(</span><span class="k">xs</span><span class="err">)</span>
+<span class="k">TypeParameter  </span><span class="o">=</span> <span class="k">Identifier </span><span class="p">[</span> <span class="s1">'extends'</span> <span class="k">Type </span><span class="p">{</span> <span class="s1">'&amp;'</span> <span class="k">Type </span><span class="p">}</span> <span class="p">]</span>
+</code></pre></div>
+<ul>
+<li>Classes, interfaces and records take type parameters as Java's do: <code>class Box&lt;T&gt;</code>, <code>record Pair&lt;A, B&gt;(A a, B b)</code>,
+  <code>class Num&lt;T extends Number &amp; Comparable&lt;T&gt;&gt;</code>, a recursive bound <code>B extends Builder&lt;T, B&gt;</code>. The <code>&lt;</code> after a type's
+  name is a type parameter list, not an XML literal (<a href="../03-expressions/#312-xml-literals">3.12</a>).</li>
+<li>A type variable is a type in the declaration: of fields, parameters, results and locals. It is erased, as in Java, to
+  its first bound (<code>Object</code> when unbounded), and the class is written with Java's generic signatures, so that Java and
+  its reflection see <code>Box&lt;T&gt;</code> and <code>T get()</code>; Java uses the class without casts.</li>
+<li>A use with type arguments is typed by substitution: for <code>Box&lt;String&gt; b</code>, <code>b.get()</code> is a <code>String</code> and <code>b.get().noSuch()</code>
+  is a compile error. Without type arguments the class is raw (<code>get()</code> is an <code>Object</code>, its members found when run).</li>
+<li>A value used where a type variable <code>T</code> is expected (returned, assigned, a field's initial value) is a <code>T</code>: a variable
+  bounded by <code>T</code>, or <code>null</code>. One of a definite class (<code>'a'</code> for a <code>T</code>) is a compile error; one typed <code>Object</code> (a dynamic
+  value) is let through.</li>
+<li>Methods and functions take type parameters of their own before their result type: <code>&lt;T&gt; T first(List&lt;T&gt; xs)</code>,
+  <code>static &lt;T extends Comparable&lt;T&gt;&gt; T max(T a, T b)</code>, an instance method's beside its class's (<code>&lt;R&gt; R map(Function&lt;T, R&gt; f)</code>).
+  A call's result is typed by the variables inferred from its arguments, as for Java's methods (<a href="../05-types/#54-generic-methods">5.4</a>): for a
+  <code>List&lt;String&gt; xs</code>, <code>first(xs)</code> is a <code>String</code>; several arguments binding a variable give their common type; a
+  primitive binds its boxed class. A call may give the type arguments, <code>U.&lt;String&gt;first(xs)</code>, <code>obj.&lt;String&gt;id(x)</code>,
+  <code>Collections.&lt;String&gt;emptyList()</code>; they then type the result. Where a variable is not bound, the result is its
+  erasure.</li>
+<li>A class extending or implementing a parameterised Universel type (<code>class Names extends Box&lt;String&gt;</code>,
+  <code>implements Source&lt;String&gt;</code>) inherits its members typed by the type arguments, with Java's bridge methods. Within a
+  generic class, <code>this</code> is the class of its own type variables, so an inherited member is typed through the supertype's
+  arguments even when they are the class's variables (<code>extends Shape.Builder&lt;T, B&gt;</code>: an inherited <code>self()</code> is this
+  class's <code>B</code>). A member class is found by its name first in its own class, then in the classes enclosing it, before
+  another class's member of the same name; a subclass's static method hides its superclass's of the same parameters.</li>
+<li>Self-typed (F-bounded) hierarchies work as Java's: a builder per class, each subclass's builder extending its
+  superclass's, every setter returning the subclass's builder, at any depth, typed statically throughout and usable from
+  Java (<code>ColouredCircle.builder().name("cc").radius(3).colour("red").build()</code> compiles in Java against <code>uelc</code>'s classes
+  without warnings).</li>
+<li>A type parameter may be marked <code>out</code> or <code>in</code>, declaration-site variance, checked where written and inferred where
+  not (<a href="../05-types/#56-declaration-site-variance">5.6</a>).</li>
+</ul>
+<h2 id="713-generated-builders">7.13 Generated builders<a class="headerlink" href="#713-generated-builders" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="s">'@Builder'</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s">'('</span><span class="w"> </span><span class="s">'toBuilder'</span><span class="w"> </span><span class="s">'='</span><span class="w"> </span><span class="nc">BooleanLiteral</span><span class="w"> </span><span class="s">')'</span><span class="w"> </span><span class="p">]</span><span class="w">          </span><span class="n">before</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="kt">class</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="kt">record</span>
+<span class="s">'@SuperBuilder'</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s">'('</span><span class="w"> </span><span class="s">'toBuilder'</span><span class="w"> </span><span class="s">'='</span><span class="w"> </span><span class="nc">BooleanLiteral</span><span class="w"> </span><span class="s">')'</span><span class="w"> </span><span class="p">]</span><span class="w">     </span><span class="n">before</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="kt">class</span>
+</code></pre></div>
+<ul>
+<li>The compiler writes a builder for a class or record with <code>@Builder</code>, after parsing and before analysis, so its
+  members are the class's as if written: analysed, compiled, completed by the tooling, and used from Java. The
+  annotations are the compiler's; they are not written to the class.</li>
+<li>The fields a builder sets are the class's instance fields, but not a final field with an initial value; a record's
+  are its components. A field's initial value is the builder's default; a field the builder is not given has its
+  type's default.</li>
+<li><code>@Builder</code>: <code>static Builder builder()</code>; a member class <code>Builder</code> with a field and a setter per field set, named after
+  it, taking its type and returning the builder, and <code>build()</code>; a class gets a constructor taking the builder, a record
+  is built through its canonical constructor. With <code>toBuilder = true</code>, <code>Builder toBuilder()</code>: a builder holding the
+  object's values.</li>
+<li><code>@SuperBuilder</code>, on each class of a hierarchy: the class's builder is generic in the class built and in itself,
+  <code>abstract static class Builder&lt;T extends C, B extends Builder&lt;T, B&gt;&gt;</code>, extending its superclass's builder when the
+  superclass has <code>@SuperBuilder</code> (else it is the hierarchy's root, declaring <code>self()</code> and <code>build()</code>); each setter returns
+  <code>B</code>, so every level's setters return the subclass's builder. The class gets a constructor taking <code>Builder&lt;?, ?&gt;</code>
+  (passing it to its superclass's). A class that is not abstract also gets its concrete builder, <code>Impl</code>, and
+  <code>static Impl builder()</code>. With <code>toBuilder = true</code>, each level's builder has <code>copyFrom(object)</code> and the class
+  <code>toBuilder()</code>.</li>
+<li>Errors: both annotations on one class; <code>@SuperBuilder</code> on a record (a record is final: <code>@Builder</code>); a builder on a
+  generic class, which is not supported.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nd">@SuperBuilder</span><span class="w"> </span><span class="kd">abstract</span><span class="w"> </span><span class="kt">class</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">}</span>
+<span class="nd">@SuperBuilder</span><span class="w"> </span><span class="kt">class</span><span class="w"> </span><span class="nc">Circle</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">radius</span><span class="w"> </span><span class="p">}</span>
+<span class="nc">Circle</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Circle</span><span class="p">.</span><span class="n">builder</span><span class="p">().</span><span class="n">name</span><span class="p">(</span><span class="s">'c'</span><span class="p">).</span><span class="n">radius</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="n">build</span><span class="p">()</span><span class="w">     </span><span class="c1">// name(…) returns Circle's builder</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kt">class</span><span class="w"> </span><span class="nc">Box</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="n">v</span><span class="p">;</span><span class="w"> </span><span class="nc">Box</span><span class="p">(</span><span class="nc">T</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="bp">this</span><span class="p">.</span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="n">get</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="nc">Box</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Box</span><span class="p">(</span><span class="s">'abc'</span><span class="p">)</span>
+<span class="n">b</span><span class="p">.</span><span class="n">get</span><span class="p">().</span><span class="n">length</span><span class="p">()</span><span class="w">                  </span><span class="c1">// 3: get() is a String</span>
+</code></pre></div>
+<h2 id="714-operator-methods">7.14 Operator methods<a class="headerlink" href="#714-operator-methods" title="Permanent link">&para;</a></h2>
+<p>An operator the operands' types do not have built in is given by an <strong>operator method</strong>: a method marked with the
+word <code>operator</code> and named for its operator. An instance method takes the other operand (none for a unary operator); a
+static method of a class, or a top-level function (for types one does not own), takes both:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Operator</th>
+<th>Name</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plus</code>, <code>minus</code>, <code>times</code>, <code>div</code>, <code>rem</code></td>
+<td><code>+ - * / %</code></td>
+<td><code>unaryMinus</code>, <code>unaryPlus</code>, <code>not</code>, <code>inv</code></td>
+<td><code>-x +x !x ~x</code></td>
+</tr>
+<tr>
+<td><code>compareTo</code></td>
+<td><code>&lt; &lt;= &gt; &gt;=</code>, <code>between</code> (its result compared with 0)</td>
+<td><code>inc</code>, <code>dec</code></td>
+<td><code>x++ ++x</code>, <code>x-- --x</code></td>
+</tr>
+<tr>
+<td><code>contains</code></td>
+<td><code>c contains x</code>, <code>x in c</code>, <code>x not in c</code></td>
+<td><code>get</code></td>
+<td><code>c[i]</code></td>
+</tr>
+<tr>
+<td><code>rangeTo</code>, <code>rangeUntil</code></td>
+<td><code>a..b</code>, <code>a..&lt;b</code></td>
+<td><code>set</code></td>
+<td><code>c[i] = v</code> (the index, then the value)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="kt">record</span><span class="w"> </span><span class="nc">Money</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">pence</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">operator</span><span class="w"> </span><span class="nc">Money</span><span class="w"> </span><span class="n">plus</span><span class="p">(</span><span class="nc">Money</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">Money</span><span class="p">(</span><span class="n">pence</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">pence</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">operator</span><span class="w"> </span><span class="nc">Money</span><span class="w"> </span><span class="n">times</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">Money</span><span class="p">(</span><span class="n">pence</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">operator</span><span class="w"> </span><span class="nc">Money</span><span class="w"> </span><span class="n">unaryMinus</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">Money</span><span class="p">(</span><span class="o">-</span><span class="n">pence</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">operator</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">compareTo</span><span class="p">(</span><span class="nc">Money</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">Long</span><span class="p">.</span><span class="n">compare</span><span class="p">(</span><span class="n">pence</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">pence</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">operator</span><span class="w"> </span><span class="nc">Money</span><span class="w"> </span><span class="n">minus</span><span class="p">(</span><span class="nc">Money</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="nc">Money</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">Money</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">pence</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">pence</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="kd">operator</span><span class="w"> </span><span class="nc">Vec</span><span class="w"> </span><span class="n">plus</span><span class="p">(</span><span class="nc">Vec</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="nc">Vec</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">Vec</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">      </span><span class="c1">// top-level, for a type one does not own</span>
+<span class="nc">Money</span><span class="p">(</span><span class="mi">150</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nc">Money</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nc">Money</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span><span class="w">                             </span><span class="c1">// true: 250 &gt; 200</span>
+</code></pre></div>
+<ul>
+<li><strong>Which operator applies, in three tiers</strong>, the same when the operands' types are known only at runtime:</li>
+<li><strong>Built in:</strong> the operators the language has for its own types (numbers, text, dates, collections …). A
+     declaration never replaces them: an <code>operator plus(int, int)</code> is never called for <code>1 + 2</code>.</li>
+<li><strong>Declared:</strong> every operator method whose parameters take the operands: an instance method of the left
+     operand (the operand, for a unary one); a static method of either operand's type; a top-level operator function
+     in scope; a static method of a class annotated <code>@BinaryOperator</code> (or <code>@UnaryOperator</code>) declared in the file; a
+     static operator method of a class imported (<code>import a.b.MoneyOperators.*</code>). The <strong>most specific</strong> applies, as for
+     Java's overloads (<code>plus(Blob, Object)</code> over <code>plus(Object, Object)</code> for <code>blob + x</code>); two equally specific are a
+     compile error: <code>"+" is ambiguous here: Money.plus(Money) and plus(Money, Money) both apply</code>.</li>
+<li><strong>Library fallbacks:</strong> Comparable (below).</li>
+<li><strong>Operands are never swapped</strong>: <code>money * 2</code> finds <code>times(int)</code>, but <code>2 * money</code> needs an operator taking an
+  <code>int</code> on the left, a static <code>times(int n, Money m)</code> (of <code>Money</code>, a provider, or top-level).</li>
+<li><strong>Comparable:</strong> two values compare with <code>&lt; &lt;= &gt; &gt;=</code> through <code>compareTo</code> where the left's type is a
+  <code>Comparable&lt;T&gt;</code> (as its generics say, declared here or a Java class) and the right's type is a <code>T</code>: <code>Version(1) &lt;
+  Version(2)</code>, two <code>UUID</code>s, two <code>Year</code>s; but <code>Version(1) &lt; 'x'</code> is not applicable, nor <code>Long</code> with <code>Integer</code> (each
+  Comparable of its own type only). A raw <code>Comparable</code> compares with values of its own type. It applies only when no
+  declared operator does.</li>
+<li><strong>A top-level operator function is static:</strong> it may not use the file's variables (a compile error saying so); it
+  applies wherever its file's operators are in scope, at runtime too.</li>
+<li><strong>Operands known only at runtime</strong> (values of maps, dynamic code) are resolved by the same tiers when the operator
+  first meets their classes, and the choice is kept for those classes: the declared operators of their classes, and
+  the operator functions in scope where the operator is written (the file's top-level ones, its provider classes and
+  those imported), then Comparable. An ambiguity, or no operator, is then an <code>OperatorNotApplicableException</code>.</li>
+<li>The operators and their precedence stay the language's; no new symbols.</li>
+<li><strong>Annotations, as Java's:</strong> the word <code>operator</code> gives the method <code>@BinaryOperator(…)</code> or <code>@UnaryOperator(…)</code>
+  (<code>org.orthodox.universel.exec.operators.binary.BinaryOperator</code>, <code>…unary.impl.UnaryOperator</code>), which may be written
+  instead, on a method of any name: <code>@BinaryOperator(Operator.PLUS) Money add(Money other)</code>. A Java class's methods so
+  annotated, and a compiled Universel class's, are operator methods too; Java calls them as the methods they are.</li>
+<li><strong>The other operators:</strong> <code>x in c</code> is <code>c contains x</code>, the container the receiver, as Java's and Kotlin's
+  (<code>not in</code> negated), not a swap of operands. <code>x between a and b</code> is <code>x in a..b</code>; where the type has no range
+  operator, that and any <code>x in a..b</code> (or <code>..&lt;</code>, <code>&lt;..</code> …) compares through <code>compareTo</code> or Comparable: <code>a &lt;= x &amp;&amp; x &lt;= b</code>,
+  each bound as the range says. <code>a..b</code> is <code>rangeTo</code>, <code>a..&lt;b</code> <code>rangeUntil</code>; the other bounded ranges are written
+  with <code>@BinaryOperator</code> and their operator. <code>x++</code> and <code>--x</code> are <code>x = x.inc()</code> and <code>x = x.dec()</code>; a type without
+  them but with <code>plus(int)</code> (or <code>minus(int)</code>) still has <code>x += 1</code>. <code>c[i]</code> is <code>c.get(i)</code> and <code>c[i] = v</code> is
+  <code>c.set(i, v)</code> (<code>c[i] += v</code> both) on a type that is not a collection, map, array or text, whose index is not a
+  condition: <code>c[size &gt; 2]</code> still keeps or drops <code>c</code>. Unary operators over operands known only at runtime use the
+  numbers' built-in <code>- + ~</code> and the operand's operator methods, and the operator functions in scope.</li>
+<li><strong>Compound assignment</strong> is <code>a = a op b</code>, for each of <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code> and <code>%=</code>: <code>total += Money(5)</code> is
+  <code>total = total + Money(5)</code>, through the operator methods (into a map's value too: <code>row.total += Money(5)</code>); there are
+  no separate in-place methods.</li>
+<li><code>==</code> and <code>!=</code> stay <code>equals</code>; <code>&amp;&amp;</code>, <code>||</code>, <code>?:</code>, <code>instanceof</code> and the word operators other than <code>contains</code> cannot be
+  declared. <code>operator</code> is a word only before a method; <code>contains</code> and <code>not</code> (as <code>equals</code>) may name a method.</li>
+<li>A method marked <code>operator</code> whose name or number of parameters fits no operator is an error: <code>"add" with 1
+  parameter(s) is not an operator method …</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../06-reserved-syntax/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 6. Reserved syntax">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                6. Reserved syntax
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../appendix-a-grammar/" class="md-footer__link md-footer__link--next" aria-label="Next: Appendix A. Grammar">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Appendix A. Grammar
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © Orthodox Group Limited, all rights reserved
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

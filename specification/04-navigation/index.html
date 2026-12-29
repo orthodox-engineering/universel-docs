@@ -1,0 +1,3183 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universel, a language for the JVM to navigate, query and transform any data, and to write whole programs.">
+      
+      
+      
+        <link rel="canonical" href="https://orthodox-engineering.github.io/universel-docs/specification/04-navigation/">
+      
+      
+        <link rel="prev" href="../03-expressions/">
+      
+      
+        <link rel="next" href="../05-types/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/brand/icon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>4. Navigation - Universel</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/brand/site.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-navigation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Universel" class="md-header__button md-logo" aria-label="Universel" data-md-component="logo">
+      
+  <img src="../../assets/brand/mark-on-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Universel
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. Navigation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user-guide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specification
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cheat-sheet/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cheat sheet
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../api/index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Java API
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Universel" class="md-nav__button md-logo" aria-label="Universel" data-md-component="logo">
+      
+  <img src="../../assets/brand/mark-on-dark.svg" alt="logo">
+
+    </a>
+    Universel
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user-guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/02-values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/03-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/04-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Variables, statements and loops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/05-collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Collections and ranges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/06-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/07-functions-and-lambdas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Functions and lambdas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/08-files-json-xml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Files, JSON, CSV, YAML and XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/09-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Types and conversions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/10-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. When things go wrong
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/11-the-standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. The standard library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/12-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Programs: compiling several files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/13-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Classes, interfaces, records and enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/14-editors-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Editors and debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/15-embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Embedding Universel in Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/01-java-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running Universel from Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/02-syntax-and-values/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syntax and values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/03-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation and select
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/04-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/05-functions-and-lambdas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions and lambdas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/06-types-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/07-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes and interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/08-standard-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The standard library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/09-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specification
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-lexical-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Lexical structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-scripts-and-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Scripts and statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Navigation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-the-two-separators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 The two separators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-the-postfix-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 The postfix chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-member-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Member access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Filters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-axes-and-qualifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Axes and qualifiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-aggregate-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Aggregate steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-absolute-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Absolute paths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48-null-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 Null propagation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#49-dynamic-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 Dynamic values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410-domains-and-navigators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 Domains and navigators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#411-steps-over-sequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.11 Steps over sequences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#412-sequences-and-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.12 Sequences and conversion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#413-closure-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.13 Closure steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#414-step-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.14 Step variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#415-projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.15 Projection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#416-aggregation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.16 Aggregation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#417-string-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.17 String steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#418-discovering-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.18 Discovering members
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#419-assignment-through-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.19 Assignment through navigation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-reserved-syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Reserved syntax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Classes, interfaces, records and enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix-a-grammar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix A. Grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-the-two-separators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 The two separators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-the-postfix-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 The postfix chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-member-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Member access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Filters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-axes-and-qualifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Axes and qualifiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-aggregate-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Aggregate steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-absolute-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Absolute paths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48-null-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 Null propagation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#49-dynamic-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 Dynamic values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410-domains-and-navigators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 Domains and navigators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#411-steps-over-sequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.11 Steps over sequences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#412-sequences-and-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.12 Sequences and conversion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#413-closure-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.13 Closure steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#414-step-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.14 Step variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#415-projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.15 Projection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#416-aggregation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.16 Aggregation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#417-string-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.17 String steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#418-discovering-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.18 Discovering members
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#419-assignment-through-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.19 Assignment through navigation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="4-navigation">4. Navigation<a class="headerlink" href="#4-navigation" title="Permanent link">&para;</a></h1>
+<p>Navigation is Universel's defining feature: one notation moves through Java objects, collections, maps, filesystems
+and other domains. Domains plug in <strong>navigators</strong>, which define what each step means for their kind of value
+(<a href="#410-domains-and-navigators">4.10</a>).</p>
+<h2 id="41-the-two-separators">4.1 The two separators<a class="headerlink" href="#41-the-two-separators" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Separator</th>
+<th>Name</th>
+<th>Applies to</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code></td>
+<td>member access</td>
+<td><strong>the value itself</strong></td>
+<td>a single value</td>
+</tr>
+<tr>
+<td><code>\</code></td>
+<td>path step</td>
+<td><strong>each item</strong> the value contains</td>
+<td>always a sequence</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="n">people</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w">          </span><span class="go">⇒ 2</span><span class="w">                     </span><span class="c1">// the list's own size</span>
+<span class="n">people</span><span class="o">\</span><span class="n">name</span><span class="w">            </span><span class="go">⇒ [Ann, Bob]</span><span class="w">            </span><span class="c1">// each person's name</span>
+<span class="n">person</span><span class="p">.</span><span class="n">address</span><span class="p">.</span><span class="n">city</span><span class="w">                            </span><span class="c1">// plain member access</span>
+<span class="n">orders</span><span class="o">\</span><span class="n">lines</span><span class="o">\</span><span class="n">product</span><span class="p">.</span><span class="n">name</span><span class="w">                      </span><span class="c1">// each line of each order, then each product's name</span>
+</code></pre></div>
+<p>With one separator the meaning of <code>people.size()</code> would depend on the data (the list's size, or each element's?).
+Two separators make it explicit, and give every navigation a predictable result shape: <code>.</code> yields one value, <code>\</code>
+yields a sequence. Neither falls back to the other on a sequence: <code>numbers.intValue()</code> is an error on a list (a <code>List</code>
+has no <code>intValue()</code>), and <code>numbers\size()</code> applies <code>size()</code> to each number.</p>
+<p>On a value that is <strong>not</strong> a sequence, <code>\</code> acts on the value itself, like <code>.</code>, so paths through object graphs read
+naturally: <code>person\address\city</code>. Whether a value is a sequence is decided from its static type at
+compile time, never from the data at runtime.</p>
+<div class="highlight"><pre><span></span><code><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">]].</span><span class="n">size</span><span class="p">()</span><span class="w">           </span><span class="go">⇒ 2</span>
+<span class="p">[</span><span class="s">'ab'</span><span class="p">,</span><span class="w"> </span><span class="s">'c'</span><span class="p">]</span><span class="o">\</span><span class="n">toString</span><span class="p">()</span><span class="o">\#[]</span><span class="w">     </span><span class="go">⇒ [ab, c]</span>
+</code></pre></div>
+<p><strong>The result of a path step</strong> is a lazy sequence (a <code>java.util.stream.Stream</code>); collect it with an aggregate step
+such as <code>\#[]</code> (<a href="#46-aggregate-steps">4.6</a>). A script whose result is a sequence returns it as a lazy <code>Stream</code>
+(<a href="#412-sequences-and-conversion">4.12</a>); it becomes a list, set or array automatically when assigned, returned or
+passed as one.</p>
+<p><strong>Item types.</strong> A path step resolves against the element type of the sequence: the declared element type of a typed
+collection (for example a <code>List&lt;Person&gt;</code> property), or a literal's inferred element type
+(<a href="../03-expressions/#37-collection-literals">3.7</a>): <code>[[1, 2], [3]]\size()\#[] ⇒ [2, 1]</code>. Values from map bindings, and
+literals whose elements share no type, have elements of a type known only at runtime, navigated at runtime.</p>
+<h2 id="42-the-postfix-chain">4.2 The postfix chain<a class="headerlink" href="#42-the-postfix-chain" title="Permanent link">&para;</a></h2>
+<p>Member access, path steps, filters and calls may follow <strong>any</strong> primary expression, including
+literals, parenthesised expressions and call results:</p>
+<div class="highlight"><pre><span></span><code><span class="k">PostfixExpr </span><span class="o">=</span> <span class="k">Primary </span><span class="p">{</span> <span class="s1">'.'</span> <span class="k">Name </span><span class="p">[</span> <span class="k">Arguments </span><span class="p">]</span>
+                      <span class="p">|</span> <span class="s1">'\'</span> <span class="k">Step</span>
+                      <span class="p">|</span> <span class="s1">'\\'</span> <span class="p">[</span> <span class="k">Step </span><span class="p">]</span>
+                      <span class="p">|</span> <span class="k">Filter</span>
+                      <span class="p">|</span> <span class="k">Arguments </span><span class="p">}</span>
+<span class="k">Filter      </span><span class="err">=</span> <span class="s1">'['</span> <span class="k">Expression </span><span class="s1">']'</span>
+<span class="k">Arguments   </span><span class="err">=</span> <span class="s1">'('</span> <span class="p">[</span> <span class="k">Expression </span><span class="p">{</span> <span class="s1">','</span> <span class="k">Expression </span><span class="p">}</span> <span class="p">]</span> <span class="s1">')'</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="s">'hello'</span><span class="p">.</span><span class="n">toUpperCase</span><span class="p">()</span><span class="w">          </span><span class="go">⇒ HELLO</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">].</span><span class="n">size</span><span class="p">()</span><span class="w">               </span><span class="go">⇒ 3</span>
+<span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="w">                </span><span class="go">⇒ 20</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">][.</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w">               </span><span class="go">⇒ [2, 3]</span>
+<span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">).</span><span class="n">toString</span><span class="p">()</span><span class="w">             </span><span class="go">⇒ 3             (a primitive value is boxed for member access)</span>
+</code></pre></div>
+<h2 id="43-member-access">4.3 Member access<a class="headerlink" href="#43-member-access" title="Permanent link">&para;</a></h2>
+<p><code>value.name</code> resolves, in order, to: a property (<code>getName()</code>/<code>isName()</code>), a public field, a map key, or (for a type)
+a static member. <code>value.name(args)</code> calls a method. Member access is <strong>null-propagating</strong>
+(<a href="#48-null-propagation">4.8</a>).</p>
+<div class="highlight"><pre><span></span><code><span class="s">'hello'</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">           </span><span class="go">⇒ 6</span>
+<span class="p">{</span><span class="s">'a'</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}.</span><span class="n">a</span><span class="w">                     </span><span class="go">⇒ 1</span>
+<span class="nc">Math</span><span class="p">.</span><span class="n">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">                 </span><span class="go">⇒ 2</span>
+<span class="n">java</span><span class="p">.</span><span class="n">lang</span><span class="p">.</span><span class="nc">System</span><span class="w">               </span><span class="go">⇒ class java.lang.System</span>
+</code></pre></div>
+<p>After <code>.</code>, any word is a name, keywords included: <code>{'in': 1}.in ⇒ 1</code>. At the start of a path,
+<code>.name</code> (with no space) is a member of the current item; at the top level of a script, where there is no item, <code>.</code> is
+the binding (2.1): with a list binding, <code>.size()</code> is the list's size.
+Object's methods (<code>toString()</code>, <code>equals()</code>, <code>hashCode()</code>) are available on every value, including interface-typed ones.
+<strong>A method without arguments may be named without brackets</strong>, when the value has no property,
+field or map key of that name: <code>'abc'.length ⇒ 3</code>, <code>['ab', 'c']\length ⇒ [2, 1]</code>, <code>file\length</code>,
+<code>path\toAbsolutePath</code>, and a type's static method: <code>java.time.LocalDate.now</code>. On files and paths such a method, like a
+property, comes before a child of the same name (<code>child::length</code> or <code>\'length'</code> give the child).
+A <strong>variable-arity</strong> Java method (<code>T...</code>) takes its trailing arguments individually, as in Java, and a method that fits
+with its fixed parameters is preferred: <code>java.util.Arrays.asList(1, 2, 3) ⇒ [1, 2, 3]</code>,
+<code>String.format('%s-%s', 'a', 7) ⇒ a-7</code>. A generic method's type arguments are inferred from the trailing arguments
+too: <code>java.util.Arrays.asList(1, 2)</code> is a <code>List&lt;Integer&gt;</code>, <code>java.util.Arrays.asList(1, 2.5)</code> a <code>List&lt;Number&gt;</code>.
+<strong>Arguments convert as in Java's method invocation:</strong> boxing, unboxing, and widening a primitive (an <code>int</code> for a <code>long</code>,
+<code>float</code> or <code>double</code> parameter; an <code>Integer</code> unboxed, then widened): <code>date.plusDays(3)</code>, <code>Duration.ofMinutes(5)</code>.
+A method taking the arguments without widening is preferred, and among those needing it the most specific:
+<code>Math.abs(-3)</code> is <code>abs(int)</code>, <code>Math.max(1, 2L)</code> is <code>max(long, long)</code>.
+<strong>An argument known only at runtime</strong> (a map's value, JSON, an aggregate over them) that no overload takes when
+compiled: the overload is chosen when the call runs, from the values, as Java would from their types, the most
+specific that fits: <code>Math.abs(x)</code> with <code>x</code> an <code>Integer</code> is <code>abs(int)</code>, <code>round(sum(z) / 10.0)</code> in a select over maps is
+<code>round(double)</code>; none fitting is an <code>IllegalArgumentException</code> naming the method and the values' types.
+A constructor too: <code>LinkedHashMap(m.info)</code>, with <code>m.info</code> known only at runtime, is <code>LinkedHashMap(Map)</code>
+when the value is a map. <strong>A member of such a value</strong> is always its member: in <code>r.status</code>, <code>status</code> is never a
+variable of that name, even when one is declared. Likewise a call after a value whose
+type has a method of the name is that method, never an imported function of the name, even when an argument is known
+only at runtime: <code>builder.header('Authorization', 'Bearer ' + auth.token)</code> with a static <code>header(String, String)</code>
+imported.
+<strong>An array's length</strong> is <code>length</code>, as in Java: <code>'a,b,c'.split(',').length ⇒ 3</code>, on typed and dynamic arrays alike
+(after <code>\</code>, an array's elements are the items, so <code>arrays\length</code> gives each element array's length). A call whose arguments fit the method's classes but not the receiver's type
+arguments (5.3) is reported with the argument and the parameter type it must fit:
+<code>[1, 2].add('a')</code> ✗ <em>argument 1 is String, but on List<Integer> the parameter is Integer</em>.</p>
+<h2 id="44-filters">4.4 Filters<a class="headerlink" href="#44-filters" title="Permanent link">&para;</a></h2>
+<p><code>[expr]</code> after an expression selects from it. The meaning follows the type of <code>expr</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>expr</code> type</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>integer</td>
+<td>index</td>
+<td><code>people[1]</code> ⇒ <code>Bob</code></td>
+</tr>
+<tr>
+<td>range</td>
+<td>slice by index</td>
+<td><code>people[0..1]</code> ⇒ <code>[Ann, Bob]</code>; <code>values[3..1]</code> ⇒ reversed</td>
+</tr>
+<tr>
+<td>boolean</td>
+<td>predicate, keeping items for which it is true</td>
+<td><code>numbers[. &gt; 1]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Inside a predicate, <code>.</code> is the <strong>current item</strong>. Bare names resolve from the innermost to the outermost scope among the
+names known statically: the current item's members (when its type is known), then enclosing scopes
+such as script fields and constants, parameters and binding names. A map binding knows the names it contains. A name
+known nowhere is resolved on the current item at runtime, and fails at runtime if the item cannot provide it:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// binding {'people': [{'name': 'Ann', 'age': 31}, {'name': 'Bob', 'age': 17}], 'minAge': 18}</span>
+<span class="n">people</span><span class="p">[</span><span class="n">age</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">minAge</span><span class="p">]</span><span class="o">\</span><span class="n">name</span><span class="o">\#[]</span><span class="w">      </span><span class="go">⇒ [Ann]</span><span class="w">     </span><span class="c1">// minAge: the binding; age: each person, at runtime</span>
+<span class="n">people</span><span class="p">[</span><span class="n">nosuch</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w">                 </span><span class="gr">✗ OperatorNotApplicableException (no 'nosuch' on the items)</span>
+</code></pre></div>
+<p>Over <strong>map items</strong>, which have any name as a key, a bare name that is also an outer variable (a local, parameter,
+lambda parameter, step variable, script variable or binding name, or a function used by name) is the variable, and the
+compiler warns; <code>.name</code> is always the item's key: with <code>var minimum = 10</code>, <code>orders[total &gt; minimum]</code> compares each
+order's <code>total</code> key with the variable. The same holds in projections, steps and
+selects.
+When the type of <code>expr</code> is only known at runtime, the choice is made at runtime by the value. Out-of-range indexes raise <code>IndexOutOfBoundsException</code>.</p>
+<h2 id="45-axes-and-qualifiers">4.5 Axes and qualifiers<a class="headerlink" href="#45-axes-and-qualifiers" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">Step      </span><span class="o">=</span> <span class="p">[</span> <span class="k">Qualifier </span><span class="s1">'::'</span> <span class="p">]</span> <span class="k">NodeTest </span><span class="p">[</span> <span class="k">Filter </span><span class="p">]</span>
+<span class="k">NodeTest  </span><span class="err">=</span> <span class="k">Name </span><span class="p">|</span> <span class="s1">'*'</span> <span class="p">|</span> <span class="k">Name Arguments</span>
+</code></pre></div>
+<p>An <strong>axis</strong> chooses the direction of travel; the default axis is the domain's natural one (for objects, members;
+for files, children). The standard axes, borrowed from XPath:</p>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Abbreviation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>child</code>, <code>descendant</code>, <code>descendant-or-self</code>, <code>self</code>, <code>parent</code>, <code>ancestor</code>, <code>ancestor-or-self</code>, <code>following</code>, <code>following-sibling</code>, <code>preceding</code>, <code>preceding-sibling</code>, <code>attribute</code>, <code>preorder</code>, <code>inorder</code>, <code>postorder</code>, <code>default</code></td>
+<td><code>\\</code> = descendant-or-self, <code>..</code> = parent, <code>@name</code> = attribute, <code>.</code> = self</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="n">child</span><span class="o">::*</span><span class="w">                       </span><span class="c1">// the children of the current item</span>
+<span class="n">ancestor</span><span class="o">-</span><span class="ow">or</span><span class="o">-</span><span class="n">self</span><span class="o">::*</span>
+<span class="n">node</span><span class="o">\</span><span class="n">parent</span><span class="w">                    </span><span class="c1">// a property called 'parent', not the axis</span>
+<span class="n">node</span><span class="o">\</span><span class="n">parent</span><span class="o">::*</span><span class="w">                 </span><span class="c1">// the parent axis</span>
+</code></pre></div>
+<p>Axis names are special <strong>only immediately before <code>::</code></strong>. <code>..</code> is the parent step only in step position
+(<code>\..</code>, or at the start of a path); after an operand it is a range operator.</p>
+<p><code>::</code> is a general qualifier, <em>Name as understood within Qualifier</em>. In a path step (after <code>\</code> or <code>\\</code>) over XML, a
+qualifier that names no axis is a namespace prefix, bound by the XML's xmlns (<code>feed\atom::entry</code>, 3.12). A qualifier is, in this order: a domain the host
+gives, an axis, a type (<code>String::length</code>, a method reference), or a variable (<code>prefix::concat</code>, a method reference
+bound to it). A domain is the host's, an extension's, or one of Universel's own (<code>env::</code>, <code>sys::</code>, <code>fs::</code>, <code>cp::</code>).</p>
+<p><strong>Domains.</strong> A <em>domain</em> is a named provider of values: before <code>::</code>, a
+domain's name means <em>the domain's variable of that name</em>, read and assigned: <code>instance::total</code>, <code>instance::total =
+instance::total + 1</code>, <code>counter::n += 2</code>. A name that is not a plain name is quoted: <code>config::'mail.dataDir'</code>
+(unquoted, <code>config::mail.dataDir</code> would be the member <code>dataDir</code> of <code>config::mail</code>). A host gives its domains to a
+Universel instance: <code>Universel.builder().domains(...)</code> (each an <code>org.orthodox.universel.spi.Domain</code>), and a
+<code>DomainResolver</code> for names only it knows (<code>.domainResolver(...)</code>, asked after those given by name). The domain is
+found when the script is compiled, and the compiled unit keeps it (nothing global: another instance's domains are its
+own); when the script runs, a read asks the domain's variables for the evaluation's binding (<code>variables(binding)</code>,
+an <code>org.orthodox.universel.spi.DomainVariables</code>: <code>has</code>, <code>&lt;T&gt; T get(name, Class&lt;T&gt; expected)</code>, <code>set</code>, <code>remove</code>), so a
+domain may read the host's context. Domains are read in every function, lambda and class of the unit (in a class, or
+a script with no binding, the binding given is null).</p>
+<p><em>Types and names.</em> A domain that knows a variable's type (<code>typeOf(name)</code>) types its read: <code>settings::port</code>
+is then an <code>Integer</code> (a primitive type is read boxed, null when absent), read by <code>get(name, Integer.class)</code> so the
+domain may convert, and checked when compiling (<code>settings::host.noSuchMethod()</code> is an error). Otherwise the read is
+dynamic; assigned to a typed variable (<code>int n = settings::port</code>, <code>n = settings::port</code>), the domain is asked for the
+variable's type (<code>get(name, Integer.class)</code>) and may convert to it. A domain that casts rather than
+converts has its value converted by Universel's type converters. A value assigned
+to a variable whose type the domain knows is converted to that type first (<code>counts::n = '42'</code> sets <code>42</code>). A read-only
+domain's (<code>writable()</code> false) variable cannot be assigned: <code>settings::port = 26</code> (or <code>+=</code> …) is a compile error,
+<em>"settings::port" cannot be assigned: settings is read-only</em>. A domain that lists its variables (<code>names()</code>, each a
+<code>DomainName</code>: name, type, documentation) has a name read that it does not list warned of, not refused:
+it may still have it when the script runs; an assignment may make the variable, so is not warned of, nor is a read of
+a name the script assigns. A domain's name is never a method
+reference or axis, and a variable of its name does not hide it; without the domain, <code>::</code> keeps its other meanings.</p>
+<p><em>Universel's own domains.</em> <code>env::HOME</code>: an environment variable (<code>String</code>, read-only); <code>sys::'user.home'</code>:
+a system property (<code>String</code>, read and assigned; assigning null clears it); <code>fs::'/var/log/app.log'</code>: the file
+system's <code>java.nio.file.Path</code> of the name (relative to the working directory if relative), navigable as any path
+(<code>fs::'/var/log'\*</code>), read-only; <code>cp::'templates/mail.html'</code>: the text (UTF-8) of the classpath resource of the name,
+through the thread's context class loader then Universel's, null if there is none, read-only. <code>env</code> and <code>sys</code> list
+their names (a name not there is warned of). They come after the host's domains and extensions' of the same name, and
+a host may turn them off (<code>Universel.builder().withoutDomains("fs", "env")</code>): a script naming one then fails to
+compile. In a lambda, filter or projection, a domain needing no binding is read where it runs, each time. Code
+compiled ahead of time (<code>uelc</code>, the Maven plugin) has extensions' and Universel's own domains when it runs (no host
+gave it any); a qualifier naming neither reads the binding's scopes, as scope qualifiers do.</p>
+<p><em>Extensions' domains.</em> An extension gives domains as it gives navigators: <code>UniverselExtension.getDomains()</code>,
+found with <code>ServiceLoader</code> through the thread's context class loader and Universel's (an <code>http::</code> or <code>vault::</code> of an
+application's). They are JVM-wide, found once in a compilation; the resolution order is the host's domains (given by
+name, then its resolver's, then its scope qualifiers), extensions', then Universel's own, and <code>withoutDomains</code> turns
+off an extension's as it does Universel's.</p>
+<p><em>Editors.</em> The tooling API completes domains (the host's, given in its <code>ToolEnvironment</code>, extensions' and
+Universel's own) and, after <code>x::</code>, the names a domain lists, with their types and documentation; hover describes
+them; checking reports what compiling does.</p>
+<p><em>Scope qualifiers</em>, the earlier form (<code>Universel.builder().scopeQualifiers(...)</code>), are kept as a
+deprecated shorthand: each name a domain over the binding's scope of that name, the binding implementing
+<code>org.orthodox.universel.spi.ScopedBinding</code> (<code>read(scope, name)</code>, <code>write(scope, name, value)</code>) or being a map whose
+entry of the scope's name is a map of its names (created when first assigned). A domain given by name, then the
+resolver's, comes before a scope qualifier of the same name.</p>
+<h2 id="46-aggregate-steps">4.6 Aggregate steps<a class="headerlink" href="#46-aggregate-steps" title="Permanent link">&para;</a></h2>
+<p>An aggregate step collects a sequence into a collection:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\#[]</code></td>
+<td>a <code>List</code> (a single value: a list of one)</td>
+</tr>
+<tr>
+<td><code>\#{}</code></td>
+<td>a <code>Set</code></td>
+</tr>
+<tr>
+<td><code>\#[[]]</code></td>
+<td>an array (of the element type)</td>
+</tr>
+</tbody>
+</table>
+<p>A filter written after an aggregate step filters the collection: <code>xs\#[][0]</code> is <code>(xs\#[])[0]</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="mi">22</span><span class="p">,</span><span class="w"> </span><span class="mi">33</span><span class="p">}</span><span class="o">\#[]</span><span class="w">               </span><span class="go">⇒ [11, 22, 33]</span>
+<span class="p">[</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="mi">22</span><span class="p">,</span><span class="w"> </span><span class="mi">11</span><span class="p">]</span><span class="o">\#{}</span><span class="w">               </span><span class="go">⇒ [11, 22]</span>
+<span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="o">..</span><span class="mi">2</span><span class="p">]</span><span class="o">\#[[]]</span><span class="w">             </span><span class="c1">// an array</span>
+</code></pre></div>
+<p>A single value is collected as one item; <strong>null is collected as nothing</strong>: a missing map key, JSON key, file or
+element passes through navigation as null, and an aggregate step makes it an empty collection:
+<code>({'a': 1}\b)\#[] ⇒ []</code>, <code>({'a': 1}\b)\#[].size() ⇒ 0</code>. A sequence's own nulls are kept: <code>[1, null]\#[] ⇒ [1, null]</code>.</p>
+<p><code>\[]</code> is <strong>not</strong> an aggregate: it would be a step to a list literal, which is not supported (4.17).</p>
+<p><strong>Terminal functions.</strong> As well as the aggregate steps, a sequence (a
+stream or collection) has terminal functions as members: <code>toList()</code>, <code>toSet()</code>, <code>isEmpty()</code>, <code>take(n)</code> (lazy),
+<code>join(separator)</code>, <code>sum()</code> (of the element type: <code>Integer</code> items sum to an <code>Integer</code>), <code>average()</code> (a <code>Double</code>),
+<code>min()</code>, <code>max()</code>, and the <code>first</code> and <code>last</code> family:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Gives</th>
+<th>When there is no such item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>first()</code>, <code>last()</code></td>
+<td>the item, as it is (null if the item is null)</td>
+<td>throws <code>NoSuchElementException</code></td>
+</tr>
+<tr>
+<td><code>firstOrNull()</code>, <code>lastOrNull()</code></td>
+<td>the item</td>
+<td>null</td>
+</tr>
+<tr>
+<td><code>firstOrDefault(d)</code>, <code>lastOrDefault(d)</code></td>
+<td>the item</td>
+<td><code>d</code></td>
+</tr>
+<tr>
+<td><code>firstNonNull()</code>, <code>lastNonNull()</code></td>
+<td>the first (last) item that is not null</td>
+<td>throws <code>NoSuchElementException</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>With a predicate:</strong> <code>first(p)</code>, <code>firstOrNull(p)</code>, <code>firstOrDefault(p, d)</code> and the <code>last</code>
+equivalents: of the items <code>p</code> gives true for, as above (<code>first(p)</code> throws <code>NoSuchElementException</code> if none matches).
+<code>p</code> is a lambda (<code>xs.first(x -&gt; x &gt; 1)</code>, <code>xs.first($0 &gt; 1)</code>), a method reference (<code>xs.first(Objects::nonNull)</code>, which
+is <code>firstNonNull()</code>; <code>::isBig</code>) or a function value (adapted if of another interface); its result is a condition as in
+a filter (null and false are false; null items are tested too). Typed by the elements (<code>names.first(...)</code> is a
+<code>String</code>); on a sequence known only at runtime, called at runtime.</p>
+<p><strong>Sorting and reshaping:</strong> <code>sort()</code> (natural order: numbers by value whatever their
+type, nulls last), <code>sortBy(key)</code>, <code>sortByDescending(key)</code> (by the key the function <code>key</code> gives each item; stable),
+<code>distinct()</code> (first occurrences, in order), <code>reverse()</code>, <code>count()</code>, <code>count(p)</code>, <code>skip(n)</code> (lazy), <code>chunk(n)</code> (lists of
+<code>n</code>, the last perhaps shorter; <code>n &lt; 1</code> throws <code>IllegalArgumentException</code>) and <code>toMap(key, value)</code> (insertion-ordered;
+a later key replaces an earlier). Each gives a <code>List</code> of the element type (<code>chunk</code> a list of lists, <code>toMap</code> a <code>Map</code>,
+<code>count</code> an <code>int</code>, <code>skip</code> a <code>Stream</code>). Functions are given as for <code>first(p)</code>.</p>
+<ul>
+<li><strong>A null sequence is empty</strong> to every terminal function: <code>(json\missing).toList() ⇒ []</code>, <code>.isEmpty() ⇒ true</code>,
+  <code>.sum() ⇒ 0</code>, <code>.firstOrNull() ⇒ null</code>, <code>.first()</code> throws.</li>
+<li><strong>Nulls in the data:</strong> collecting keeps them (<code>toList()</code>, <code>toSet()</code>, <code>\#[]</code>, <code>\#{}</code>, as Java's
+  <code>Stream.toList()</code> and collectors do); a null item is an item (<code>[null].isEmpty() ⇒ false</code>); computing functions skip
+  them (<code>sum</code>, <code>average</code>, <code>min</code>, <code>max</code>, <code>join</code>).</li>
+<li>A Java method of the same name on the receiver takes precedence (<code>Stream.count()</code>, <code>Stream.toList()</code>,
+  <code>List.isEmpty()</code>); <code>List</code> and <code>Stream</code> have no <code>first</code> or <code>last</code> (Java 21's are <code>getFirst()</code>, <code>getLast()</code>). On a
+  dynamic sequence the functions are resolved at runtime.</li>
+<li><strong>Per-item steps never yield nulls:</strong> a path step, expression step or projection gives nothing for a null
+  item, and an expression step's null results give nothing: <code>[1, null, 2]\toString() ⇒ ['1', '2']</code>. A filter sees
+  every item (<code>[. == null]</code> works).</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="p">([</span><span class="s">'ab'</span><span class="p">,</span><span class="w"> </span><span class="s">'c'</span><span class="p">,</span><span class="w"> </span><span class="s">'ddd'</span><span class="p">]</span><span class="o">\</span><span class="n">length</span><span class="p">()).</span><span class="n">sum</span><span class="p">()</span><span class="w">          </span><span class="go">⇒ 6</span>
+<span class="n">people</span><span class="o">\</span><span class="n">name</span><span class="p">.</span><span class="k">join</span><span class="p">(</span><span class="s">', '</span><span class="p">)</span><span class="w">                       </span><span class="c1">// with a map binding</span>
+<span class="k">order</span><span class="o">\</span><span class="n">lines</span><span class="o">\</span><span class="n">qty</span><span class="p">.</span><span class="n">sum</span><span class="p">()</span>
+</code></pre></div>
+<h2 id="47-absolute-paths">4.7 Absolute paths<a class="headerlink" href="#47-absolute-paths" title="Permanent link">&para;</a></h2>
+<p>A path beginning with <code>\</code> starts from the root of the current domain; <code>\\</code> starts with all descendants of the root.
+A line beginning with <code>\</code> therefore always starts a new statement (<a href="../02-scripts-and-statements/#22-statement-separation">2.2</a>).</p>
+<h2 id="48-null-propagation">4.8 Null propagation<a class="headerlink" href="#48-null-propagation" title="Permanent link">&para;</a></h2>
+<p>Navigation through <code>.</code> and <code>\</code> propagates null: if any step yields null, the navigation yields null
+rather than throwing. No separate <code>?.</code> operator is needed. A method call on a <code>null</code> literal is still an error.</p>
+<p><strong>Primitive results</strong>: navigating through a null to a member whose type is primitive (e.g. an <code>int</code>
+property, or <code>String.length()</code>) throws a <code>NullPointerException</code>, because the result keeps its primitive type; a member
+of a reference or wrapper type yields null. Universel has no nullable types. Guard the object before stepping to a
+primitive member, e.g. <code>(person ?: other).age</code>.</p>
+<h2 id="49-dynamic-values">4.9 Dynamic values<a class="headerlink" href="#49-dynamic-values" title="Permanent link">&para;</a></h2>
+<p>A value whose static type is <code>Object</code> (a map value, an element of <code>[1, 'a']</code>, an
+<code>Object</code>-typed property) is <strong>dynamic</strong>: member access and method calls on it are resolved at runtime, through an
+<code>invokedynamic</code> call site that caches the resolution for each receiver class it meets.</p>
+<table>
+<thead>
+<tr>
+<th>Receiver at runtime</th>
+<th><code>x.name</code></th>
+<th><code>x.name(args)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>null</td>
+<td>null</td>
+<td>null</td>
+</tr>
+<tr>
+<td>a <code>Map</code></td>
+<td>the key <code>name</code>; a <strong>missing key is null</strong></td>
+<td>the <code>Map</code> method</td>
+</tr>
+<tr>
+<td>any other object</td>
+<td>getter (<code>getName()</code>/<code>isName()</code>), accessor (<code>name()</code>) or public field; <strong>missing is an error</strong></td>
+<td>the public method, chosen by name, number and runtime types of arguments; missing is an error</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">'abc'</span><span class="p">][</span><span class="mi">1</span><span class="p">].</span><span class="n">substring</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">      </span><span class="go">⇒ b</span>
+<span class="p">[{</span><span class="s">'a'</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="s">'x'</span><span class="p">][</span><span class="mi">0</span><span class="p">].</span><span class="n">a</span><span class="w">               </span><span class="go">⇒ 1</span>
+<span class="p">[{</span><span class="s">'a'</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="s">'x'</span><span class="p">][</span><span class="mi">0</span><span class="p">].</span><span class="n">b</span><span class="w">               </span><span class="go">⇒ null</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">'a'</span><span class="p">][</span><span class="mi">0</span><span class="p">].</span><span class="n">foo</span><span class="w">                    </span><span class="gr">✗ NoSuchMemberException: No member "foo" on java.lang.Integer</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">'a'</span><span class="p">]</span><span class="o">\</span><span class="n">getClass</span><span class="p">()</span><span class="o">\#[]</span><span class="w">            </span><span class="go">⇒ [class java.lang.Integer, class java.lang.String]</span>
+</code></pre></div>
+<p>A call site's cache is guarded on the receiver's <strong>exact</strong> class, so a new class (even a subclass) is resolved rather
+than mis-dispatched; after 8 classes the site switches to a per-class table. The result of a dynamic step is itself
+dynamic. Errors are thrown at the point of navigation, and the stack trace shows the script line.</p>
+<p><strong>Operators on dynamic values.</strong> A binary operator with a dynamic operand is dispatched at runtime on the operands'
+runtime classes, choosing the implementation exactly as compilation chooses it from static types, including binary
+numeric promotion; the choice is cached per pair of classes. <code>&amp;&amp;</code>, <code>||</code>, elvis and <code>instanceof</code> keep their static
+handling.</p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">'a'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">                    </span><span class="go">⇒ 2</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">'a'</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">                    </span><span class="go">⇒ "a1"</span>
+<span class="p">[</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="s">'a'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">                  </span><span class="go">⇒ 2.5</span>
+<span class="p">[</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="s">'a'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">                 </span><span class="gr">✗ OperatorNotApplicableException: Binary "+" operator not applicable for operand types java.lang.Boolean and java.lang.Integer</span>
+</code></pre></div>
+<p><strong>Map bindings</strong>. The values of a <code>Map</code> binding are dynamic: compilation never depends on the values
+present, so one compiled script serves any data (<code>v + 1</code> is 6 for <code>v = 5</code> and <code>"five1"</code> for <code>v = "five"</code>). A
+<code>MapBinding</code> may declare names and types; declared names are static (checked at compile time, compiled to direct
+calls), undeclared names are dynamic.</p>
+<p><strong>Filters on dynamic values</strong> treat the value as a list at runtime: with binding <code>{'people': ['Ann', 'Bob']}</code>,
+<code>people[1] ⇒ Bob</code> and <code>people[0..1] ⇒ [Ann, Bob]</code>.</p>
+<p><strong>Path steps on dynamic values.</strong> Whether a value is a sequence is normally decided from its static type (4.1);
+for a dynamic value it can only be decided at runtime. So <code>\</code> on a dynamic value applies the step to each item when the
+runtime value is a collection, array or stream (flattening sequence results, as static path steps do), and to the value
+itself otherwise: <code>people\length()\#[] ⇒ [3, 3]</code>.</p>
+<h2 id="410-domains-and-navigators">4.10 Domains and navigators<a class="headerlink" href="#410-domains-and-navigators" title="Permanent link">&para;</a></h2>
+<p>Navigators are annotated functions (<code>@NameNavigator</code>, <code>@MethodNavigator</code>, <code>@AxisNavigator</code>, <code>@FilterNavigator</code>,
+<code>@ReductionNavigator</code>) that turn a step into code for a given type. Built-in domains: Java beans and fields, maps,
+arrays and collections, and <code>java.io.File</code>; values of unknown type are navigated at runtime (4.9).</p>
+<p><strong>Extensions.</strong> Navigators and binary operators are contributed by <em>extensions</em>: an application
+implements <code>org.orthodox.universel.spi.UniverselExtension</code>, listing the classes that hold its annotated functions,
+and names the implementation in <code>META-INF/services/org.orthodox.universel.spi.UniverselExtension</code>. Universel finds
+extensions with <code>java.util.ServiceLoader</code>, through both the thread's context class loader and its own, so they work
+inside fat jars (Spring Boot) and application containers. Universel's own built-ins are registered the same way
+(<code>CoreExtension</code>).</p>
+<p><strong>Application navigators.</strong> An application makes its own types navigable with the
+<code>org.orthodox.universel.spi.Navigator</code> API, without compiler internals (see
+Navigator API): <code>Navigator.of(Task.class)</code> declares members (typed or untyped),
+functions, runtime names, a resolver shaping how names resolve, a tree (giving every axis), custom axes and
+closure axes. Navigators live in a <code>UniverselRegistry</code>; a script is compiled and run against one registry
+(<code>new Universel(registry)</code>), and <code>new Universel()</code> uses the registry of extensions found by <code>ServiceLoader</code>.</p>
+<ul>
+<li>On a value whose type has a navigator, a name resolves to the navigator's member, else its runtime names, else the
+  type's Java properties, unless its resolver decides otherwise; a name found nowhere is a runtime error.</li>
+<li>A typed member or function has its declared static type; other names a navigator decides are <code>dynamic</code> (4.9).</li>
+<li>A name before <code>::</code> that is not a standard axis is valid if a navigator in the registry declares it as an axis; otherwise it is an unknown qualifier. Tree and custom axes give sequences of the navigator's type.</li>
+<li>Values whose type is known only at runtime navigate by the same navigators.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">descendant</span><span class="o">::*</span><span class="p">[</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">'open'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">assignee</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">'Ann'</span><span class="p">]</span><span class="o">\</span><span class="n">title</span><span class="w">     </span><span class="k">over</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="n">tracker</span><span class="s">'s types</span>
+<span class="s">blockers::*[status != '</span><span class="n">done</span><span class="s">']</span><span class="se">\t</span><span class="s">itle                                 a custom axis</span>
+<span class="s">dependencies::*</span><span class="se">\'</span><span class="s">estimated-end'</span><span class="p">.</span><span class="n">max</span><span class="p">()</span><span class="w">                               </span><span class="n">a</span><span class="w"> </span><span class="n">closure</span><span class="w"> </span><span class="n">axis</span><span class="o">:</span><span class="w"> </span><span class="n">dependsOn</span><span class="p">{</span><span class="o">+</span><span class="p">}</span>
+</code></pre></div>
+<p><strong>The file system.</strong> <code>java.nio.file.Path</code> and <code>java.io.File</code> values are navigated as a tree, with
+every axis; a directory's entries are its children, <strong>sorted by name</strong>. Reverse axes (<code>ancestor</code>, <code>preceding-sibling</code>,
+<code>preceding</code>) give the nearest entry first. Traversal is lazy (each directory is listed when reached and closed at once),
+symbolic links are not followed when descending, and unreadable directories are treated as empty.</p>
+<div class="highlight"><pre><span></span><code><span class="n">dir</span><span class="o">\</span><span class="n">child</span><span class="o">::*</span><span class="w">                          </span><span class="n">the</span><span class="w"> </span><span class="n">entries</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">dir</span>
+<span class="n">dir</span><span class="o">\</span><span class="n">child</span><span class="o">::</span><span class="n">src</span><span class="w">                        </span><span class="n">the</span><span class="w"> </span><span class="n">entries</span><span class="w"> </span><span class="n">named</span><span class="w"> </span><span class="n">src</span>
+<span class="n">dir</span><span class="o">\</span><span class="n">src</span><span class="o">\</span><span class="n">main</span><span class="w">                          </span><span class="k">on</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="n">axis</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">child</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">(</span><span class="kc">null</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">absent</span><span class="p">)</span>
+<span class="n">dir</span><span class="o">\\*</span><span class="p">[</span><span class="n">extension</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">'log'</span><span class="p">]</span><span class="o">\</span><span class="n">name</span><span class="w">       </span><span class="n">names</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">all</span><span class="w"> </span><span class="p">.</span><span class="n">log</span><span class="w"> </span><span class="n">files</span><span class="w"> </span><span class="n">below</span><span class="w"> </span><span class="n">dir</span>
+<span class="n">dir</span><span class="o">\</span><span class="n">descendant</span><span class="o">::*</span><span class="p">[</span><span class="n">file</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="ow">contains</span><span class="w"> </span><span class="s">'ERROR'</span><span class="p">]</span><span class="o">\</span><span class="n">name</span>
+</code></pre></div>
+<p>On the default axis these members take precedence over children of the same name (use <code>child::name</code> for those):
+the members registered for paths (<code>name</code>, <code>extension</code>, <code>size</code>, <code>exists</code>, <code>directory</code>, <code>file</code>, <code>hidden</code>,
+<code>lastModified</code>, <code>created</code>, <code>text</code>, <code>lines</code>, <code>json</code>, <code>yaml</code>, <code>csv</code>, <code>xml</code>: Universel's own, declared as any navigator's,
+<code>PathMembers</code>), any other navigator's, and the bean properties of <code>Path</code> (<code>fileName</code>, <code>parent</code>, …) or <code>File</code>. A <code>File</code>
+has every member a path has, read and assigned alike (its navigator adapts it to its path, <code>FileMembers</code>), so
+<code>file.lastModified</code> is an <code>Instant</code>, as a path's is (Java's <code>long</code> remains <code>file.lastModified()</code>). A name containing <code>.</code> is written as a string step (4.17):
+<code>dir\'pom.xml'</code>.</p>
+<p><strong>JSON.</strong> JSON is read into plain values (<code>Json.parse(text)</code>, or a file's <code>json</code> member):
+objects are ordered maps, arrays lists (<code>JsonObject</code>, <code>JsonArray</code>, which also know what holds them). Every axis
+applies, with <strong>XPath's model</strong>: arrays are transparent (an array's elements are children of the object holding it,
+and siblings of one another; a top-level array is the document node); <code>*</code> matches <strong>objects</strong>, as XML's <code>*</code> matches
+elements; a <strong>name test matches a value by its key</strong>, leaf values included. The attribute axis gives a key's value
+(<code>@sku</code>). Maps built in a script or by Java code do not know what holds them, so the upward and sideways axes
+(<code>parent</code>, <code>ancestor</code>, siblings, <code>following</code>, <code>preceding</code>, <code>root</code>) apply only to JSON read by <code>Json.parse</code>.
+<code>Json.write(value)</code> writes JSON.</p>
+<div class="highlight"><pre><span></span><code><span class="nc">Json</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="s">'{"a": {"price": 1}, "b": [{"price": 2}]}'</span><span class="p">)</span><span class="o">\\</span><span class="n">price</span><span class="w">      </span><span class="go">⇒ [1, 2]</span>
+<span class="k">order</span><span class="o">\</span><span class="n">lines</span><span class="p">[</span><span class="n">qty</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="o">\</span><span class="n">sku</span><span class="w">                                  </span><span class="c1">// with a map binding: lines with qty &gt; 1</span>
+<span class="n">doc</span><span class="o">\\</span><span class="n">lines</span><span class="p">[</span><span class="n">price</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">]</span><span class="o">\</span><span class="n">parent</span><span class="o">::*\</span><span class="n">id</span><span class="w">                         </span><span class="c1">// the orders with such a line</span>
+<span class="n">doc</span><span class="o">\\*</span><span class="p">[</span><span class="n">sku</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">'C'</span><span class="p">]</span><span class="o">\</span><span class="k">preceding</span><span class="o">::*\</span><span class="n">sku</span><span class="w">                         </span><span class="c1">// everything before C, nearest first</span>
+<span class="n">dir</span><span class="o">\</span><span class="n">child</span><span class="o">::*</span><span class="p">[</span><span class="n">extension</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">'json'</span><span class="p">]</span><span class="o">\</span><span class="n">json</span><span class="o">\\</span><span class="n">price</span><span class="w">              </span><span class="c1">// every price in the JSON files of dir</span>
+</code></pre></div>
+<p><strong>XML.</strong> XML is read into the JDK's DOM (<code>Xml.parse(text)</code>, or a file's <code>xml</code> member), securely:
+document type declarations, and so external entities, are refused. As in XPath, the tree is made of <strong>elements</strong>:
+an element's children are its child elements, a document's child is its root element, every axis applies, and a
+name test matches an element's local name. On the default axis a name is the child elements of that name, except the
+DOM's own members (<code>textContent</code>, <code>tagName</code>, …). <code>@name</code> is an attribute's value, <code>@*</code> every attribute's value.
+<code>Xml.write(node)</code> writes XML.</p>
+<div class="highlight"><pre><span></span><code><span class="n">doc</span><span class="o">\</span><span class="k">order</span><span class="o">\</span><span class="n">line</span><span class="o">\</span><span class="nd">@sku</span><span class="w">                              </span><span class="n">the</span><span class="w"> </span><span class="n">sku</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">every</span><span class="w"> </span><span class="n">line</span>
+<span class="n">doc</span><span class="o">\\</span><span class="n">line</span><span class="p">[</span><span class="nd">@sku</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">'B2'</span><span class="p">]</span><span class="o">\</span><span class="n">note</span><span class="o">\</span><span class="n">textContent</span><span class="w">         </span><span class="n">notes</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="nc">B2</span><span class="w"> </span><span class="n">lines</span><span class="p">,</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">depth</span>
+<span class="n">doc</span><span class="o">\\</span><span class="n">note</span><span class="o">\</span><span class="n">ancestor</span><span class="o">::*\</span><span class="n">tagName</span><span class="w">                     </span><span class="p">[</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="k">order</span><span class="p">]</span><span class="o">:</span><span class="w"> </span><span class="n">nearest</span><span class="w"> </span><span class="n">first</span>
+</code></pre></div>
+<p>Attribute values and text are strings: compare them with strings (<code>@qty == '2'</code>), or convert them (<code>@qty to int &gt; 1</code>).</p>
+<p><strong>XPath's kind tests and namespaces (XML).</strong> <code>text()</code> gives text (as strings), <code>comment()</code> comments' text and
+<code>node()</code> every kind of node, on any axis: <code>p\text()</code>, <code>doc\\text()</code>, <code>title\following-sibling::node()</code>. The
+<code>namespace</code> axis gives the namespaces in scope (<code>namespace::*</code>, or by prefix <code>namespace::x</code>).</p>
+<p><strong>Axes by domain</strong> (✗: not applicable):</p>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Files</th>
+<th>XML</th>
+<th>JSON (<code>Json.parse</code>)</th>
+<th>Maps and lists built in code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>child</code>, <code>descendant</code>, <code>descendant-or-self</code>, <code>self</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>parent</code>, <code>ancestor</code>, <code>ancestor-or-self</code>, <code>root</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>✗ (values do not know their holder)</td>
+</tr>
+<tr>
+<td><code>following-sibling</code>, <code>preceding-sibling</code>, <code>following</code>, <code>preceding</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>✗</td>
+</tr>
+<tr>
+<td><code>preorder</code>, <code>postorder</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>attribute</code> (<code>@name</code>)</td>
+<td>a file's members</td>
+<td>yes</td>
+<td>a key's value</td>
+<td>a key's value</td>
+</tr>
+<tr>
+<td><code>namespace</code>; kind tests <code>text()</code>, <code>node()</code>, <code>comment()</code></td>
+<td>✗</td>
+<td>yes</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+</tbody>
+</table>
+<p>Reverse axes give the nearest node first. <code>inorder</code> applies only to binary trees, and none of these domains is one.</p>
+<p><strong>Values of unknown type</strong> (JSON, map bindings) take axis steps at runtime, according to what they turn out to be:
+maps and lists, paths, or XML nodes.</p>
+<h2 id="411-steps-over-sequences">4.11 Steps over sequences<a class="headerlink" href="#411-steps-over-sequences" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>No nulls:</strong> an item for which a path step finds nothing contributes nothing to the sequence, rather than a
+  <code>null</code>: with <code>people</code> holding <code>{'name': 'Ann'}</code>, <code>{'age': 3}</code> and <code>{'name': 'Bob'}</code>, <code>people\name</code> is <code>[Ann, Bob]</code>.
+  (Member access on a single value, <code>.</code>, still gives <code>null</code> for a missing map key.)</li>
+<li><strong><code>a\\b</code></strong> is <code>b</code> anywhere below <code>a</code>, as XPath's <code>a//b</code>: a name or <code>*</code> written directly after <code>\\</code> is the
+  <code>descendant</code> axis with that name test (<code>a\\b</code> ≡ <code>a\descendant::b</code>), in document order; any other step after
+  <code>\\</code> (a method call, an explicit axis) applies to each of <code>a</code>'s descendants-or-self.</li>
+<li><strong>A step and its filters are atomic for each item</strong>, as in XPath: <code>[{'a': [1, 2]}, {'a': [3, 4]}]\a[0]</code> is
+  <code>[1, 3]</code>, the first <code>a</code> of each item; predicates and slices likewise apply to each item's results. <strong>Parentheses</strong>
+  apply a filter to the combined result: <code>([{'a': [1, 2]}, {'a': [3, 4]}]\a)[0]</code> is <code>1</code>. A filter on a single value
+  keeps or drops it: <code>[{'a': 1}, {'a': 3}]\a[. &gt; 1]</code> is <code>[3]</code>.</li>
+<li><strong><code>\.</code> with filters is per item too:</strong> <code>[[1, 2], [3]]\.[0]</code> is <code>[1, 3]</code>, the first element of each item (a filter
+  directly on a primary expression, <code>[10, 20, 30][1]</code>, still applies to the value itself).</li>
+<li><strong>Values known only at runtime</strong> follow the same rules: <code>orders\lines[0]\sku</code> over JSON is the first line of each
+  order; on a single order it is that order's first line (4.1). The step and its filters are compiled as a function of
+  the item, applied per item if the value turns out to be a sequence. A filter on a single dynamic value treats it as a
+  sequence of one.</li>
+<li><strong>A call step whose arguments use the item</strong>, <code>\name(… . …)</code>, is that bracketed step: <code>xs\p(.)</code> is <code>xs\(p(.))</code>, and
+  <code>names\substring(0, .length() - 1)</code> is <code>names\(substring(0, .length() - 1))</code>, <code>.</code> being the item (a <code>.</code> inside a
+  filter or a lambda of an argument is theirs).</li>
+<li><strong>An expression step</strong> <code>\(expr)</code> evaluates the bracketed expression for each item, <code>.</code> being the item, as XPath's
+  <code>a/(expr)</code>: <code>[1, 2, 3]\(. * 10)</code> is <code>[10, 20, 30]</code>, <code>[{'a': 1}, {'a': 2}]\(a * 2)</code> is <code>[2, 4]</code>,
+  <code>orders\(lines.size())</code> gives each order's line count. A result that is itself a sequence is <strong>flattened</strong>, as a
+  name step's is: <code>[[1, 2], [3]]\(.)</code> is <code>[1, 2, 3]</code>, <code>[1, 2]\([., . * 10])</code> is
+  <code>[1, 10, 2, 20]</code>; to keep each item's result whole, use a projection (<code>\{…}</code>, 4.15). A bracketed expression at
+  the start of a path is evaluated once: <code>(1 + 2).toString()</code>.</li>
+<li><strong>Within a per-item step, an index outside an item's results contributes nothing</strong> (as
+  XPath): <code>[{'a': [1, 2]}, {'a': [3]}]\a[1]</code> is <code>[2]</code>, and a slice gives the part of the range each item has
+  (<code>[[1, 2, 3], [4]]\.[1..5]</code> is <code>[2, 3]</code>). A direct index on a single value is still checked:
+  <code>[1, 2][5]</code> raises <code>IndexOutOfBoundsException</code> (4.4).</li>
+</ul>
+<h2 id="412-sequences-and-conversion">4.12 Sequences and conversion<a class="headerlink" href="#412-sequences-and-conversion" title="Permanent link">&para;</a></h2>
+<p>A path step over a sequence (<code>\</code>) yields a <strong>lazy sequence</strong>: items are produced only as they are consumed. A
+sequence is consumed by a terminal operation, or <strong>converted automatically to the type it is used as</strong>: where it
+initialises or is assigned to a field, is returned from a method, or is passed as an argument (to a script method, a
+Java method or a constructor), and by an explicit conversion (<code>to Type</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Used as</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>List</code>, <code>Collection</code>, <code>Iterable</code></td>
+<td>an <code>ArrayList</code>, in order</td>
+</tr>
+<tr>
+<td><code>Set</code></td>
+<td>a <code>LinkedHashSet</code> (first of equal items kept, in order)</td>
+</tr>
+<tr>
+<td><code>SortedSet</code>, <code>NavigableSet</code></td>
+<td>a <code>TreeSet</code> (sorted)</td>
+</tr>
+<tr>
+<td><code>Queue</code>, <code>Deque</code></td>
+<td>an <code>ArrayDeque</code></td>
+</tr>
+<tr>
+<td>a concrete collection class (<code>ArrayList</code>, <code>HashSet</code>, …)</td>
+<td>a new instance of that class</td>
+</tr>
+<tr>
+<td>an array (<code>Integer[]</code>, <code>int[]</code>, …)</td>
+<td>an array, unboxing and widening primitives</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="kd">static</span><span class="w"> </span><span class="nc">List</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">'ab'</span><span class="p">,</span><span class="w"> </span><span class="s">'c'</span><span class="p">]</span><span class="o">\</span><span class="n">length</span><span class="p">()</span><span class="w">        </span><span class="c1">// xs is [2, 1]</span>
+<span class="kd">static</span><span class="w"> </span><span class="nc">SortedSet</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">'abc'</span><span class="p">,</span><span class="w"> </span><span class="s">'c'</span><span class="p">,</span><span class="w"> </span><span class="s">'de'</span><span class="p">]</span><span class="o">\</span><span class="n">length</span><span class="p">()</span><span class="w">   </span><span class="c1">// [1, 2, 3]</span>
+<span class="nc">List</span><span class="o">&lt;</span><span class="nc">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="s">'ab'</span><span class="p">,</span><span class="w"> </span><span class="s">'c'</span><span class="p">]</span><span class="o">\</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">    </span><span class="c1">// f() is [2, 1]</span>
+<span class="nc">Collections</span><span class="p">.</span><span class="n">max</span><span class="p">([</span><span class="s">'ab'</span><span class="p">,</span><span class="w"> </span><span class="s">'c'</span><span class="p">,</span><span class="w"> </span><span class="s">'dde'</span><span class="p">]</span><span class="o">\</span><span class="n">length</span><span class="p">())</span><span class="w">          </span><span class="go">⇒ 3</span>
+<span class="kd">static</span><span class="w"> </span><span class="nc">List</span><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">'ab'</span><span class="p">]</span><span class="o">\</span><span class="n">length</span><span class="p">()</span><span class="w">              </span><span class="gr">✗ a Stream&lt;Integer&gt; cannot be used where a List&lt;String&gt; is expected</span>
+</code></pre></div>
+<p>The sequence's elements must fit the target's element type (5.3); <code>List&lt;Number&gt;</code> accepts a sequence of <code>Integer</code>.
+Converting consumes the sequence, so converting an infinite sequence does not end.</p>
+<p><strong>A script's result stays a sequence.</strong> When a script's result is a sequence and the caller
+asks for no particular type, <code>execute</code> returns the lazy <code>Stream</code>, as the expression intended: the caller may consume
+it lazily, or collect it (<code>.toList()</code> in a script, or <code>execute(List.class, …)</code> and the other conversions above).
+Infinite sequences can therefore be returned and consumed partly.</p>
+<h2 id="413-closure-steps">4.13 Closure steps<a class="headerlink" href="#413-closure-steps" title="Permanent link">&para;</a></h2>
+<p>A step followed directly by <code>{+}</code> is repeated <strong>one or more</strong> times; by <code>{*}</code>, <strong>zero or more</strong> times (the item itself
+first). Results are depth first, in document order; each object is visited once (by identity), so cycles end; the
+traversal is lazy. A closure step declares an axis by inference: <code>manager{+}</code> is a "managers" axis, and
+<code>parent::*{+}</code> is the ancestor axis.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ann</span><span class="o">\</span><span class="n">manager</span><span class="p">{</span><span class="o">+</span><span class="p">}</span><span class="o">\</span><span class="n">name</span><span class="w">               </span><span class="p">[</span><span class="nc">Bob</span><span class="p">,</span><span class="w"> </span><span class="nc">Carol</span><span class="p">,</span><span class="w"> </span><span class="nc">Dana</span><span class="p">]</span><span class="o">:</span><span class="w"> </span><span class="nc">Ann</span><span class="s">'s manager, theirs, and so on</span>
+<span class="s">ann</span><span class="se">\m</span><span class="s">anager{*}</span><span class="se">\n</span><span class="s">ame               [Ann, Bob, Carol, Dana]</span>
+<span class="s">dana</span><span class="se">\r</span><span class="s">eports{+}</span><span class="se">\n</span><span class="s">ame              everyone below Dana, depth first</span>
+<span class="s">cat</span><span class="se">\s</span><span class="s">ub{*}[sub is null]</span><span class="se">\n</span><span class="s">ame      the leaf categories of a JSON tree</span>
+<span class="s">dir</span><span class="se">\c</span><span class="s">hild::*{+}[file]</span><span class="se">\n</span><span class="s">ame        every file below a directory</span>
+</code></pre></div>
+<ul>
+<li>Any step can be repeated: a property or map key, a method without arguments, or an axis step.</li>
+<li>After <code>\</code>, a closure applies to each item of a sequence.</li>
+<li>When the step returns the type it starts from (a person's <code>manager</code> is a person), the closure is typed:
+  <code>ann\manager{+}</code> is a <code>Stream&lt;Person&gt;</code>, so a missing member after it is a compilation error.</li>
+<li>Filters after a closure apply to what it reaches: <code>manager{+}[level &gt; 2]</code>.</li>
+<li>With <code>{+}</code>, the start is included only if the step reaches it again, through a cycle.</li>
+</ul>
+<h2 id="414-step-variables">4.14 Step variables<a class="headerlink" href="#414-step-variables" title="Permanent link">&para;</a></h2>
+<p><code>step as $name</code> names each item of a step for the rest of the path, which is then applied to each of those items, with
+<code>$name</code> referring to it:</p>
+<div class="highlight"><pre><span></span><code><span class="n">orders</span><span class="w"> </span><span class="ow">as</span><span class="w"> </span><span class="n">$o</span><span class="o">\</span><span class="n">lines</span><span class="p">[</span><span class="n">price</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">$o</span><span class="p">.</span><span class="n">max</span><span class="p">]</span><span class="o">\</span><span class="n">sku</span><span class="w">          </span><span class="n">the</span><span class="w"> </span><span class="n">lines</span><span class="w"> </span><span class="n">priced</span><span class="w"> </span><span class="n">above</span><span class="w"> </span><span class="n">their</span><span class="w"> </span><span class="n">own</span><span class="w"> </span><span class="k">order</span><span class="s">'s maximum</span>
+<span class="s">[{'</span><span class="n">n</span><span class="s">': 1, '</span><span class="n">xs</span><span class="s">': [1, 2, 3]}, {'</span><span class="n">n</span><span class="s">': 2, '</span><span class="n">xs</span><span class="s">': [1, 2, 3]}] as $o</span><span class="se">\x</span><span class="s">s[. &gt; $o.n]</span><span class="se">\#</span><span class="s">[]     ⇒ [2, 3, 3]</span>
+</code></pre></div>
+<ul>
+<li>A variable's name begins with <code>$</code>. It may be used in the steps and filters that follow (filters capture it).</li>
+<li>On a value known only at runtime, the value is iterated if it turns out to be a sequence.</li>
+<li>Trailing aggregate steps (<code>\#[]</code>, …) collect the whole result, not each item's.</li>
+<li>A variable may be used at any depth below it: deeper per-item steps capture it.
+  <code>[{'a': [1, 2]}, {'a': [3]}] as $o\a as $x\{x: $x, o: $o.a.size()}</code> gives
+  <code>[{x=1, o=2}, {x=2, o=2}, {x=3, o=1}]</code>.</li>
+<li><code>as</code> without <code>$</code> names a column of a select (<code>select price * qty as total from lines</code>, 3.9).</li>
+</ul>
+<h2 id="415-projection">4.15 Projection<a class="headerlink" href="#415-projection" title="Permanent link">&para;</a></h2>
+<p><code>\{key: value, …}</code> maps each item to a <strong>row</strong>, an ordered map. Within the values, names resolve on the item first,
+as in filters (4.4), and <code>.</code> is the item. A key written as a bare word is the column's name (<code>{name: n}</code> is
+<code>{'name': n}</code>). After <code>.</code> the value itself is projected, giving one row.</p>
+<div class="highlight"><pre><span></span><code><span class="n">people</span><span class="o">\</span><span class="p">{</span><span class="n">name</span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">adult</span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">18</span><span class="p">}</span><span class="w">                     </span><span class="n">a</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="n">per</span><span class="w"> </span><span class="n">person</span>
+<span class="n">people</span><span class="o">\</span><span class="p">{</span><span class="n">name</span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">adult</span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">18</span><span class="p">}[</span><span class="n">adult</span><span class="p">]</span><span class="o">\</span><span class="n">name</span><span class="w">          </span><span class="n">filters</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">rows</span>
+<span class="n">orders</span><span class="o">\</span><span class="p">{</span><span class="n">id</span><span class="o">:</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="o">:</span><span class="w"> </span><span class="n">lines</span><span class="o">\</span><span class="n">price</span><span class="p">.</span><span class="n">sum</span><span class="p">()}</span><span class="w">             </span><span class="n">nested</span><span class="w"> </span><span class="n">paths</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">terminal</span><span class="w"> </span><span class="n">functions</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">row</span>
+<span class="n">orders</span><span class="w"> </span><span class="ow">as</span><span class="w"> </span><span class="n">$o</span><span class="o">\</span><span class="n">lines</span><span class="o">\</span><span class="p">{</span><span class="k">order</span><span class="o">:</span><span class="w"> </span><span class="n">$o</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">sku</span><span class="o">:</span><span class="w"> </span><span class="n">sku</span><span class="p">}</span><span class="w">           </span><span class="n">children</span><span class="w"> </span><span class="n">refer</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">their</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="n">variable</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">].{</span><span class="n">count</span><span class="o">:</span><span class="w"> </span><span class="n">size</span><span class="p">(),</span><span class="w"> </span><span class="n">first</span><span class="o">:</span><span class="w"> </span><span class="n">get</span><span class="p">(</span><span class="mi">0</span><span class="p">)}</span><span class="w">             </span><span class="go">⇒ {count=3, first=1}</span>
+</code></pre></div>
+<ul>
+<li>A row's type is the type of its map literal (3.7): <code>Map&lt;String, T&gt;</code> with <code>T</code> the values' common type.</li>
+<li>Rows are what select expressions produce: <code>select n as name from people</code> is the same projection. Rows stay maps;
+  a typed row is constructed (<code>select Summary(name, age) from people</code>).</li>
+<li>A filter whose condition is known only at runtime (e.g. a row's column of mixed type) is a condition at runtime:
+  true or false (null is false); any other value is an error.</li>
+</ul>
+<h2 id="416-aggregation">4.16 Aggregation<a class="headerlink" href="#416-aggregation" title="Permanent link">&para;</a></h2>
+<p>Aggregates over a whole sequence are its terminal functions (4.6): <code>.count()</code>, <code>.sum()</code>, <code>.average()</code>, <code>.min()</code>,
+<code>.max()</code>. To aggregate by key, <code>seq.groupBy(key)</code> groups the items by a key evaluated on each item (as in a filter),
+giving a list of <strong>groups</strong>, in the order their keys first occur. A group (<code>org.orthodox.universel.exec.Group&lt;K, T&gt;</code>)
+has a <code>key</code>, its <code>items</code> and <code>size()</code>; groups are typed (a group of <code>Person</code>s keyed by a <code>String</code> is a
+<code>Group&lt;String, Person&gt;</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="n">people</span><span class="p">.</span><span class="n">groupBy</span><span class="p">(</span><span class="n">dept</span><span class="p">)</span><span class="w">                                              </span><span class="n">groups</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">people</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">department</span>
+<span class="n">people</span><span class="p">.</span><span class="n">groupBy</span><span class="p">(</span><span class="n">dept</span><span class="p">)</span><span class="o">\</span><span class="p">{</span><span class="n">dept</span><span class="o">:</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">staff</span><span class="o">:</span><span class="w"> </span><span class="n">items</span><span class="p">.</span><span class="n">size</span><span class="p">(),</span><span class="w"> </span><span class="n">payroll</span><span class="o">:</span><span class="w"> </span><span class="n">items</span><span class="o">\</span><span class="n">salary</span><span class="p">.</span><span class="n">sum</span><span class="p">()}</span><span class="w">     </span><span class="n">a</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="n">per</span><span class="w"> </span><span class="n">department</span>
+<span class="n">people</span><span class="p">.</span><span class="n">groupBy</span><span class="p">(</span><span class="n">dept</span><span class="p">)[</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="o">\</span><span class="n">key</span><span class="w">                              </span><span class="n">departments</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">more</span><span class="w"> </span><span class="n">than</span><span class="w"> </span><span class="n">one</span><span class="w"> </span><span class="n">person</span>
+</code></pre></div>
+<p>Select expressions' <code>group by</code> is the same grouping:
+<code>select dept, count(*), sum(salary) from people group by dept</code> is <code>people.groupBy(dept)\{…}</code>.</p>
+<h2 id="417-string-steps">4.17 String steps<a class="headerlink" href="#417-string-steps" title="Permanent link">&para;</a></h2>
+<p>A string after <code>\</code> or <code>.</code> is a name, so a step can name what is not an identifier:</p>
+<div class="highlight"><pre><span></span><code><span class="n">dir</span><span class="o">\</span><span class="s">'pom.xml'</span><span class="w">                         </span><span class="n">the</span><span class="w"> </span><span class="n">child</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="n">pom</span><span class="p">.</span><span class="n">xml</span>
+<span class="n">person</span><span class="o">\</span><span class="s">'first-name'</span><span class="w">                   </span><span class="n">a</span><span class="w"> </span><span class="n">map</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">hyphen</span>
+<span class="n">doc</span><span class="o">\</span><span class="n">a</span><span class="o">\</span><span class="s">'my-el'</span><span class="o">\</span><span class="n">textContent</span><span class="w">             </span><span class="n">an</span><span class="w"> </span><span class="nc">XML</span><span class="w"> </span><span class="n">element</span>
+</code></pre></div>
+<p>Directly after <code>\\</code> (anywhere, including the start of a path), a string is a name on the descendant axis, as an
+identifier is: <code>dir\\'pom.xml'</code> (every <code>pom.xml</code> below <code>dir</code>), <code>doc\\'my-el'</code>, <code>order\\"${key}"</code>.
+A string may also follow an axis, as its name test: <code>dir\child::'pom.xml'</code>, <code>doc\descendant::'my-el'</code>,
+<code>order\descendant::"${key}"</code>. A constant string is an ordinary name step, resolved statically like an identifier. An <strong>interpolated</strong> string
+computes the name at runtime, and the member is then looked up at runtime (per item over a sequence, items without it
+contributing nothing): <code>lines\"${col}"</code>, with <code>col</code> a binding. ○ Other literals as steps (<code>s\[]</code>, <code>x\1</code>) are
+not supported.</p>
+<h2 id="418-discovering-members">4.18 Discovering members<a class="headerlink" href="#418-discovering-members" title="Permanent link">&para;</a></h2>
+<p><strong><code>class</code></strong> is any value's class, as <code>getClass()</code>: <code>[1, 2, 3].class ⇒ class java.util.ArrayList</code>,
+<code>'a'.class.simpleName ⇒ String</code>. (Java's bean introspection leaves the <code>class</code> property out; Universel does not.)
+After a type's name, as in Java, it is the class literal: <code>String.class ⇒ class java.lang.String</code> (as <code>String</code>
+alone is), not the class of that <code>Class</code> object.</p>
+<p><strong>The reflection axes</strong> describe what a value offers: <code>properties::</code> its properties, <code>methods::</code> its public
+methods, <code>fields::</code> its public fields, <code>members::</code> all three. Properties and methods are those the registry the script
+is compiled against declares for the value's type (its navigators' members and functions, those of the types they
+adapt, and its supertypes', marked with their navigator: <code>text: String (writable, Path navigator)</code>), then its Java bean
+properties and methods not already listed. So whatever is registered is listed: a navigator's member added for files
+(<code>Navigator.of(File.class).member("myProp", …)</code>) is in <code>file\properties::*</code> at once. Names a navigator decides only
+when asked (<code>names</code>, <code>resolveNames</code>) cannot be listed. Each member is described by <code>name</code>, <code>kind</code> (<code>property</code>,
+<code>method</code> or <code>field</code>), <code>type</code> (a method's return type), <code>declaringClass</code>, <code>parameterTypes</code>, <code>isStatic</code>, <code>readable</code>,
+<code>writable</code>, <code>signature</code> (<code>length(): long</code>, <code>canonicalPath: String</code>), and, for properties and fields, <code>value</code>, read when
+asked for.</p>
+<div class="highlight"><pre><span></span><code><span class="n">file</span><span class="o">\</span><span class="n">properties</span><span class="o">::*</span><span class="w">                                   </span><span class="n">canonicalPath</span><span class="o">:</span><span class="w"> </span><span class="nc">String</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="o">:</span><span class="w"> </span><span class="kt">long</span><span class="p">,</span><span class="w"> </span><span class="o">..</span><span class="p">.</span>
+<span class="n">file</span><span class="o">\</span><span class="n">properties</span><span class="o">::</span><span class="n">canonicalPath</span><span class="o">\</span><span class="n">value</span><span class="w">                </span><span class="n">the</span><span class="w"> </span><span class="n">property</span><span class="s">'s value</span>
+<span class="s">file</span><span class="se">\m</span><span class="s">ethods::*[name starts-with '</span><span class="ow">is</span><span class="s">']                isAbsolute(): boolean, isDirectory(): boolean, ...</span>
+<span class="s">java.io.File</span><span class="se">\f</span><span class="s">ields::*                               static separator: String, ... (on a type, its static members)</span>
+<span class="s">select name, kind, type.simpleName as type from file</span><span class="se">\m</span><span class="s">embers::*</span>
+</code></pre></div>
+<p>Members are those reachable through public, exported types; the methods every object has (<code>toString</code>, <code>equals</code>,
+<code>hashCode</code>, …) are left out. The axes are written with <code>::</code>, so they never collide with a member named <code>properties</code> or
+<code>methods</code> (<code>System.properties</code> remains <code>System.getProperties()</code>).</p>
+<h2 id="419-assignment-through-navigation">4.19 Assignment through navigation<a class="headerlink" href="#419-assignment-through-navigation" title="Permanent link">&para;</a></h2>
+<p>Anything navigation reaches with a member, an element or an attribute may be assigned: <code>=</code>, the compound operators
+(<code>+=</code>, <code>*=</code>, …), <code>?=</code> and <code>++</code>/<code>--</code> (2.6).</p>
+<div class="highlight"><pre><span></span><code><span class="k">Target </span><span class="o">=</span> <span class="k">Navigation </span><span class="p">(</span> <span class="s1">'.'</span> <span class="k">Name </span><span class="p">|</span> <span class="s1">'\'</span> <span class="k">Name </span><span class="p">|</span> <span class="s1">'\'</span> <span class="s1">'@'</span> <span class="k">Name </span><span class="p">|</span> <span class="k">Filter </span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A member of a value</td>
+<td><code>order.status = 'shipped'</code></td>
+<td>written through the navigators (below): a map's entry, a bean's property or public field, an XML element's member, a path's content</td>
+</tr>
+<tr>
+<td>A member further down</td>
+<td><code>order.address.city = 'Leeds'</code></td>
+<td>the holder (<code>order.address</code>) navigated as a read, then its member set</td>
+</tr>
+<tr>
+<td>An element</td>
+<td><code>lines[0] = first</code>, <code>m['k'] = v</code>, <code>json['a']['b'] = 1</code></td>
+<td>a list's or an array's element by index, a map's entry by key</td>
+</tr>
+<tr>
+<td>The elements a condition selects</td>
+<td><code>xs[. &gt; 1] = 0</code>, <code>xs[. == null] = 0</code>, <code>ps[age &lt; 18] = adult</code></td>
+<td>each element of a list or an array the condition holds for (nulls included), the value computed for each, in its scope</td>
+</tr>
+<tr>
+<td>A range of elements</td>
+<td><code>xs[1..2] = 0</code>, <code>xs[0..1] *= 5</code></td>
+<td>each element of the range</td>
+</tr>
+<tr>
+<td>Along a path</td>
+<td><code>orders\lines[qty &gt; 10]\flag = true</code></td>
+<td>set on each item the path reaches, with its filters</td>
+</tr>
+<tr>
+<td>Through step variables</td>
+<td><code>orders as $o\lines\owner = $o.customer</code></td>
+<td>the path's named items in scope</td>
+</tr>
+<tr>
+<td>An attribute</td>
+<td><code>doc\\line\@qty = '2'</code></td>
+<td>an XML attribute; a map's entry; a bean's member</td>
+</tr>
+<tr>
+<td>Compound, <code>?=</code>, <code>++</code></td>
+<td><code>order.total += 5</code>, <code>lines\qty *= 2</code>, <code>counts[word]++</code>, <code>order.note ?= ''</code></td>
+<td>read, compute, set (for each item along a path)</td>
+</tr>
+<tr>
+<td>Creating a holder</td>
+<td><code>order.(address ?= new Address()).city = 'Leeds'</code></td>
+<td>a bracketed step <code>(name ?= value)</code> assigns the member if it is null, and the path continues from it</td>
+</tr>
+<tr>
+<td>In a step</td>
+<td><code>orders as $o\lines\($o.total += qty)</code>, <code>lines\(total = qty * price)</code>, <code>lines\(n++)</code></td>
+<td>a bracketed step may be an assignment: to the item's member (a bare name or <code>.name</code>), a step variable's, or as written; its value is the value assigned</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">'a'</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">};</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">a</span><span class="w">                     </span><span class="go">⇒ 2</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">];</span><span class="w"> </span><span class="n">xs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span><span class="w"> </span><span class="n">xs</span><span class="w">                     </span><span class="go">⇒ [9, 2]</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">:</span><span class="p">};</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">a</span><span class="p">.</span><span class="n">b</span><span class="p">.</span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">a</span><span class="p">.</span><span class="n">b</span><span class="p">.</span><span class="n">c</span><span class="w">                  </span><span class="go">⇒ 1</span><span class="w">        </span><span class="c1">// missing maps on the way are created</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[{</span><span class="s">'q'</span><span class="o">:</span><span class="w"> </span><span class="mi">5</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">'q'</span><span class="o">:</span><span class="w"> </span><span class="mi">20</span><span class="p">}];</span><span class="w"> </span><span class="n">o</span><span class="o">\</span><span class="n">q</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">o</span><span class="o">\</span><span class="n">q</span><span class="o">\#[]</span><span class="w">   </span><span class="go">⇒ [10, 40]</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">];</span><span class="w"> </span><span class="n">xs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'x'</span><span class="w">                          </span><span class="gr">✗ A value of type "String" cannot be assigned to "element", of type "Integer"</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1L</span><span class="p">];</span><span class="w"> </span><span class="n">xs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="w">                           </span><span class="gr">✗ A value of type "int" cannot be assigned to "element", of type "Long" (convert it explicitly with to …)</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">];</span><span class="w"> </span><span class="n">xs</span><span class="p">[.</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">xs</span><span class="w">              </span><span class="go">⇒ [1, 0, 0]</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">];</span><span class="w"> </span><span class="n">xs</span><span class="p">[.</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">xs</span><span class="w">         </span><span class="go">⇒ [1, 20, 30]</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">];</span><span class="w"> </span><span class="n">xs</span><span class="p">[</span><span class="mi">1</span><span class="o">..</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">xs</span><span class="w">            </span><span class="go">⇒ [1, 0, 0, 4]</span>
+<span class="nc">List</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w">                                  </span><span class="gr">✗ UnsupportedOperationException (Java's)</span>
+</code></pre></div>
+<p><strong>Single targets and paths.</strong> A target whose navigation has no <code>\</code> step is a <strong>single target</strong>: its holder is
+navigated once, as a read, and its member or element set; the value is computed once, in the enclosing scope. A
+target with a <code>\</code> step is a <strong>path</strong>: the member or element is set on <strong>each item</strong> of the holder, and the value is
+computed <strong>for each item, in the item's scope</strong>, as a filter or an expression step is (4.4): the item's members, the
+path's step variables and outer names are visible (<code>lines\total = qty * price</code>). A compound assignment reads each
+item's current value.</p>
+<p><strong>Writes go through the navigators</strong> (the Navigator SPI's setters, navigator API): the
+navigator registered for the holder's type, if it has a setter for the name or a writer that takes it, else
+Universel's own writers, declared with the same SPI:</p>
+<table>
+<thead>
+<tr>
+<th>Holder</th>
+<th>Member (<code>.name</code>, <code>\name</code>)</th>
+<th>Element (<code>[key]</code>)</th>
+<th>Attribute (<code>@name</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>map, JSON object</td>
+<td>the entry, created if missing</td>
+<td>the entry by key</td>
+<td>the entry</td>
+</tr>
+<tr>
+<td>list, JSON array</td>
+<td>✗</td>
+<td>the element by index</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>array</td>
+<td>✗</td>
+<td>the element by index, of the component type</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>bean</td>
+<td>a property with a public setter, or a public field that is not final</td>
+<td>a string key as a member</td>
+<td>the member</td>
+</tr>
+<tr>
+<td>type (<code>Counter.count</code>)</td>
+<td>a public static field that is not final</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>XML element</td>
+<td>a DOM member with a setter (<code>textContent</code>); else the text of its child elements of the name (not created; along a path, an element without the child is passed over)</td>
+<td>✗</td>
+<td>the attribute, created if missing, removed by <code>null</code></td>
+</tr>
+<tr>
+<td><code>Path</code>, <code>File</code></td>
+<td>the setters registered for it: Universel's own (<code>PathMembers</code>) write its content as read, <code>text</code> (text), <code>lines</code>, <code>json</code>, <code>yaml</code>, <code>csv</code>, <code>xml</code> (a node), <code>name</code> (renames the file in its directory), <code>lastModified</code> and <code>created</code> (an <code>Instant</code>; <code>created</code> where the file system allows it); a <code>File</code> has a path's setters (<code>FileMembers</code> adapts it); other members are read-only (a compile error listing those that can be)</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Holders on the way</strong> (<code>m.a</code> in <code>m.a.b = 1</code>, <code>m['a']</code> in <code>m['a']['b'] = 1</code>) are read as navigation reads them; one
+missing from a map or JSON object is <strong>created as a map</strong>, as jq does. A <strong>null holder</strong> of a single target is an
+error naming the member (<code>NullPointerException: Cannot assign "x": the value it belongs to is null</code>); along a path,
+items whose holder is null are not reached (4.11), so nothing is set for them. Any holder may be <strong>created where it is
+missing</strong> by a bracketed step <code>(name ?= value)</code>: the value is computed and assigned only if the member is null, and
+the path continues from the member, typed as it and the value are:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">'address'</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">};</span><span class="w"> </span><span class="n">o</span><span class="p">.(</span><span class="n">address</span><span class="w"> </span><span class="o">?=</span><span class="w"> </span><span class="p">{</span><span class="s">'city'</span><span class="o">:</span><span class="w"> </span><span class="s">'York'</span><span class="p">}).</span><span class="n">city</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'Leeds'</span><span class="p">;</span><span class="w"> </span><span class="n">o</span><span class="w">   </span><span class="go">⇒ {address={city=Leeds}}</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">:</span><span class="p">};</span><span class="w"> </span><span class="n">o</span><span class="p">.(</span><span class="n">a</span><span class="w"> </span><span class="o">?=</span><span class="w"> </span><span class="p">{</span><span class="o">:</span><span class="p">}).(</span><span class="n">b</span><span class="w"> </span><span class="o">?=</span><span class="w"> </span><span class="p">{</span><span class="o">:</span><span class="p">}).</span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">o</span><span class="w">                                  </span><span class="go">⇒ {a={b={c=1}}}</span>
+<span class="n">rows</span><span class="o">\</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">?=</span><span class="w"> </span><span class="p">{</span><span class="s">'n'</span><span class="o">:</span><span class="w"> </span><span class="s">'new'</span><span class="p">}).</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'set'</span><span class="w">                                              </span><span class="n">each</span><span class="w"> </span><span class="n">row</span><span class="s">'s p, created where missing</span>
+</code></pre></div>
+<p><strong>Conversion</strong>: a value converts to the target's type as an assignment to a
+variable converts it (<a href="../02-scripts-and-statements/#26-assignment">2.6</a>): widening conversions always, narrowing ones
+as the compiler option <code>allowNarrowingConversions</code> says (true by default, warn, or false). Where the target's type is
+known when compiled (an element of a <code>List&lt;Long&gt;</code>, a value of a <code>Map&lt;String, Integer&gt;</code>, a bean's <code>int</code> property, a
+navigator's typed setter) it is checked then; where it is known only when assigned (JSON, maps of maps, a map
+binding, a value of a type known only at runtime) it is converted then, by the same rule:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1L</span><span class="p">];</span><span class="w"> </span><span class="n">xs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="w">                       </span><span class="c1">// widening: a Long</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">];</span><span class="w"> </span><span class="n">xs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'7'</span><span class="p">;</span><span class="w"> </span><span class="n">xs</span><span class="w">                  </span><span class="go">⇒ [7]  (narrowing: ✗ with allowNarrowingConversions false)</span>
+<span class="n">f</span><span class="p">.</span><span class="n">lastModified</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">java</span><span class="p">.</span><span class="n">time</span><span class="p">.</span><span class="nc">LocalDateTime</span><span class="p">.</span><span class="n">now</span><span class="p">()</span><span class="w">  </span><span class="c1">// narrowing: in the system's time zone</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">];</span><span class="w"> </span><span class="n">xs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w">                      </span><span class="gr">✗ no conversion: cannot be assigned to "element", of type "Integer"</span>
+</code></pre></div>
+<p><strong>Errors when compiled:</strong> a member that nothing can write (<code>p.nosuch = 1</code> ✗ <em>"nosuch" cannot be assigned: Point has
+no settable member of that name</em>); a value with no conversion to the target's type (or only a narrowing one, with
+<code>allowNarrowingConversions</code> false); a path's member other than those above; a target that is a call or another axis (<code>xs.size() = 3</code> ✗ <em>This cannot be
+assigned to</em>). <strong>When run</strong>, Java's own exceptions come through unchanged (an unmodifiable collection's
+<code>UnsupportedOperationException</code>, an <code>IndexOutOfBoundsException</code>).</p>
+<p><strong>Assignments in steps.</strong> A bracketed step after <code>.</code> or <code>\</code> may be, as a whole, an assignment (any operator, <code>?=</code>,
+<code>++</code>, <code>--</code>): its target is the current item's member when written as a bare name or <code>.name</code> (as a name in a filter
+is the item's), a step variable's member (<code>$o.total</code>), or as written; its value is the value assigned. A path with
+such a step takes effect when written: it is completed as far as that step (each item assigned), and continues over
+the step's values.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[{</span><span class="s">'total'</span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">'lines'</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s">'qty'</span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">'qty'</span><span class="o">:</span><span class="w"> </span><span class="mi">3</span><span class="p">}]},</span><span class="w"> </span><span class="p">{</span><span class="s">'total'</span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">'lines'</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s">'qty'</span><span class="o">:</span><span class="w"> </span><span class="mi">5</span><span class="p">}]}]</span>
+<span class="n">orders</span><span class="w"> </span><span class="ow">as</span><span class="w"> </span><span class="n">$o</span><span class="o">\</span><span class="n">lines</span><span class="o">\</span><span class="p">(</span><span class="n">$o</span><span class="p">.</span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">qty</span><span class="p">);</span><span class="w"> </span><span class="n">orders</span><span class="o">\</span><span class="n">total</span><span class="o">\#[]</span><span class="w">      </span><span class="go">⇒ [5, 5]</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">lines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[{</span><span class="s">'qty'</span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">'price'</span><span class="o">:</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">'qty'</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">'price'</span><span class="o">:</span><span class="w"> </span><span class="mi">4</span><span class="p">}]</span>
+<span class="n">lines</span><span class="o">\</span><span class="p">(</span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">qty</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">price</span><span class="p">)</span><span class="o">\#[]</span><span class="w">                               </span><span class="go">⇒ [6, 4]</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">lines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[{</span><span class="s">'n'</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">'n'</span><span class="o">:</span><span class="w"> </span><span class="mi">5</span><span class="p">}];</span><span class="w"> </span><span class="n">lines</span><span class="o">\</span><span class="p">(</span><span class="n">n</span><span class="o">++</span><span class="p">);</span><span class="w"> </span><span class="n">lines</span><span class="o">\</span><span class="n">n</span><span class="o">\#[]</span><span class="w">     </span><span class="go">⇒ [2, 6]</span>
+<span class="n">lines</span><span class="p">[(</span><span class="n">qty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w">                                           </span><span class="gr">✗ Assignment is not an expression</span>
+</code></pre></div>
+<p><strong>The value of an assignment</strong> is the value assigned; along a path, the last value assigned (null when no item was
+reached). Otherwise an assignment remains a statement (2.6): only the whole of a bracketed step may be one, not an
+operand, an argument or a condition within it.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../03-expressions/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 3. Expressions">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                3. Expressions
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05-types/" class="md-footer__link md-footer__link--next" aria-label="Next: 5. Types">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                5. Types
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © Orthodox Group Limited, all rights reserved
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
